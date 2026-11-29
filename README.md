@@ -120,6 +120,94 @@ Stop the local PostgreSQL cluster after use:
 "$(cat .eda_runtime/pg_bin.txt)/pg_ctl" -D .eda_runtime/pgdata -m fast stop
 ```
 
+## Data preprocessing
+
+Run from the repository root with PostgreSQL running and `psql` on `PATH`
+or in `PG_BINDIR`. Set `PGHOST`, `PGPORT`, and `PGUSER` if they differ
+from `127.0.0.1`, `55439`, and `eda`. The user needs permission to create databases.
+
+```bash
+python -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python scripts/preprocess.py
+```
+
+On Windows, install dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+Run `.\scripts\preprocess.ps1` to start the local PostgreSQL cluster if needed and export the data.
+
+Pass a dataset name such as `chinook` to export one dump. Each JSON file in
+`out/preprocessed/` includes `schema_name` (the PostgreSQL namespace), `schema`
+(tables, column types, and PK/FK in LLM4VKG's `table_info` format), and
+`profiles` (statistics and sample rows, keyed by table).
+
+```json
+{
+  "schema_name": "public",
+  "schema": {
+    "region": {
+      "table_name": "region",
+      "columns": [
+        {"column_name": "region_id", "data_type": "smallint", "is_primary_key": true},
+        {"column_name": "region_description", "data_type": "character varying", "is_primary_key": false}
+      ],
+      "primary_keys": ["region_id"],
+      "foreign_keys": []
+    }
+  },
+  "profiles": {
+    "region": {
+      "row_count": 4,
+      "columns": {
+        "region_id": {
+          "null_count": 0, "null_ratio": 0.0, "distinct_count": 4, "distinct_ratio": 1.0,
+          "examples": ["1", "2", "3", "4"],
+          "top_values": [
+            {"value": "1", "count": 1}, {"value": "2", "count": 1},
+            {"value": "3", "count": 1}, {"value": "4", "count": 1}
+          ],
+          "numeric": {"min": 1, "max": 4, "mean": 2.5}
+        },
+        "region_description": {
+          "null_count": 0, "null_ratio": 0.0, "distinct_count": 4, "distinct_ratio": 1.0,
+          "examples": ["Eastern", "Northern", "Southern", "Western"],
+          "top_values": [
+            {"value": "Eastern", "count": 1}, {"value": "Northern", "count": 1},
+            {"value": "Southern", "count": 1}, {"value": "Western", "count": 1}
+          ],
+          "text": {
+            "empty_count": 0, "whitespace_count": 0,
+            "min_length": 7, "max_length": 8, "mean_length": 7.5
+          }
+        }
+      },
+      "sample_rows": [
+        {"region_id": 3, "region_description": "Northern"},
+        {"region_id": 4, "region_description": "Southern"},
+        {"region_id": 2, "region_description": "Western"},
+        {"region_id": 1, "region_description": "Eastern"}
+      ]
+    }
+  }
+}
+```
+
+- `columns` includes the NULL count and ratio, distinct non-NULL count and
+  ratio, up to 10 distinct text examples, and the five most frequent non-NULL
+  values. Ratios are fractions from 0 to 1 and are `null` when their denominator
+  is zero. The distinct ratio uses the number of non-NULL values.
+- Numeric columns add min, max, and mean. Date and timestamp columns add
+  min and max. Text columns add length statistics and counts of empty and
+  whitespace-only values. Binary columns have empty example and frequency lists.
+- `sample_rows` contains up to 10 complete rows per table, selected in a
+  repeatable order by row fingerprint. SQL NULL becomes JSON `null`.
+  Exact decimals and dates are strings, and binary values use PostgreSQL hex.
+
+The exporter computes statistics and samples in a temporary PostgreSQL database.
+A matcher can look up a profile as
+`data["profiles"]["region"]["columns"]["region_description"]`. LLM4VKG's
+`TableDataset` and `DBSchemaGraph` accept `data["schema"]`. The original
+pipeline reads the schema and full records directly from PostgreSQL.
+
 ## License and attribution
 
 - Project code and documentation: [MIT](LICENSE).
