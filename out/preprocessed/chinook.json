@@ -1,0 +1,4126 @@
+{
+  "schema_name": "public",
+  "schema": {
+    "album": {
+      "table_name": "album",
+      "columns": [
+        {
+          "column_name": "album_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "artist_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "album_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "artist_id",
+          "foreign_table": "artist",
+          "foreign_column": "artist_id",
+          "constraint_name": "album_artist_id_fkey"
+        }
+      ]
+    },
+    "artist": {
+      "table_name": "artist",
+      "columns": [
+        {
+          "column_name": "artist_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "artist_id"
+      ],
+      "foreign_keys": []
+    },
+    "customer": {
+      "table_name": "customer",
+      "columns": [
+        {
+          "column_name": "customer_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "first_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "last_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "company",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "address",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "city",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "state",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "country",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "postal_code",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "phone",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "fax",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "email",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "support_rep_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "support_rep_id",
+          "foreign_table": "employee",
+          "foreign_column": "employee_id",
+          "constraint_name": "customer_support_rep_id_fkey"
+        }
+      ]
+    },
+    "employee": {
+      "table_name": "employee",
+      "columns": [
+        {
+          "column_name": "employee_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "last_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "first_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "reports_to",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "birth_date",
+          "data_type": "timestamp without time zone",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "hire_date",
+          "data_type": "timestamp without time zone",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "address",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "city",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "state",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "country",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "postal_code",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "phone",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "fax",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "email",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "employee_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "reports_to",
+          "foreign_table": "employee",
+          "foreign_column": "employee_id",
+          "constraint_name": "employee_reports_to_fkey"
+        }
+      ]
+    },
+    "genre": {
+      "table_name": "genre",
+      "columns": [
+        {
+          "column_name": "genre_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "genre_id"
+      ],
+      "foreign_keys": []
+    },
+    "invoice": {
+      "table_name": "invoice",
+      "columns": [
+        {
+          "column_name": "invoice_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "customer_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "invoice_date",
+          "data_type": "timestamp without time zone",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "billing_address",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "billing_city",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "billing_state",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "billing_country",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "billing_postal_code",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "total",
+          "data_type": "numeric",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "invoice_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "customer_id",
+          "foreign_table": "customer",
+          "foreign_column": "customer_id",
+          "constraint_name": "invoice_customer_id_fkey"
+        }
+      ]
+    },
+    "invoice_line": {
+      "table_name": "invoice_line",
+      "columns": [
+        {
+          "column_name": "invoice_line_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "invoice_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "track_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "unit_price",
+          "data_type": "numeric",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "quantity",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "invoice_line_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "invoice_id",
+          "foreign_table": "invoice",
+          "foreign_column": "invoice_id",
+          "constraint_name": "invoice_line_invoice_id_fkey"
+        },
+        {
+          "column_name": "track_id",
+          "foreign_table": "track",
+          "foreign_column": "track_id",
+          "constraint_name": "invoice_line_track_id_fkey"
+        }
+      ]
+    },
+    "media_type": {
+      "table_name": "media_type",
+      "columns": [
+        {
+          "column_name": "media_type_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "media_type_id"
+      ],
+      "foreign_keys": []
+    },
+    "playlist": {
+      "table_name": "playlist",
+      "columns": [
+        {
+          "column_name": "playlist_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "playlist_id"
+      ],
+      "foreign_keys": []
+    },
+    "playlist_track": {
+      "table_name": "playlist_track",
+      "columns": [
+        {
+          "column_name": "playlist_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "track_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "playlist_id",
+        "track_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "playlist_id",
+          "foreign_table": "playlist",
+          "foreign_column": "playlist_id",
+          "constraint_name": "playlist_track_playlist_id_fkey"
+        },
+        {
+          "column_name": "track_id",
+          "foreign_table": "track",
+          "foreign_column": "track_id",
+          "constraint_name": "playlist_track_track_id_fkey"
+        }
+      ]
+    },
+    "track": {
+      "table_name": "track",
+      "columns": [
+        {
+          "column_name": "track_id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "album_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "media_type_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "genre_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "composer",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "milliseconds",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "bytes",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "unit_price",
+          "data_type": "numeric",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "track_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "album_id",
+          "foreign_table": "album",
+          "foreign_column": "album_id",
+          "constraint_name": "track_album_id_fkey"
+        },
+        {
+          "column_name": "genre_id",
+          "foreign_table": "genre",
+          "foreign_column": "genre_id",
+          "constraint_name": "track_genre_id_fkey"
+        },
+        {
+          "column_name": "media_type_id",
+          "foreign_table": "media_type",
+          "foreign_column": "media_type_id",
+          "constraint_name": "track_media_type_id_fkey"
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "album": {
+      "row_count": 347,
+      "columns": {
+        "album_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 347,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "133",
+            "168",
+            "202",
+            "237",
+            "272",
+            "306",
+            "341",
+            "63",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "101",
+              "count": 1
+            },
+            {
+              "value": "102",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 347,
+            "mean": 174.0
+          }
+        },
+        "title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 347,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "...And Justice For All",
+            "Bach: Orchestral Suites Nos. 1 - 4",
+            "Cesta Básica",
+            "From The Muddy Banks Of The Wishkah [Live]",
+            "Jota Quest-1995",
+            "Minha Historia",
+            "Powerslave",
+            "Sex Machine",
+            "The Office, Season 1",
+            "[1997] Black Light Syndrome"
+          ],
+          "top_values": [
+            {
+              "value": "...And Justice For All",
+              "count": 1
+            },
+            {
+              "value": "20th Century Masters - The Millennium Collection: The Best of Scorpions",
+              "count": 1
+            },
+            {
+              "value": "A Copland Celebration, Vol. I",
+              "count": 1
+            },
+            {
+              "value": "A Matter of Life and Death",
+              "count": 1
+            },
+            {
+              "value": "A Real Dead One",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 95,
+            "mean_length": 22.69164265129683
+          }
+        },
+        "artist_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 204,
+          "distinct_ratio": 0.5878962536023055,
+          "examples": [
+            "1",
+            "120",
+            "143",
+            "19",
+            "215",
+            "235",
+            "258",
+            "4",
+            "78",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "90",
+              "count": 21
+            },
+            {
+              "value": "22",
+              "count": 14
+            },
+            {
+              "value": "58",
+              "count": 11
+            },
+            {
+              "value": "150",
+              "count": 10
+            },
+            {
+              "value": "50",
+              "count": 10
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 275,
+            "mean": 121.94236311239193
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "album_id": 104,
+          "title": "Live At Donington 1992 (Disc 2)",
+          "artist_id": 90
+        },
+        {
+          "album_id": 1,
+          "title": "For Those About To Rock We Salute You",
+          "artist_id": 1
+        },
+        {
+          "album_id": 303,
+          "title": "Sibelius: Finlandia",
+          "artist_id": 237
+        },
+        {
+          "album_id": 267,
+          "title": "Worlds",
+          "artist_id": 202
+        },
+        {
+          "album_id": 247,
+          "title": "Vinicius De Moraes",
+          "artist_id": 72
+        },
+        {
+          "album_id": 231,
+          "title": "Lost, Season 2",
+          "artist_id": 149
+        },
+        {
+          "album_id": 203,
+          "title": "A-Sides",
+          "artist_id": 132
+        },
+        {
+          "album_id": 220,
+          "title": "Transmission",
+          "artist_id": 143
+        },
+        {
+          "album_id": 6,
+          "title": "Jagged Little Pill",
+          "artist_id": 4
+        },
+        {
+          "album_id": 67,
+          "title": "Vault: Def Leppard's Greatest Hits",
+          "artist_id": 78
+        }
+      ]
+    },
+    "artist": {
+      "row_count": 275,
+      "columns": {
+        "artist_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 275,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "126",
+            "153",
+            "181",
+            "208",
+            "236",
+            "263",
+            "43",
+            "70",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "101",
+              "count": 1
+            },
+            {
+              "value": "102",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 275,
+            "mean": 138.0
+          }
+        },
+        "name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 275,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "A Cor Do Som",
+            "Barão Vermelho",
+            "Chris Cornell",
+            "Frank Sinatra",
+            "James Levine",
+            "Martin Roscoe",
+            "Os Mutantes",
+            "Santana",
+            "The Cult",
+            "Zeca Pagodinho"
+          ],
+          "top_values": [
+            {
+              "value": "A Cor Do Som",
+              "count": 1
+            },
+            {
+              "value": "AC/DC",
+              "count": 1
+            },
+            {
+              "value": "Aaron Copland & London Symphony Orchestra",
+              "count": 1
+            },
+            {
+              "value": "Aaron Goldberg",
+              "count": 1
+            },
+            {
+              "value": "Academy of St. Martin in the Fields & Sir Neville Marriner",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 85,
+            "mean_length": 20.574545454545454
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "artist_id": 252,
+          "name": "Amy Winehouse"
+        },
+        {
+          "artist_id": 194,
+          "name": "Sabotage E Instituto"
+        },
+        {
+          "artist_id": 130,
+          "name": "Skank"
+        },
+        {
+          "artist_id": 219,
+          "name": "Britten Sinfonia, Ivor Bolton & Lesley Garrett"
+        },
+        {
+          "artist_id": 240,
+          "name": "Gustav Mahler"
+        },
+        {
+          "artist_id": 141,
+          "name": "The Police"
+        },
+        {
+          "artist_id": 116,
+          "name": "Passengers"
+        },
+        {
+          "artist_id": 135,
+          "name": "System Of A Down"
+        },
+        {
+          "artist_id": 168,
+          "name": "Youssou N'Dour"
+        },
+        {
+          "artist_id": 188,
+          "name": "Mundo Livre S/A"
+        }
+      ]
+    },
+    "customer": {
+      "row_count": 59,
+      "columns": {
+        "customer_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 59,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "15",
+            "20",
+            "27",
+            "32",
+            "39",
+            "44",
+            "50",
+            "56",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "11",
+              "count": 1
+            },
+            {
+              "value": "12",
+              "count": 1
+            },
+            {
+              "value": "13",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 59,
+            "mean": 30.0
+          }
+        },
+        "first_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 57,
+          "distinct_ratio": 0.9661016949152542,
+          "examples": [
+            "Aaron",
+            "Dan",
+            "Emma",
+            "Fynn",
+            "Jack",
+            "Kara",
+            "Luís",
+            "Michelle",
+            "Robert",
+            "Wyatt"
+          ],
+          "top_values": [
+            {
+              "value": "Frank",
+              "count": 2
+            },
+            {
+              "value": "Mark",
+              "count": 2
+            },
+            {
+              "value": "Aaron",
+              "count": 1
+            },
+            {
+              "value": "Alexandre",
+              "count": 1
+            },
+            {
+              "value": "Astrid",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 9,
+            "mean_length": 5.762711864406779
+          }
+        },
+        "last_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 59,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Almeida",
+            "Cunningham",
+            "Gordon",
+            "Holý",
+            "Köhler",
+            "Mitchell",
+            "Peeters",
+            "Sampaio",
+            "Stevens",
+            "Zimmermann"
+          ],
+          "top_values": [
+            {
+              "value": "Almeida",
+              "count": 1
+            },
+            {
+              "value": "Barnett",
+              "count": 1
+            },
+            {
+              "value": "Bernard",
+              "count": 1
+            },
+            {
+              "value": "Brooks",
+              "count": 1
+            },
+            {
+              "value": "Brown",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 12,
+            "mean_length": 6.932203389830509
+          }
+        },
+        "company": {
+          "null_count": 49,
+          "null_ratio": 0.8305084745762712,
+          "distinct_count": 10,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Apple Inc.",
+            "Banco do Brasil S.A.",
+            "Embraer - Empresa Brasileira de Aeronáutica S.A.",
+            "Google Inc.",
+            "JetBrains s.r.o.",
+            "Microsoft Corporation",
+            "Riotur",
+            "Rogers Canada",
+            "Telus",
+            "Woodstock Discos"
+          ],
+          "top_values": [
+            {
+              "value": "Apple Inc.",
+              "count": 1
+            },
+            {
+              "value": "Banco do Brasil S.A.",
+              "count": 1
+            },
+            {
+              "value": "Embraer - Empresa Brasileira de Aeronáutica S.A.",
+              "count": 1
+            },
+            {
+              "value": "Google Inc.",
+              "count": 1
+            },
+            {
+              "value": "JetBrains s.r.o.",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 48,
+            "mean_length": 16.6
+          }
+        },
+        "address": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 59,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1 Infinite Loop",
+            "12,Community Centre",
+            "202 Hoxton Street",
+            "319 N. Frances Street",
+            "68, Rue Jouvence",
+            "8210 111 ST NW",
+            "C/ San Bernardo 85",
+            "Ordynacka 10",
+            "Rua Dr. Falcão Filho, 155",
+            "Via Degli Scipioni, 43"
+          ],
+          "top_values": [
+            {
+              "value": "1 Infinite Loop",
+              "count": 1
+            },
+            {
+              "value": "1 Microsoft Way",
+              "count": 1
+            },
+            {
+              "value": "1033 N Park Ave",
+              "count": 1
+            },
+            {
+              "value": "11, Place Bellecour",
+              "count": 1
+            },
+            {
+              "value": "110 Raeburn Pl",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 11,
+            "max_length": 40,
+            "mean_length": 17.88135593220339
+          }
+        },
+        "city": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 53,
+          "distinct_ratio": 0.8983050847457628,
+          "examples": [
+            "Amsterdam",
+            "Brasília",
+            "Cupertino",
+            "Fort Worth",
+            "Lyon",
+            "New York",
+            "Prague",
+            "Santiago",
+            "Toronto",
+            "Yellowknife"
+          ],
+          "top_values": [
+            {
+              "value": "Berlin",
+              "count": 2
+            },
+            {
+              "value": "London",
+              "count": 2
+            },
+            {
+              "value": "Mountain View",
+              "count": 2
+            },
+            {
+              "value": "Paris",
+              "count": 2
+            },
+            {
+              "value": "Prague",
+              "count": 2
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 19,
+            "mean_length": 7.779661016949152
+          }
+        },
+        "state": {
+          "null_count": 29,
+          "null_ratio": 0.4915254237288136,
+          "distinct_count": 25,
+          "distinct_ratio": 0.8333333333333334,
+          "examples": [
+            "AB",
+            "BC",
+            "Dublin",
+            "MA",
+            "NS",
+            "NV",
+            "QC",
+            "RM",
+            "UT",
+            "WI"
+          ],
+          "top_values": [
+            {
+              "value": "CA",
+              "count": 3
+            },
+            {
+              "value": "SP",
+              "count": 3
+            },
+            {
+              "value": "ON",
+              "count": 2
+            },
+            {
+              "value": "AB",
+              "count": 1
+            },
+            {
+              "value": "AZ",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 6,
+            "mean_length": 2.1666666666666665
+          }
+        },
+        "country": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 24,
+          "distinct_ratio": 0.4067796610169492,
+          "examples": [
+            "Argentina",
+            "Austria",
+            "Canada",
+            "Czech Republic",
+            "France",
+            "Hungary",
+            "Italy",
+            "Norway",
+            "Spain",
+            "United Kingdom"
+          ],
+          "top_values": [
+            {
+              "value": "USA",
+              "count": 13
+            },
+            {
+              "value": "Canada",
+              "count": 8
+            },
+            {
+              "value": "Brazil",
+              "count": 5
+            },
+            {
+              "value": "France",
+              "count": 5
+            },
+            {
+              "value": "Germany",
+              "count": 4
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 14,
+            "mean_length": 6.3559322033898304
+          }
+        },
+        "postal_code": {
+          "null_count": 4,
+          "null_ratio": 0.06779661016949153,
+          "distinct_count": 55,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "00-358",
+            "1000",
+            "110017",
+            "1720",
+            "32801",
+            "69002",
+            "84102",
+            "98052-8300",
+            "M6J 1V1",
+            "X1A 1N6"
+          ],
+          "top_values": [
+            {
+              "value": "00-358",
+              "count": 1
+            },
+            {
+              "value": "00192",
+              "count": 1
+            },
+            {
+              "value": "00530",
+              "count": 1
+            },
+            {
+              "value": "01007-010",
+              "count": 1
+            },
+            {
+              "value": "01310-200",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 10,
+            "mean_length": 6.036363636363636
+          }
+        },
+        "phone": {
+          "null_count": 1,
+          "null_ratio": 0.01694915254237288,
+          "distinct_count": 58,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "+1 (204) 452-6452",
+            "+1 (425) 882-8080",
+            "+1 (617) 522-1333",
+            "+1 (867) 920-2233",
+            "+33 03 80 73 66 99",
+            "+353 01 6792424",
+            "+44 020 7707 0707",
+            "+49 030 2141444",
+            "+55 (11) 3055-3278",
+            "+91 080 22289999"
+          ],
+          "top_values": [
+            {
+              "value": "+1 (204) 452-6452",
+              "count": 1
+            },
+            {
+              "value": "+1 (212) 221-3546",
+              "count": 1
+            },
+            {
+              "value": "+1 (312) 332-3232",
+              "count": 1
+            },
+            {
+              "value": "+1 (407) 999-7788",
+              "count": 1
+            },
+            {
+              "value": "+1 (408) 996-1010",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 14,
+            "max_length": 19,
+            "mean_length": 16.775862068965516
+          }
+        },
+        "fax": {
+          "null_count": 47,
+          "null_ratio": 0.7966101694915254,
+          "distinct_count": 12,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "+1 (212) 221-4679",
+            "+1 (408) 996-1011",
+            "+1 (425) 882-8081",
+            "+1 (604) 688-8756",
+            "+1 (650) 253-0000",
+            "+420 2 4172 5555",
+            "+55 (11) 3033-4564",
+            "+55 (11) 3055-8131",
+            "+55 (12) 3923-5566",
+            "+55 (61) 3363-7855"
+          ],
+          "top_values": [
+            {
+              "value": "+1 (212) 221-4679",
+              "count": 1
+            },
+            {
+              "value": "+1 (408) 996-1011",
+              "count": 1
+            },
+            {
+              "value": "+1 (425) 882-8081",
+              "count": 1
+            },
+            {
+              "value": "+1 (604) 688-8756",
+              "count": 1
+            },
+            {
+              "value": "+1 (650) 253-0000",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 16,
+            "max_length": 18,
+            "mean_length": 17.333333333333332
+          }
+        },
+        "email": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 59,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "aaronmitchell@yahoo.ca",
+            "diego.gutierrez@yahoo.ar",
+            "emma_jones@hotmail.com",
+            "fzimmermann@yahoo.de",
+            "jacksmith@microsoft.com",
+            "kachase@hotmail.com",
+            "luisrojas@yahoo.cl",
+            "mphilips12@shaw.ca",
+            "robbrown@shaw.ca",
+            "wyatt.girard@yahoo.fr"
+          ],
+          "top_values": [
+            {
+              "value": "aaronmitchell@yahoo.ca",
+              "count": 1
+            },
+            {
+              "value": "alero@uol.com.br",
+              "count": 1
+            },
+            {
+              "value": "astrid.gruber@apple.at",
+              "count": 1
+            },
+            {
+              "value": "bjorn.hansen@yahoo.no",
+              "count": 1
+            },
+            {
+              "value": "camille.bernard@yahoo.fr",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 15,
+            "max_length": 29,
+            "mean_length": 21.016949152542374
+          }
+        },
+        "support_rep_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3,
+          "distinct_ratio": 0.05084745762711865,
+          "examples": [
+            "3",
+            "4",
+            "5"
+          ],
+          "top_values": [
+            {
+              "value": "3",
+              "count": 21
+            },
+            {
+              "value": "4",
+              "count": 20
+            },
+            {
+              "value": "5",
+              "count": 18
+            }
+          ],
+          "numeric": {
+            "min": 3,
+            "max": 5,
+            "mean": 3.9491525423728815
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "customer_id": 9,
+          "first_name": "Kara",
+          "last_name": "Nielsen",
+          "company": null,
+          "address": "Sønder Boulevard 51",
+          "city": "Copenhagen",
+          "state": null,
+          "country": "Denmark",
+          "postal_code": "1720",
+          "phone": "+453 3331 9991",
+          "fax": null,
+          "email": "kara.nielsen@jubii.dk",
+          "support_rep_id": 4
+        },
+        {
+          "customer_id": 57,
+          "first_name": "Luis",
+          "last_name": "Rojas",
+          "company": null,
+          "address": "Calle Lira, 198",
+          "city": "Santiago",
+          "state": null,
+          "country": "Chile",
+          "postal_code": null,
+          "phone": "+56 (0)2 635 4444",
+          "fax": null,
+          "email": "luisrojas@yahoo.cl",
+          "support_rep_id": 5
+        },
+        {
+          "customer_id": 18,
+          "first_name": "Michelle",
+          "last_name": "Brooks",
+          "company": null,
+          "address": "627 Broadway",
+          "city": "New York",
+          "state": "NY",
+          "country": "USA",
+          "postal_code": "10012-2612",
+          "phone": "+1 (212) 221-3546",
+          "fax": "+1 (212) 221-4679",
+          "email": "michelleb@aol.com",
+          "support_rep_id": 3
+        },
+        {
+          "customer_id": 29,
+          "first_name": "Robert",
+          "last_name": "Brown",
+          "company": null,
+          "address": "796 Dundas Street West",
+          "city": "Toronto",
+          "state": "ON",
+          "country": "Canada",
+          "postal_code": "M6J 1V1",
+          "phone": "+1 (416) 363-8888",
+          "fax": null,
+          "email": "robbrown@shaw.ca",
+          "support_rep_id": 3
+        },
+        {
+          "customer_id": 34,
+          "first_name": "João",
+          "last_name": "Fernandes",
+          "company": null,
+          "address": "Rua da Assunção 53",
+          "city": "Lisbon",
+          "state": null,
+          "country": "Portugal",
+          "postal_code": null,
+          "phone": "+351 (213) 466-111",
+          "fax": null,
+          "email": "jfernandes@yahoo.pt",
+          "support_rep_id": 4
+        },
+        {
+          "customer_id": 43,
+          "first_name": "Isabelle",
+          "last_name": "Mercier",
+          "company": null,
+          "address": "68, Rue Jouvence",
+          "city": "Dijon",
+          "state": null,
+          "country": "France",
+          "postal_code": "21000",
+          "phone": "+33 03 80 73 66 99",
+          "fax": null,
+          "email": "isabelle_mercier@apple.fr",
+          "support_rep_id": 3
+        },
+        {
+          "customer_id": 27,
+          "first_name": "Patrick",
+          "last_name": "Gray",
+          "company": null,
+          "address": "1033 N Park Ave",
+          "city": "Tucson",
+          "state": "AZ",
+          "country": "USA",
+          "postal_code": "85719",
+          "phone": "+1 (520) 622-4200",
+          "fax": null,
+          "email": "patrick.gray@aol.com",
+          "support_rep_id": 4
+        },
+        {
+          "customer_id": 19,
+          "first_name": "Tim",
+          "last_name": "Goyer",
+          "company": "Apple Inc.",
+          "address": "1 Infinite Loop",
+          "city": "Cupertino",
+          "state": "CA",
+          "country": "USA",
+          "postal_code": "95014",
+          "phone": "+1 (408) 996-1010",
+          "fax": "+1 (408) 996-1011",
+          "email": "tgoyer@apple.com",
+          "support_rep_id": 3
+        },
+        {
+          "customer_id": 24,
+          "first_name": "Frank",
+          "last_name": "Ralston",
+          "company": null,
+          "address": "162 E Superior Street",
+          "city": "Chicago",
+          "state": "IL",
+          "country": "USA",
+          "postal_code": "60611",
+          "phone": "+1 (312) 332-3232",
+          "fax": null,
+          "email": "fralston@gmail.com",
+          "support_rep_id": 3
+        },
+        {
+          "customer_id": 46,
+          "first_name": "Hugh",
+          "last_name": "O'Reilly",
+          "company": null,
+          "address": "3 Chatham Street",
+          "city": "Dublin",
+          "state": "Dublin",
+          "country": "Ireland",
+          "postal_code": null,
+          "phone": "+353 01 6792424",
+          "fax": null,
+          "email": "hughoreilly@apple.ie",
+          "support_rep_id": 3
+        }
+      ]
+    },
+    "employee": {
+      "row_count": 8,
+      "columns": {
+        "employee_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "2",
+              "count": 1
+            },
+            {
+              "value": "3",
+              "count": 1
+            },
+            {
+              "value": "4",
+              "count": 1
+            },
+            {
+              "value": "5",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 8,
+            "mean": 4.5
+          }
+        },
+        "last_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Adams",
+            "Callahan",
+            "Edwards",
+            "Johnson",
+            "King",
+            "Mitchell",
+            "Park",
+            "Peacock"
+          ],
+          "top_values": [
+            {
+              "value": "Adams",
+              "count": 1
+            },
+            {
+              "value": "Callahan",
+              "count": 1
+            },
+            {
+              "value": "Edwards",
+              "count": 1
+            },
+            {
+              "value": "Johnson",
+              "count": 1
+            },
+            {
+              "value": "King",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 8,
+            "mean_length": 6.25
+          }
+        },
+        "first_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Andrew",
+            "Jane",
+            "Laura",
+            "Margaret",
+            "Michael",
+            "Nancy",
+            "Robert",
+            "Steve"
+          ],
+          "top_values": [
+            {
+              "value": "Andrew",
+              "count": 1
+            },
+            {
+              "value": "Jane",
+              "count": 1
+            },
+            {
+              "value": "Laura",
+              "count": 1
+            },
+            {
+              "value": "Margaret",
+              "count": 1
+            },
+            {
+              "value": "Michael",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 8,
+            "mean_length": 5.75
+          }
+        },
+        "title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 5,
+          "distinct_ratio": 0.625,
+          "examples": [
+            "General Manager",
+            "IT Manager",
+            "IT Staff",
+            "Sales Manager",
+            "Sales Support Agent"
+          ],
+          "top_values": [
+            {
+              "value": "Sales Support Agent",
+              "count": 3
+            },
+            {
+              "value": "IT Staff",
+              "count": 2
+            },
+            {
+              "value": "General Manager",
+              "count": 1
+            },
+            {
+              "value": "IT Manager",
+              "count": 1
+            },
+            {
+              "value": "Sales Manager",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 19,
+            "mean_length": 13.875
+          }
+        },
+        "reports_to": {
+          "null_count": 1,
+          "null_ratio": 0.125,
+          "distinct_count": 3,
+          "distinct_ratio": 0.42857142857142855,
+          "examples": [
+            "1",
+            "2",
+            "6"
+          ],
+          "top_values": [
+            {
+              "value": "2",
+              "count": 3
+            },
+            {
+              "value": "1",
+              "count": 2
+            },
+            {
+              "value": "6",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 6,
+            "mean": 2.857142857142857
+          }
+        },
+        "birth_date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1947-09-19 00:00:00",
+            "1958-12-08 00:00:00",
+            "1962-02-18 00:00:00",
+            "1965-03-03 00:00:00",
+            "1968-01-09 00:00:00",
+            "1970-05-29 00:00:00",
+            "1973-07-01 00:00:00",
+            "1973-08-29 00:00:00"
+          ],
+          "top_values": [
+            {
+              "value": "1947-09-19 00:00:00",
+              "count": 1
+            },
+            {
+              "value": "1958-12-08 00:00:00",
+              "count": 1
+            },
+            {
+              "value": "1962-02-18 00:00:00",
+              "count": 1
+            },
+            {
+              "value": "1965-03-03 00:00:00",
+              "count": 1
+            },
+            {
+              "value": "1968-01-09 00:00:00",
+              "count": 1
+            }
+          ],
+          "temporal": {
+            "min": "1947-09-19T00:00:00",
+            "max": "1973-08-29T00:00:00"
+          }
+        },
+        "hire_date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 0.875,
+          "examples": [
+            "2002-04-01 00:00:00",
+            "2002-05-01 00:00:00",
+            "2002-08-14 00:00:00",
+            "2003-05-03 00:00:00",
+            "2003-10-17 00:00:00",
+            "2004-01-02 00:00:00",
+            "2004-03-04 00:00:00"
+          ],
+          "top_values": [
+            {
+              "value": "2003-10-17 00:00:00",
+              "count": 2
+            },
+            {
+              "value": "2002-04-01 00:00:00",
+              "count": 1
+            },
+            {
+              "value": "2002-05-01 00:00:00",
+              "count": 1
+            },
+            {
+              "value": "2002-08-14 00:00:00",
+              "count": 1
+            },
+            {
+              "value": "2003-05-03 00:00:00",
+              "count": 1
+            }
+          ],
+          "temporal": {
+            "min": "2002-04-01T00:00:00",
+            "max": "2004-03-04T00:00:00"
+          }
+        },
+        "address": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1111 6 Ave SW",
+            "11120 Jasper Ave NW",
+            "5827 Bowness Road NW",
+            "590 Columbia Boulevard West",
+            "683 10 Street SW",
+            "7727B 41 Ave",
+            "825 8 Ave SW",
+            "923 7 ST NW"
+          ],
+          "top_values": [
+            {
+              "value": "1111 6 Ave SW",
+              "count": 1
+            },
+            {
+              "value": "11120 Jasper Ave NW",
+              "count": 1
+            },
+            {
+              "value": "5827 Bowness Road NW",
+              "count": 1
+            },
+            {
+              "value": "590 Columbia Boulevard West",
+              "count": 1
+            },
+            {
+              "value": "683 10 Street SW",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 11,
+            "max_length": 27,
+            "mean_length": 16.25
+          }
+        },
+        "city": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3,
+          "distinct_ratio": 0.375,
+          "examples": [
+            "Calgary",
+            "Edmonton",
+            "Lethbridge"
+          ],
+          "top_values": [
+            {
+              "value": "Calgary",
+              "count": 5
+            },
+            {
+              "value": "Lethbridge",
+              "count": 2
+            },
+            {
+              "value": "Edmonton",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 7,
+            "max_length": 10,
+            "mean_length": 7.875
+          }
+        },
+        "state": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.125,
+          "examples": [
+            "AB"
+          ],
+          "top_values": [
+            {
+              "value": "AB",
+              "count": 8
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 2,
+            "mean_length": 2.0
+          }
+        },
+        "country": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.125,
+          "examples": [
+            "Canada"
+          ],
+          "top_values": [
+            {
+              "value": "Canada",
+              "count": 8
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 6,
+            "max_length": 6,
+            "mean_length": 6.0
+          }
+        },
+        "postal_code": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "T1H 1Y8",
+            "T1K 5N8",
+            "T2P 2T3",
+            "T2P 5G3",
+            "T2P 5M5",
+            "T3B 0C5",
+            "T3B 1Y7",
+            "T5K 2N1"
+          ],
+          "top_values": [
+            {
+              "value": "T1H 1Y8",
+              "count": 1
+            },
+            {
+              "value": "T1K 5N8",
+              "count": 1
+            },
+            {
+              "value": "T2P 2T3",
+              "count": 1
+            },
+            {
+              "value": "T2P 5G3",
+              "count": 1
+            },
+            {
+              "value": "T2P 5M5",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 7,
+            "max_length": 7,
+            "mean_length": 7.0
+          }
+        },
+        "phone": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 0.875,
+          "examples": [
+            "+1 (403) 246-9887",
+            "+1 (403) 262-3443",
+            "+1 (403) 263-4423",
+            "+1 (403) 456-9986",
+            "+1 (403) 467-3351",
+            "+1 (780) 428-9482",
+            "1 (780) 836-9987"
+          ],
+          "top_values": [
+            {
+              "value": "+1 (403) 262-3443",
+              "count": 2
+            },
+            {
+              "value": "+1 (403) 246-9887",
+              "count": 1
+            },
+            {
+              "value": "+1 (403) 263-4423",
+              "count": 1
+            },
+            {
+              "value": "+1 (403) 456-9986",
+              "count": 1
+            },
+            {
+              "value": "+1 (403) 467-3351",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 16,
+            "max_length": 17,
+            "mean_length": 16.875
+          }
+        },
+        "fax": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "+1 (403) 246-9899",
+            "+1 (403) 262-3322",
+            "+1 (403) 262-6712",
+            "+1 (403) 263-4289",
+            "+1 (403) 456-8485",
+            "+1 (403) 467-8772",
+            "+1 (780) 428-3457",
+            "1 (780) 836-9543"
+          ],
+          "top_values": [
+            {
+              "value": "+1 (403) 246-9899",
+              "count": 1
+            },
+            {
+              "value": "+1 (403) 262-3322",
+              "count": 1
+            },
+            {
+              "value": "+1 (403) 262-6712",
+              "count": 1
+            },
+            {
+              "value": "+1 (403) 263-4289",
+              "count": 1
+            },
+            {
+              "value": "+1 (403) 456-8485",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 16,
+            "max_length": 17,
+            "mean_length": 16.875
+          }
+        },
+        "email": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "andrew@chinookcorp.com",
+            "jane@chinookcorp.com",
+            "laura@chinookcorp.com",
+            "margaret@chinookcorp.com",
+            "michael@chinookcorp.com",
+            "nancy@chinookcorp.com",
+            "robert@chinookcorp.com",
+            "steve@chinookcorp.com"
+          ],
+          "top_values": [
+            {
+              "value": "andrew@chinookcorp.com",
+              "count": 1
+            },
+            {
+              "value": "jane@chinookcorp.com",
+              "count": 1
+            },
+            {
+              "value": "laura@chinookcorp.com",
+              "count": 1
+            },
+            {
+              "value": "margaret@chinookcorp.com",
+              "count": 1
+            },
+            {
+              "value": "michael@chinookcorp.com",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 20,
+            "max_length": 24,
+            "mean_length": 21.75
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "employee_id": 6,
+          "last_name": "Mitchell",
+          "first_name": "Michael",
+          "title": "IT Manager",
+          "reports_to": 1,
+          "birth_date": "1973-07-01T00:00:00",
+          "hire_date": "2003-10-17T00:00:00",
+          "address": "5827 Bowness Road NW",
+          "city": "Calgary",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T3B 0C5",
+          "phone": "+1 (403) 246-9887",
+          "fax": "+1 (403) 246-9899",
+          "email": "michael@chinookcorp.com"
+        },
+        {
+          "employee_id": 4,
+          "last_name": "Park",
+          "first_name": "Margaret",
+          "title": "Sales Support Agent",
+          "reports_to": 2,
+          "birth_date": "1947-09-19T00:00:00",
+          "hire_date": "2003-05-03T00:00:00",
+          "address": "683 10 Street SW",
+          "city": "Calgary",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T2P 5G3",
+          "phone": "+1 (403) 263-4423",
+          "fax": "+1 (403) 263-4289",
+          "email": "margaret@chinookcorp.com"
+        },
+        {
+          "employee_id": 5,
+          "last_name": "Johnson",
+          "first_name": "Steve",
+          "title": "Sales Support Agent",
+          "reports_to": 2,
+          "birth_date": "1965-03-03T00:00:00",
+          "hire_date": "2003-10-17T00:00:00",
+          "address": "7727B 41 Ave",
+          "city": "Calgary",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T3B 1Y7",
+          "phone": "1 (780) 836-9987",
+          "fax": "1 (780) 836-9543",
+          "email": "steve@chinookcorp.com"
+        },
+        {
+          "employee_id": 7,
+          "last_name": "King",
+          "first_name": "Robert",
+          "title": "IT Staff",
+          "reports_to": 6,
+          "birth_date": "1970-05-29T00:00:00",
+          "hire_date": "2004-01-02T00:00:00",
+          "address": "590 Columbia Boulevard West",
+          "city": "Lethbridge",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T1K 5N8",
+          "phone": "+1 (403) 456-9986",
+          "fax": "+1 (403) 456-8485",
+          "email": "robert@chinookcorp.com"
+        },
+        {
+          "employee_id": 1,
+          "last_name": "Adams",
+          "first_name": "Andrew",
+          "title": "General Manager",
+          "reports_to": null,
+          "birth_date": "1962-02-18T00:00:00",
+          "hire_date": "2002-08-14T00:00:00",
+          "address": "11120 Jasper Ave NW",
+          "city": "Edmonton",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T5K 2N1",
+          "phone": "+1 (780) 428-9482",
+          "fax": "+1 (780) 428-3457",
+          "email": "andrew@chinookcorp.com"
+        },
+        {
+          "employee_id": 3,
+          "last_name": "Peacock",
+          "first_name": "Jane",
+          "title": "Sales Support Agent",
+          "reports_to": 2,
+          "birth_date": "1973-08-29T00:00:00",
+          "hire_date": "2002-04-01T00:00:00",
+          "address": "1111 6 Ave SW",
+          "city": "Calgary",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T2P 5M5",
+          "phone": "+1 (403) 262-3443",
+          "fax": "+1 (403) 262-6712",
+          "email": "jane@chinookcorp.com"
+        },
+        {
+          "employee_id": 8,
+          "last_name": "Callahan",
+          "first_name": "Laura",
+          "title": "IT Staff",
+          "reports_to": 6,
+          "birth_date": "1968-01-09T00:00:00",
+          "hire_date": "2004-03-04T00:00:00",
+          "address": "923 7 ST NW",
+          "city": "Lethbridge",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T1H 1Y8",
+          "phone": "+1 (403) 467-3351",
+          "fax": "+1 (403) 467-8772",
+          "email": "laura@chinookcorp.com"
+        },
+        {
+          "employee_id": 2,
+          "last_name": "Edwards",
+          "first_name": "Nancy",
+          "title": "Sales Manager",
+          "reports_to": 1,
+          "birth_date": "1958-12-08T00:00:00",
+          "hire_date": "2002-05-01T00:00:00",
+          "address": "825 8 Ave SW",
+          "city": "Calgary",
+          "state": "AB",
+          "country": "Canada",
+          "postal_code": "T2P 2T3",
+          "phone": "+1 (403) 262-3443",
+          "fax": "+1 (403) 262-3322",
+          "email": "nancy@chinookcorp.com"
+        }
+      ]
+    },
+    "genre": {
+      "row_count": 25,
+      "columns": {
+        "genre_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 25,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "11",
+            "14",
+            "17",
+            "19",
+            "21",
+            "24",
+            "3",
+            "6",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "11",
+              "count": 1
+            },
+            {
+              "value": "12",
+              "count": 1
+            },
+            {
+              "value": "13",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 25,
+            "mean": 13.0
+          }
+        },
+        "name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 25,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Alternative",
+            "Blues",
+            "Comedy",
+            "Electronica/Dance",
+            "Hip Hop/Rap",
+            "Metal",
+            "R&B/Soul",
+            "Rock",
+            "Science Fiction",
+            "World"
+          ],
+          "top_values": [
+            {
+              "value": "Alternative",
+              "count": 1
+            },
+            {
+              "value": "Alternative & Punk",
+              "count": 1
+            },
+            {
+              "value": "Blues",
+              "count": 1
+            },
+            {
+              "value": "Bossa Nova",
+              "count": 1
+            },
+            {
+              "value": "Classical",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 18,
+            "mean_length": 8.96
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "genre_id": 6,
+          "name": "Blues"
+        },
+        {
+          "genre_id": 8,
+          "name": "Reggae"
+        },
+        {
+          "genre_id": 10,
+          "name": "Soundtrack"
+        },
+        {
+          "genre_id": 12,
+          "name": "Easy Listening"
+        },
+        {
+          "genre_id": 20,
+          "name": "Sci Fi & Fantasy"
+        },
+        {
+          "genre_id": 1,
+          "name": "Rock"
+        },
+        {
+          "genre_id": 15,
+          "name": "Electronica/Dance"
+        },
+        {
+          "genre_id": 4,
+          "name": "Alternative & Punk"
+        },
+        {
+          "genre_id": 14,
+          "name": "R&B/Soul"
+        },
+        {
+          "genre_id": 21,
+          "name": "Drama"
+        }
+      ]
+    },
+    "invoice": {
+      "row_count": 412,
+      "columns": {
+        "invoice_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 412,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "14",
+            "181",
+            "222",
+            "263",
+            "304",
+            "346",
+            "387",
+            "57",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "101",
+              "count": 1
+            },
+            {
+              "value": "102",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 412,
+            "mean": 206.5
+          }
+        },
+        "customer_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 59,
+          "distinct_ratio": 0.14320388349514562,
+          "examples": [
+            "1",
+            "15",
+            "20",
+            "27",
+            "32",
+            "39",
+            "44",
+            "50",
+            "56",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 7
+            },
+            {
+              "value": "10",
+              "count": 7
+            },
+            {
+              "value": "11",
+              "count": 7
+            },
+            {
+              "value": "12",
+              "count": 7
+            },
+            {
+              "value": "13",
+              "count": 7
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 59,
+            "mean": 29.929611650485437
+          }
+        },
+        "invoice_date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 354,
+          "distinct_ratio": 0.8592233009708737,
+          "examples": [
+            "2021-01-01 00:00:00",
+            "2021-07-11 00:00:00",
+            "2022-02-08 00:00:00",
+            "2022-08-18 00:00:00",
+            "2023-03-18 00:00:00",
+            "2023-09-30 00:00:00",
+            "2024-04-25 00:00:00",
+            "2024-11-06 00:00:00",
+            "2025-06-02 00:00:00",
+            "2025-12-22 00:00:00"
+          ],
+          "top_values": [
+            {
+              "value": "2021-02-01 00:00:00",
+              "count": 2
+            },
+            {
+              "value": "2021-03-04 00:00:00",
+              "count": 2
+            },
+            {
+              "value": "2021-04-04 00:00:00",
+              "count": 2
+            },
+            {
+              "value": "2021-05-05 00:00:00",
+              "count": 2
+            },
+            {
+              "value": "2021-06-05 00:00:00",
+              "count": 2
+            }
+          ],
+          "temporal": {
+            "min": "2021-01-01T00:00:00",
+            "max": "2025-12-22T00:00:00"
+          }
+        },
+        "billing_address": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 59,
+          "distinct_ratio": 0.14320388349514562,
+          "examples": [
+            "1 Infinite Loop",
+            "12,Community Centre",
+            "202 Hoxton Street",
+            "319 N. Frances Street",
+            "68, Rue Jouvence",
+            "8210 111 ST NW",
+            "C/ San Bernardo 85",
+            "Ordynacka 10",
+            "Rua Dr. Falcão Filho, 155",
+            "Via Degli Scipioni, 43"
+          ],
+          "top_values": [
+            {
+              "value": "1 Infinite Loop",
+              "count": 7
+            },
+            {
+              "value": "1 Microsoft Way",
+              "count": 7
+            },
+            {
+              "value": "1033 N Park Ave",
+              "count": 7
+            },
+            {
+              "value": "11, Place Bellecour",
+              "count": 7
+            },
+            {
+              "value": "110 Raeburn Pl",
+              "count": 7
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 11,
+            "max_length": 40,
+            "mean_length": 17.883495145631066
+          }
+        },
+        "billing_city": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 53,
+          "distinct_ratio": 0.12864077669902912,
+          "examples": [
+            "Amsterdam",
+            "Brasília",
+            "Cupertino",
+            "Fort Worth",
+            "Lyon",
+            "New York",
+            "Prague",
+            "Santiago",
+            "Toronto",
+            "Yellowknife"
+          ],
+          "top_values": [
+            {
+              "value": "Berlin",
+              "count": 14
+            },
+            {
+              "value": "London",
+              "count": 14
+            },
+            {
+              "value": "Mountain View",
+              "count": 14
+            },
+            {
+              "value": "Paris",
+              "count": 14
+            },
+            {
+              "value": "Prague",
+              "count": 14
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 19,
+            "mean_length": 7.776699029126213
+          }
+        },
+        "billing_state": {
+          "null_count": 202,
+          "null_ratio": 0.49029126213592233,
+          "distinct_count": 25,
+          "distinct_ratio": 0.11904761904761904,
+          "examples": [
+            "AB",
+            "BC",
+            "Dublin",
+            "MA",
+            "NS",
+            "NV",
+            "QC",
+            "RM",
+            "UT",
+            "WI"
+          ],
+          "top_values": [
+            {
+              "value": "CA",
+              "count": 21
+            },
+            {
+              "value": "SP",
+              "count": 21
+            },
+            {
+              "value": "ON",
+              "count": 14
+            },
+            {
+              "value": "AB",
+              "count": 7
+            },
+            {
+              "value": "AZ",
+              "count": 7
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 6,
+            "mean_length": 2.1666666666666665
+          }
+        },
+        "billing_country": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 24,
+          "distinct_ratio": 0.05825242718446602,
+          "examples": [
+            "Argentina",
+            "Austria",
+            "Canada",
+            "Czech Republic",
+            "France",
+            "Hungary",
+            "Italy",
+            "Norway",
+            "Spain",
+            "United Kingdom"
+          ],
+          "top_values": [
+            {
+              "value": "USA",
+              "count": 91
+            },
+            {
+              "value": "Canada",
+              "count": 56
+            },
+            {
+              "value": "Brazil",
+              "count": 35
+            },
+            {
+              "value": "France",
+              "count": 35
+            },
+            {
+              "value": "Germany",
+              "count": 28
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 14,
+            "mean_length": 6.359223300970874
+          }
+        },
+        "billing_postal_code": {
+          "null_count": 28,
+          "null_ratio": 0.06796116504854369,
+          "distinct_count": 55,
+          "distinct_ratio": 0.14322916666666666,
+          "examples": [
+            "00-358",
+            "1000",
+            "110017",
+            "1720",
+            "32801",
+            "69002",
+            "84102",
+            "98052-8300",
+            "M6J 1V1",
+            "X1A 1N6"
+          ],
+          "top_values": [
+            {
+              "value": "00-358",
+              "count": 7
+            },
+            {
+              "value": "00192",
+              "count": 7
+            },
+            {
+              "value": "00530",
+              "count": 7
+            },
+            {
+              "value": "01007-010",
+              "count": 7
+            },
+            {
+              "value": "01310-200",
+              "count": 7
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 10,
+            "mean_length": 6.036458333333333
+          }
+        },
+        "total": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 23,
+          "distinct_ratio": 0.055825242718446605,
+          "examples": [
+            "0.99",
+            "1.99",
+            "11.94",
+            "15.86",
+            "17.91",
+            "21.86",
+            "25.86",
+            "5.94",
+            "7.96",
+            "9.91"
+          ],
+          "top_values": [
+            {
+              "value": "1.98",
+              "count": 111
+            },
+            {
+              "value": "3.96",
+              "count": 57
+            },
+            {
+              "value": "5.94",
+              "count": 56
+            },
+            {
+              "value": "0.99",
+              "count": 55
+            },
+            {
+              "value": "8.91",
+              "count": 54
+            }
+          ],
+          "numeric": {
+            "min": "0.99",
+            "max": "25.86",
+            "mean": 5.651941747572815
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "invoice_id": 289,
+          "customer_id": 28,
+          "invoice_date": "2024-06-26T00:00:00",
+          "billing_address": "302 S 700 E",
+          "billing_city": "Salt Lake City",
+          "billing_state": "UT",
+          "billing_country": "USA",
+          "billing_postal_code": "84102",
+          "total": "3.96"
+        },
+        {
+          "invoice_id": 309,
+          "customer_id": 22,
+          "invoice_date": "2024-09-26T00:00:00",
+          "billing_address": "120 S Orange Ave",
+          "billing_city": "Orlando",
+          "billing_state": "FL",
+          "billing_country": "USA",
+          "billing_postal_code": "32801",
+          "total": "3.98"
+        },
+        {
+          "invoice_id": 192,
+          "customer_id": 31,
+          "invoice_date": "2023-04-20T00:00:00",
+          "billing_address": "194A Chain Lake Drive",
+          "billing_city": "Halifax",
+          "billing_state": "NS",
+          "billing_country": "Canada",
+          "billing_postal_code": "B3S 1C5",
+          "total": "5.94"
+        },
+        {
+          "invoice_id": 281,
+          "customer_id": 47,
+          "invoice_date": "2024-05-25T00:00:00",
+          "billing_address": "Via Degli Scipioni, 43",
+          "billing_city": "Rome",
+          "billing_state": "RM",
+          "billing_country": "Italy",
+          "billing_postal_code": "00192",
+          "total": "1.98"
+        },
+        {
+          "invoice_id": 308,
+          "customer_id": 20,
+          "invoice_date": "2024-09-26T00:00:00",
+          "billing_address": "541 Del Medio Avenue",
+          "billing_city": "Mountain View",
+          "billing_state": "CA",
+          "billing_country": "USA",
+          "billing_postal_code": "94040-111",
+          "total": "3.98"
+        },
+        {
+          "invoice_id": 27,
+          "customer_id": 33,
+          "invoice_date": "2021-04-22T00:00:00",
+          "billing_address": "5112 48 Street",
+          "billing_city": "Yellowknife",
+          "billing_state": "NT",
+          "billing_country": "Canada",
+          "billing_postal_code": "X1A 1N6",
+          "total": "0.99"
+        },
+        {
+          "invoice_id": 39,
+          "customer_id": 27,
+          "invoice_date": "2021-06-10T00:00:00",
+          "billing_address": "1033 N Park Ave",
+          "billing_city": "Tucson",
+          "billing_state": "AZ",
+          "billing_country": "USA",
+          "billing_postal_code": "85719",
+          "total": "8.91"
+        },
+        {
+          "invoice_id": 249,
+          "customer_id": 46,
+          "invoice_date": "2023-12-27T00:00:00",
+          "billing_address": "3 Chatham Street",
+          "billing_city": "Dublin",
+          "billing_state": "Dublin",
+          "billing_country": "Ireland",
+          "billing_postal_code": null,
+          "total": "8.91"
+        },
+        {
+          "invoice_id": 53,
+          "customer_id": 44,
+          "invoice_date": "2021-08-11T00:00:00",
+          "billing_address": "Porthaninkatu 9",
+          "billing_city": "Helsinki",
+          "billing_state": null,
+          "billing_country": "Finland",
+          "billing_postal_code": "00530",
+          "total": "8.91"
+        },
+        {
+          "invoice_id": 296,
+          "customer_id": 7,
+          "invoice_date": "2024-07-27T00:00:00",
+          "billing_address": "Rotenturmstraße 4, 1010 Innere Stadt",
+          "billing_city": "Vienne",
+          "billing_state": null,
+          "billing_country": "Austria",
+          "billing_postal_code": "1010",
+          "total": "3.96"
+        }
+      ]
+    },
+    "invoice_line": {
+      "row_count": 2240,
+      "columns": {
+        "invoice_line_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2240,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "1221",
+            "1446",
+            "1670",
+            "1895",
+            "2117",
+            "325",
+            "55",
+            "774",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "1000",
+              "count": 1
+            },
+            {
+              "value": "1001",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 2240,
+            "mean": 1120.5
+          }
+        },
+        "invoice_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 412,
+          "distinct_ratio": 0.18392857142857144,
+          "examples": [
+            "1",
+            "14",
+            "181",
+            "222",
+            "263",
+            "304",
+            "346",
+            "387",
+            "57",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "103",
+              "count": 14
+            },
+            {
+              "value": "110",
+              "count": 14
+            },
+            {
+              "value": "117",
+              "count": 14
+            },
+            {
+              "value": "12",
+              "count": 14
+            },
+            {
+              "value": "124",
+              "count": 14
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 412,
+            "mean": 206.86875
+          }
+        },
+        "track_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1984,
+          "distinct_ratio": 0.8857142857142857,
+          "examples": [
+            "1",
+            "1359",
+            "1695",
+            "2048",
+            "236",
+            "2719",
+            "3044",
+            "3469",
+            "66",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1012",
+              "count": 2
+            },
+            {
+              "value": "1089",
+              "count": 2
+            },
+            {
+              "value": "1090",
+              "count": 2
+            },
+            {
+              "value": "1099",
+              "count": 2
+            },
+            {
+              "value": "1103",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 3500,
+            "mean": 1717.734375
+          }
+        },
+        "unit_price": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.0008928571428571428,
+          "examples": [
+            "0.99",
+            "1.99"
+          ],
+          "top_values": [
+            {
+              "value": "0.99",
+              "count": 2129
+            },
+            {
+              "value": "1.99",
+              "count": 111
+            }
+          ],
+          "numeric": {
+            "min": "0.99",
+            "max": "1.99",
+            "mean": 1.0395535714285713
+          }
+        },
+        "quantity": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.0004464285714285714,
+          "examples": [
+            "1"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 2240
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 1,
+            "mean": 1.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "invoice_line_id": 1630,
+          "invoice_id": 299,
+          "track_id": 2945,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 96,
+          "invoice_id": 18,
+          "track_id": 548,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 2017,
+          "invoice_id": 373,
+          "track_id": 1793,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 612,
+          "invoice_id": 114,
+          "track_id": 217,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 1718,
+          "invoice_id": 318,
+          "track_id": 3454,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 2096,
+          "invoice_id": 387,
+          "track_id": 2263,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 1903,
+          "invoice_id": 352,
+          "track_id": 1097,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 795,
+          "invoice_id": 145,
+          "track_id": 1353,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 2143,
+          "invoice_id": 396,
+          "track_id": 2537,
+          "unit_price": "0.99",
+          "quantity": 1
+        },
+        {
+          "invoice_line_id": 1503,
+          "invoice_id": 277,
+          "track_id": 2132,
+          "unit_price": "0.99",
+          "quantity": 1
+        }
+      ]
+    },
+    "media_type": {
+      "row_count": 5,
+      "columns": {
+        "media_type_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 5,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "2",
+              "count": 1
+            },
+            {
+              "value": "3",
+              "count": 1
+            },
+            {
+              "value": "4",
+              "count": 1
+            },
+            {
+              "value": "5",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 5,
+            "mean": 3.0
+          }
+        },
+        "name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 5,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "AAC audio file",
+            "MPEG audio file",
+            "Protected AAC audio file",
+            "Protected MPEG-4 video file",
+            "Purchased AAC audio file"
+          ],
+          "top_values": [
+            {
+              "value": "AAC audio file",
+              "count": 1
+            },
+            {
+              "value": "MPEG audio file",
+              "count": 1
+            },
+            {
+              "value": "Protected AAC audio file",
+              "count": 1
+            },
+            {
+              "value": "Protected MPEG-4 video file",
+              "count": 1
+            },
+            {
+              "value": "Purchased AAC audio file",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 14,
+            "max_length": 27,
+            "mean_length": 20.8
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "media_type_id": 4,
+          "name": "Purchased AAC audio file"
+        },
+        {
+          "media_type_id": 3,
+          "name": "Protected MPEG-4 video file"
+        },
+        {
+          "media_type_id": 5,
+          "name": "AAC audio file"
+        },
+        {
+          "media_type_id": 2,
+          "name": "Protected AAC audio file"
+        },
+        {
+          "media_type_id": 1,
+          "name": "MPEG audio file"
+        }
+      ]
+    },
+    "playlist": {
+      "row_count": 18,
+      "columns": {
+        "playlist_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 18,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "11",
+              "count": 1
+            },
+            {
+              "value": "12",
+              "count": 1
+            },
+            {
+              "value": "13",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 18,
+            "mean": 9.5
+          }
+        },
+        "name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 14,
+          "distinct_ratio": 0.7777777777777778,
+          "examples": [
+            "90’s Music",
+            "Audiobooks",
+            "Brazilian Music",
+            "Classical 101 - Deep Cuts",
+            "Classical 101 - Next Steps",
+            "Grunge",
+            "Heavy Metal Classic",
+            "Music",
+            "Music Videos",
+            "TV Shows"
+          ],
+          "top_values": [
+            {
+              "value": "Audiobooks",
+              "count": 2
+            },
+            {
+              "value": "Movies",
+              "count": 2
+            },
+            {
+              "value": "Music",
+              "count": 2
+            },
+            {
+              "value": "TV Shows",
+              "count": 2
+            },
+            {
+              "value": "90’s Music",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 26,
+            "mean_length": 12.055555555555555
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "playlist_id": 2,
+          "name": "Movies"
+        },
+        {
+          "playlist_id": 16,
+          "name": "Grunge"
+        },
+        {
+          "playlist_id": 14,
+          "name": "Classical 101 - Next Steps"
+        },
+        {
+          "playlist_id": 3,
+          "name": "TV Shows"
+        },
+        {
+          "playlist_id": 17,
+          "name": "Heavy Metal Classic"
+        },
+        {
+          "playlist_id": 15,
+          "name": "Classical 101 - The Basics"
+        },
+        {
+          "playlist_id": 4,
+          "name": "Audiobooks"
+        },
+        {
+          "playlist_id": 18,
+          "name": "On-The-Go 1"
+        },
+        {
+          "playlist_id": 9,
+          "name": "Music Videos"
+        },
+        {
+          "playlist_id": 1,
+          "name": "Music"
+        }
+      ]
+    },
+    "playlist_track": {
+      "row_count": 8715,
+      "columns": {
+        "playlist_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 14,
+          "distinct_ratio": 0.001606425702811245,
+          "examples": [
+            "1",
+            "10",
+            "11",
+            "13",
+            "14",
+            "16",
+            "17",
+            "3",
+            "5",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 3290
+            },
+            {
+              "value": "8",
+              "count": 3290
+            },
+            {
+              "value": "5",
+              "count": 1477
+            },
+            {
+              "value": "10",
+              "count": 213
+            },
+            {
+              "value": "3",
+              "count": 213
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 18,
+            "mean": 4.917039586919105
+          }
+        },
+        "track_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3503,
+          "distinct_ratio": 0.4019506597819851,
+          "examples": [
+            "1",
+            "1349",
+            "17",
+            "2049",
+            "24",
+            "275",
+            "31",
+            "345",
+            "647",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "3403",
+              "count": 5
+            },
+            {
+              "value": "3404",
+              "count": 5
+            },
+            {
+              "value": "3408",
+              "count": 5
+            },
+            {
+              "value": "3409",
+              "count": 5
+            },
+            {
+              "value": "3410",
+              "count": 5
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 3503,
+            "mean": 1767.0816982214571
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "playlist_id": 5,
+          "track_id": 3278
+        },
+        {
+          "playlist_id": 1,
+          "track_id": 32
+        },
+        {
+          "playlist_id": 5,
+          "track_id": 3009
+        },
+        {
+          "playlist_id": 12,
+          "track_id": 3448
+        },
+        {
+          "playlist_id": 10,
+          "track_id": 2829
+        },
+        {
+          "playlist_id": 1,
+          "track_id": 2110
+        },
+        {
+          "playlist_id": 5,
+          "track_id": 3276
+        },
+        {
+          "playlist_id": 1,
+          "track_id": 1951
+        },
+        {
+          "playlist_id": 1,
+          "track_id": 361
+        },
+        {
+          "playlist_id": 1,
+          "track_id": 1002
+        }
+      ]
+    },
+    "track": {
+      "row_count": 3503,
+      "columns": {
+        "track_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3503,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "1349",
+            "17",
+            "2049",
+            "24",
+            "275",
+            "31",
+            "345",
+            "647",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "1000",
+              "count": 1
+            },
+            {
+              "value": "1001",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 3503,
+            "mean": 1752.0
+          }
+        },
+        "name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3257,
+          "distinct_ratio": 0.9297744790179846,
+          "examples": [
+            "\"40\"",
+            "Blow Up The Outside World",
+            "Disenchanted Lullaby",
+            "God Part II",
+            "Lamentations of Jeremiah, First Set \\ Incipit Lamentatio",
+            "Natália",
+            "Question!",
+            "Spirit Walker",
+            "Thumbing My Way",
+            "Último Pau-De-Arara"
+          ],
+          "top_values": [
+            {
+              "value": "2 Minutes To Midnight",
+              "count": 5
+            },
+            {
+              "value": "Hallowed Be Thy Name",
+              "count": 5
+            },
+            {
+              "value": "Iron Maiden",
+              "count": 5
+            },
+            {
+              "value": "The Number Of The Beast",
+              "count": 5
+            },
+            {
+              "value": "The Trooper",
+              "count": 5
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 123,
+            "mean_length": 15.883242934627463
+          }
+        },
+        "album_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 347,
+          "distinct_ratio": 0.09905795032829004,
+          "examples": [
+            "1",
+            "133",
+            "168",
+            "202",
+            "237",
+            "272",
+            "306",
+            "341",
+            "63",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "141",
+              "count": 57
+            },
+            {
+              "value": "23",
+              "count": 34
+            },
+            {
+              "value": "73",
+              "count": 30
+            },
+            {
+              "value": "229",
+              "count": 26
+            },
+            {
+              "value": "230",
+              "count": 25
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 347,
+            "mean": 140.9294890094205
+          }
+        },
+        "media_type_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 5,
+          "distinct_ratio": 0.0014273479874393378,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 3034
+            },
+            {
+              "value": "2",
+              "count": 237
+            },
+            {
+              "value": "3",
+              "count": 214
+            },
+            {
+              "value": "5",
+              "count": 11
+            },
+            {
+              "value": "4",
+              "count": 7
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 5,
+            "mean": 1.2083928061661433
+          }
+        },
+        "genre_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 25,
+          "distinct_ratio": 0.007136739937196689,
+          "examples": [
+            "1",
+            "11",
+            "14",
+            "17",
+            "19",
+            "21",
+            "24",
+            "3",
+            "6",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1297
+            },
+            {
+              "value": "7",
+              "count": 579
+            },
+            {
+              "value": "3",
+              "count": 374
+            },
+            {
+              "value": "4",
+              "count": 332
+            },
+            {
+              "value": "2",
+              "count": 130
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 25,
+            "mean": 5.725378247216671
+          }
+        },
+        "composer": {
+          "null_count": 977,
+          "null_ratio": 0.2789037967456466,
+          "distinct_count": 853,
+          "distinct_ratio": 0.33768804433887567,
+          "examples": [
+            "A. F. Iommi, W. Ward, T. Butler, J. Osbourne",
+            "Big Bill Broonzy",
+            "Carlinhos Brown/Herbert Vianna",
+            "Deacon",
+            "Galley",
+            "James Hetfield",
+            "Karsh Kale",
+            "Mutantes",
+            "Sonny Curtis",
+            "roger glover"
+          ],
+          "top_values": [
+            {
+              "value": "Steve Harris",
+              "count": 80
+            },
+            {
+              "value": "U2",
+              "count": 44
+            },
+            {
+              "value": "Jagger/Richards",
+              "count": 35
+            },
+            {
+              "value": "Billy Corgan",
+              "count": 31
+            },
+            {
+              "value": "Kurt Cobain",
+              "count": 26
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 188,
+            "mean_length": 24.60688836104513
+          }
+        },
+        "milliseconds": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3080,
+          "distinct_ratio": 0.879246360262632,
+          "examples": [
+            "100153",
+            "168803",
+            "200489",
+            "225280",
+            "247327",
+            "262713",
+            "285727",
+            "321358",
+            "389146",
+            "99369"
+          ],
+          "top_values": [
+            {
+              "value": "240091",
+              "count": 4
+            },
+            {
+              "value": "158589",
+              "count": 3
+            },
+            {
+              "value": "161253",
+              "count": 3
+            },
+            {
+              "value": "180636",
+              "count": 3
+            },
+            {
+              "value": "189675",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 1071,
+            "max": 5286953,
+            "mean": 393599.2121039109
+          }
+        },
+        "bytes": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3501,
+          "distinct_ratio": 0.9994290608050242,
+          "examples": [
+            "10003747",
+            "12010865",
+            "2439206",
+            "4711776",
+            "5643213",
+            "6625000",
+            "7420347",
+            "8183872",
+            "8964369",
+            "9999506"
+          ],
+          "top_values": [
+            {
+              "value": "10323804",
+              "count": 2
+            },
+            {
+              "value": "17760384",
+              "count": 2
+            },
+            {
+              "value": "10003747",
+              "count": 1
+            },
+            {
+              "value": "10003794",
+              "count": 1
+            },
+            {
+              "value": "10005675",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 38747,
+            "max": 1059546140,
+            "mean": 33510207.065372538
+          }
+        },
+        "unit_price": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.0005709391949757351,
+          "examples": [
+            "0.99",
+            "1.99"
+          ],
+          "top_values": [
+            {
+              "value": "0.99",
+              "count": 3290
+            },
+            {
+              "value": "1.99",
+              "count": 213
+            }
+          ],
+          "numeric": {
+            "min": "0.99",
+            "max": "1.99",
+            "mean": 1.0508050242649158
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "track_id": 1289,
+          "name": "2 Minutes To Midnight",
+          "album_id": 102,
+          "media_type_id": 1,
+          "genre_id": 3,
+          "composer": "Smith/Dickinson",
+          "milliseconds": 366550,
+          "bytes": 8799380,
+          "unit_price": "0.99"
+        },
+        {
+          "track_id": 44,
+          "name": "You Learn",
+          "album_id": 6,
+          "media_type_id": 1,
+          "genre_id": 1,
+          "composer": "Alanis Morissette & Glenn Ballard",
+          "milliseconds": 239699,
+          "bytes": 7824837,
+          "unit_price": "0.99"
+        },
+        {
+          "track_id": 3358,
+          "name": "One Step Beyond",
+          "album_id": 264,
+          "media_type_id": 5,
+          "genre_id": 15,
+          "composer": "Karsh Kale",
+          "milliseconds": 366085,
+          "bytes": 6034098,
+          "unit_price": "0.99"
+        },
+        {
+          "track_id": 3233,
+          "name": "The Gun On Ice Planet Zero, Pt. 1",
+          "album_id": 253,
+          "media_type_id": 3,
+          "genre_id": 20,
+          "composer": null,
+          "milliseconds": 2907615,
+          "bytes": 540980196,
+          "unit_price": "1.99"
+        },
+        {
+          "track_id": 2863,
+          "name": "Further Instructions",
+          "album_id": 229,
+          "media_type_id": 3,
+          "genre_id": 19,
+          "composer": null,
+          "milliseconds": 2563980,
+          "bytes": 502041019,
+          "unit_price": "1.99"
+        },
+        {
+          "track_id": 1002,
+          "name": "Another Round",
+          "album_id": 80,
+          "media_type_id": 1,
+          "genre_id": 1,
+          "composer": "Dave Grohl, Taylor Hawkins, Nate Mendel, Chris Shiflett/FOO FIGHTERS",
+          "milliseconds": 265848,
+          "bytes": 8752670,
+          "unit_price": "0.99"
+        },
+        {
+          "track_id": 2864,
+          "name": "Orientation",
+          "album_id": 231,
+          "media_type_id": 3,
+          "genre_id": 19,
+          "composer": null,
+          "milliseconds": 2609083,
+          "bytes": 500600434,
+          "unit_price": "1.99"
+        },
+        {
+          "track_id": 1676,
+          "name": "Música Ambiente",
+          "album_id": 139,
+          "media_type_id": 1,
+          "genre_id": 7,
+          "composer": "Renato Russo",
+          "milliseconds": 247614,
+          "bytes": 8234388,
+          "unit_price": "0.99"
+        },
+        {
+          "track_id": 305,
+          "name": "Pensamento",
+          "album_id": 27,
+          "media_type_id": 1,
+          "genre_id": 8,
+          "composer": "Bino/Da Gama/Ras Bernardo",
+          "milliseconds": 192391,
+          "bytes": 6399761,
+          "unit_price": "0.99"
+        },
+        {
+          "track_id": 1362,
+          "name": "Dream Of Mirrors",
+          "album_id": 109,
+          "media_type_id": 1,
+          "genre_id": 1,
+          "composer": "Janick Gers/Steve Harris",
+          "milliseconds": 578324,
+          "bytes": 23134336,
+          "unit_price": "0.99"
+        }
+      ]
+    }
+  }
+}

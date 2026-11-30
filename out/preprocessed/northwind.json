@@ -1,0 +1,5664 @@
+{
+  "schema_name": "public",
+  "schema": {
+    "categories": {
+      "table_name": "categories",
+      "columns": [
+        {
+          "column_name": "category_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "category_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "description",
+          "data_type": "text",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "picture",
+          "data_type": "bytea",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "category_id"
+      ],
+      "foreign_keys": []
+    },
+    "customer_customer_demo": {
+      "table_name": "customer_customer_demo",
+      "columns": [
+        {
+          "column_name": "customer_id",
+          "data_type": "character varying",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "customer_type_id",
+          "data_type": "character varying",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "customer_id",
+        "customer_type_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "customer_type_id",
+          "foreign_table": "customer_demographics",
+          "foreign_column": "customer_type_id",
+          "constraint_name": "fk_customer_customer_demo_customer_demographics"
+        },
+        {
+          "column_name": "customer_id",
+          "foreign_table": "customers",
+          "foreign_column": "customer_id",
+          "constraint_name": "fk_customer_customer_demo_customers"
+        }
+      ]
+    },
+    "customer_demographics": {
+      "table_name": "customer_demographics",
+      "columns": [
+        {
+          "column_name": "customer_type_id",
+          "data_type": "character varying",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "customer_desc",
+          "data_type": "text",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "customer_type_id"
+      ],
+      "foreign_keys": []
+    },
+    "customers": {
+      "table_name": "customers",
+      "columns": [
+        {
+          "column_name": "customer_id",
+          "data_type": "character varying",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "company_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "contact_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "contact_title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "address",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "city",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "region",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "postal_code",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "country",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "phone",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "fax",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "foreign_keys": []
+    },
+    "employee_territories": {
+      "table_name": "employee_territories",
+      "columns": [
+        {
+          "column_name": "employee_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "territory_id",
+          "data_type": "character varying",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "employee_id",
+        "territory_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "employee_id",
+          "foreign_table": "employees",
+          "foreign_column": "employee_id",
+          "constraint_name": "fk_employee_territories_employees"
+        },
+        {
+          "column_name": "territory_id",
+          "foreign_table": "territories",
+          "foreign_column": "territory_id",
+          "constraint_name": "fk_employee_territories_territories"
+        }
+      ]
+    },
+    "employees": {
+      "table_name": "employees",
+      "columns": [
+        {
+          "column_name": "employee_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "last_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "first_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "title_of_courtesy",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "birth_date",
+          "data_type": "date",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "hire_date",
+          "data_type": "date",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "address",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "city",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "region",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "postal_code",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "country",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "home_phone",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "extension",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "photo",
+          "data_type": "bytea",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "notes",
+          "data_type": "text",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "reports_to",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "photo_path",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "employee_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "reports_to",
+          "foreign_table": "employees",
+          "foreign_column": "employee_id",
+          "constraint_name": "fk_employees_employees"
+        }
+      ]
+    },
+    "order_details": {
+      "table_name": "order_details",
+      "columns": [
+        {
+          "column_name": "order_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "product_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "unit_price",
+          "data_type": "real",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "quantity",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "discount",
+          "data_type": "real",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "order_id",
+        "product_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "order_id",
+          "foreign_table": "orders",
+          "foreign_column": "order_id",
+          "constraint_name": "fk_order_details_orders"
+        },
+        {
+          "column_name": "product_id",
+          "foreign_table": "products",
+          "foreign_column": "product_id",
+          "constraint_name": "fk_order_details_products"
+        }
+      ]
+    },
+    "orders": {
+      "table_name": "orders",
+      "columns": [
+        {
+          "column_name": "order_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "customer_id",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "employee_id",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "order_date",
+          "data_type": "date",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "required_date",
+          "data_type": "date",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "shipped_date",
+          "data_type": "date",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "ship_via",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "freight",
+          "data_type": "real",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "ship_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "ship_address",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "ship_city",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "ship_region",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "ship_postal_code",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "ship_country",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "order_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "customer_id",
+          "foreign_table": "customers",
+          "foreign_column": "customer_id",
+          "constraint_name": "fk_orders_customers"
+        },
+        {
+          "column_name": "employee_id",
+          "foreign_table": "employees",
+          "foreign_column": "employee_id",
+          "constraint_name": "fk_orders_employees"
+        },
+        {
+          "column_name": "ship_via",
+          "foreign_table": "shippers",
+          "foreign_column": "shipper_id",
+          "constraint_name": "fk_orders_shippers"
+        }
+      ]
+    },
+    "products": {
+      "table_name": "products",
+      "columns": [
+        {
+          "column_name": "product_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "product_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "supplier_id",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "category_id",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "quantity_per_unit",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "unit_price",
+          "data_type": "real",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "units_in_stock",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "units_on_order",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "reorder_level",
+          "data_type": "smallint",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "discontinued",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "category_id",
+          "foreign_table": "categories",
+          "foreign_column": "category_id",
+          "constraint_name": "fk_products_categories"
+        },
+        {
+          "column_name": "supplier_id",
+          "foreign_table": "suppliers",
+          "foreign_column": "supplier_id",
+          "constraint_name": "fk_products_suppliers"
+        }
+      ]
+    },
+    "region": {
+      "table_name": "region",
+      "columns": [
+        {
+          "column_name": "region_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "region_description",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "region_id"
+      ],
+      "foreign_keys": []
+    },
+    "shippers": {
+      "table_name": "shippers",
+      "columns": [
+        {
+          "column_name": "shipper_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "company_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "phone",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "shipper_id"
+      ],
+      "foreign_keys": []
+    },
+    "suppliers": {
+      "table_name": "suppliers",
+      "columns": [
+        {
+          "column_name": "supplier_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "company_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "contact_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "contact_title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "address",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "city",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "region",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "postal_code",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "country",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "phone",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "fax",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "homepage",
+          "data_type": "text",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "supplier_id"
+      ],
+      "foreign_keys": []
+    },
+    "territories": {
+      "table_name": "territories",
+      "columns": [
+        {
+          "column_name": "territory_id",
+          "data_type": "character varying",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "territory_description",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "region_id",
+          "data_type": "smallint",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "territory_id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "region_id",
+          "foreign_table": "region",
+          "foreign_column": "region_id",
+          "constraint_name": "fk_territories_region"
+        }
+      ]
+    },
+    "us_states": {
+      "table_name": "us_states",
+      "columns": [
+        {
+          "column_name": "state_id",
+          "data_type": "smallint",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "state_name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "state_abbr",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "state_region",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "state_id"
+      ],
+      "foreign_keys": []
+    }
+  },
+  "profiles": {
+    "categories": {
+      "row_count": 8,
+      "columns": {
+        "category_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "2",
+              "count": 1
+            },
+            {
+              "value": "3",
+              "count": 1
+            },
+            {
+              "value": "4",
+              "count": 1
+            },
+            {
+              "value": "5",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 8,
+            "mean": 4.5
+          }
+        },
+        "category_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Beverages",
+            "Condiments",
+            "Confections",
+            "Dairy Products",
+            "Grains/Cereals",
+            "Meat/Poultry",
+            "Produce",
+            "Seafood"
+          ],
+          "top_values": [
+            {
+              "value": "Beverages",
+              "count": 1
+            },
+            {
+              "value": "Condiments",
+              "count": 1
+            },
+            {
+              "value": "Confections",
+              "count": 1
+            },
+            {
+              "value": "Dairy Products",
+              "count": 1
+            },
+            {
+              "value": "Grains/Cereals",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 7,
+            "max_length": 14,
+            "mean_length": 10.5
+          }
+        },
+        "description": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Breads, crackers, pasta, and cereal",
+            "Cheeses",
+            "Desserts, candies, and sweet breads",
+            "Dried fruit and bean curd",
+            "Prepared meats",
+            "Seaweed and fish",
+            "Soft drinks, coffees, teas, beers, and ales",
+            "Sweet and savory sauces, relishes, spreads, and seasonings"
+          ],
+          "top_values": [
+            {
+              "value": "Breads, crackers, pasta, and cereal",
+              "count": 1
+            },
+            {
+              "value": "Cheeses",
+              "count": 1
+            },
+            {
+              "value": "Desserts, candies, and sweet breads",
+              "count": 1
+            },
+            {
+              "value": "Dried fruit and bean curd",
+              "count": 1
+            },
+            {
+              "value": "Prepared meats",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 7,
+            "max_length": 58,
+            "mean_length": 29.125
+          }
+        },
+        "picture": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.125,
+          "examples": [],
+          "top_values": []
+        }
+      },
+      "sample_rows": [
+        {
+          "category_id": 4,
+          "category_name": "Dairy Products",
+          "description": "Cheeses",
+          "picture": "\\x"
+        },
+        {
+          "category_id": 6,
+          "category_name": "Meat/Poultry",
+          "description": "Prepared meats",
+          "picture": "\\x"
+        },
+        {
+          "category_id": 7,
+          "category_name": "Produce",
+          "description": "Dried fruit and bean curd",
+          "picture": "\\x"
+        },
+        {
+          "category_id": 2,
+          "category_name": "Condiments",
+          "description": "Sweet and savory sauces, relishes, spreads, and seasonings",
+          "picture": "\\x"
+        },
+        {
+          "category_id": 5,
+          "category_name": "Grains/Cereals",
+          "description": "Breads, crackers, pasta, and cereal",
+          "picture": "\\x"
+        },
+        {
+          "category_id": 8,
+          "category_name": "Seafood",
+          "description": "Seaweed and fish",
+          "picture": "\\x"
+        },
+        {
+          "category_id": 1,
+          "category_name": "Beverages",
+          "description": "Soft drinks, coffees, teas, beers, and ales",
+          "picture": "\\x"
+        },
+        {
+          "category_id": 3,
+          "category_name": "Confections",
+          "description": "Desserts, candies, and sweet breads",
+          "picture": "\\x"
+        }
+      ]
+    },
+    "customer_customer_demo": {
+      "row_count": 0,
+      "columns": {
+        "customer_id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        },
+        "customer_type_id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "customer_demographics": {
+      "row_count": 0,
+      "columns": {
+        "customer_type_id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        },
+        "customer_desc": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "customers": {
+      "row_count": 91,
+      "columns": {
+        "customer_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 91,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "ALFKI",
+            "BSBEV",
+            "FAMIA",
+            "GOURL",
+            "LAMAI",
+            "MEREP",
+            "QUEDE",
+            "SAVEA",
+            "TRADH",
+            "WOLZA"
+          ],
+          "top_values": [
+            {
+              "value": "ALFKI",
+              "count": 1
+            },
+            {
+              "value": "ANATR",
+              "count": 1
+            },
+            {
+              "value": "ANTON",
+              "count": 1
+            },
+            {
+              "value": "AROUT",
+              "count": 1
+            },
+            {
+              "value": "BERGS",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 5,
+            "mean_length": 5.0
+          }
+        },
+        "company_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 91,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Alfreds Futterkiste",
+            "Bólido Comidas preparadas",
+            "Ernst Handel",
+            "Galería del gastrónomo",
+            "LILA-Supermercado",
+            "Maison Dewey",
+            "Princesa Isabel Vinhos",
+            "Santé Gourmet",
+            "Tortuga Restaurante",
+            "Wolski  Zajazd"
+          ],
+          "top_values": [
+            {
+              "value": "Alfreds Futterkiste",
+              "count": 1
+            },
+            {
+              "value": "Ana Trujillo Emparedados y helados",
+              "count": 1
+            },
+            {
+              "value": "Antonio Moreno Taquería",
+              "count": 1
+            },
+            {
+              "value": "Around the Horn",
+              "count": 1
+            },
+            {
+              "value": "B's Beverages",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 36,
+            "mean_length": 18.9010989010989
+          }
+        },
+        "contact_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 91,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Alejandra Camino",
+            "Bernardo Batista",
+            "Elizabeth Brown",
+            "Hari Kumar",
+            "Jean Fresnière",
+            "Liu Wong",
+            "Mary Saveley",
+            "Paul Henriot",
+            "Roland Mendel",
+            "Zbyszek Piestrzeniewicz"
+          ],
+          "top_values": [
+            {
+              "value": "Alejandra Camino",
+              "count": 1
+            },
+            {
+              "value": "Alexander Feuer",
+              "count": 1
+            },
+            {
+              "value": "Ana Trujillo",
+              "count": 1
+            },
+            {
+              "value": "Anabela Domingues",
+              "count": 1
+            },
+            {
+              "value": "André Fonseca",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 23,
+            "mean_length": 13.934065934065934
+          }
+        },
+        "contact_title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 12,
+          "distinct_ratio": 0.13186813186813187,
+          "examples": [
+            "Accounting Manager",
+            "Assistant Sales Agent",
+            "Assistant Sales Representative",
+            "Marketing Assistant",
+            "Marketing Manager",
+            "Owner",
+            "Owner/Marketing Assistant",
+            "Sales Agent",
+            "Sales Associate",
+            "Sales Representative"
+          ],
+          "top_values": [
+            {
+              "value": "Owner",
+              "count": 17
+            },
+            {
+              "value": "Sales Representative",
+              "count": 17
+            },
+            {
+              "value": "Marketing Manager",
+              "count": 12
+            },
+            {
+              "value": "Sales Manager",
+              "count": 11
+            },
+            {
+              "value": "Accounting Manager",
+              "count": 10
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 30,
+            "mean_length": 14.956043956043956
+          }
+        },
+        "address": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 91,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1 rue Alsace-Lorraine",
+            "25, rue Lauriston",
+            "59 rue de l'Abbaye",
+            "Adenauerallee 900",
+            "Berguvsvägen  8",
+            "Cerrito 333",
+            "Hauptstr. 29",
+            "Mehrheimerstr. 369",
+            "Smagsloget 45",
+            "Åkergatan 24"
+          ],
+          "top_values": [
+            {
+              "value": "1 rue Alsace-Lorraine",
+              "count": 1
+            },
+            {
+              "value": "12 Orchestra Terrace",
+              "count": 1
+            },
+            {
+              "value": "12, rue des Bouchers",
+              "count": 1
+            },
+            {
+              "value": "120 Hanover Sq.",
+              "count": 1
+            },
+            {
+              "value": "184, chaussée de Tournai",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 11,
+            "max_length": 46,
+            "mean_length": 18.692307692307693
+          }
+        },
+        "city": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 69,
+          "distinct_ratio": 0.7582417582417582,
+          "examples": [
+            "Aachen",
+            "Bern",
+            "Caracas",
+            "Frankfurt a.M.",
+            "Lander",
+            "Madrid",
+            "Oulu",
+            "Salzburg",
+            "Stuttgart",
+            "Århus"
+          ],
+          "top_values": [
+            {
+              "value": "London",
+              "count": 6
+            },
+            {
+              "value": "México D.F.",
+              "count": 5
+            },
+            {
+              "value": "Sao Paulo",
+              "count": 4
+            },
+            {
+              "value": "Buenos Aires",
+              "count": 3
+            },
+            {
+              "value": "Madrid",
+              "count": 3
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 15,
+            "mean_length": 8.010989010989011
+          }
+        },
+        "region": {
+          "null_count": 60,
+          "null_ratio": 0.6593406593406593,
+          "distinct_count": 18,
+          "distinct_ratio": 0.5806451612903226,
+          "examples": [
+            "AK",
+            "BC",
+            "Co. Cork",
+            "ID",
+            "Lara",
+            "NM",
+            "OR",
+            "RJ",
+            "Táchira",
+            "WY"
+          ],
+          "top_values": [
+            {
+              "value": "SP",
+              "count": 6
+            },
+            {
+              "value": "OR",
+              "count": 4
+            },
+            {
+              "value": "RJ",
+              "count": 3
+            },
+            {
+              "value": "WA",
+              "count": 3
+            },
+            {
+              "value": "BC",
+              "count": 2
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 13,
+            "mean_length": 3.2580645161290325
+          }
+        },
+        "postal_code": {
+          "null_count": 1,
+          "null_ratio": 0.01098901098901099,
+          "distinct_count": 86,
+          "distinct_ratio": 0.9555555555555556,
+          "examples": [
+            "01-012",
+            "05033",
+            "10100",
+            "24100",
+            "42100",
+            "59801",
+            "8010",
+            "97403",
+            "H1J 1C3",
+            "WX3 6FW"
+          ],
+          "top_values": [
+            {
+              "value": "1010",
+              "count": 3
+            },
+            {
+              "value": "05033",
+              "count": 2
+            },
+            {
+              "value": "44000",
+              "count": 2
+            },
+            {
+              "value": "01-012",
+              "count": 1
+            },
+            {
+              "value": "01307",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 9,
+            "mean_length": 5.566666666666666
+          }
+        },
+        "country": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 21,
+          "distinct_ratio": 0.23076923076923078,
+          "examples": [
+            "Argentina",
+            "Belgium",
+            "Canada",
+            "Finland",
+            "Germany",
+            "Mexico",
+            "Poland",
+            "Spain",
+            "Switzerland",
+            "Venezuela"
+          ],
+          "top_values": [
+            {
+              "value": "USA",
+              "count": 13
+            },
+            {
+              "value": "France",
+              "count": 11
+            },
+            {
+              "value": "Germany",
+              "count": 11
+            },
+            {
+              "value": "Brazil",
+              "count": 9
+            },
+            {
+              "value": "UK",
+              "count": 7
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 11,
+            "mean_length": 5.78021978021978
+          }
+        },
+        "phone": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 91,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "(02) 201 24 67",
+            "(11) 555-2167",
+            "(171) 555-7788",
+            "(307) 555-4680",
+            "(503) 555-6874",
+            "(907) 555-7584",
+            "030-0074321",
+            "07-98 92 35",
+            "40.32.21.21",
+            "981-443655"
+          ],
+          "top_values": [
+            {
+              "value": "(02) 201 24 67",
+              "count": 1
+            },
+            {
+              "value": "(071) 23 67 22 20",
+              "count": 1
+            },
+            {
+              "value": "(1) 123-5555",
+              "count": 1
+            },
+            {
+              "value": "(1) 135-5333",
+              "count": 1
+            },
+            {
+              "value": "(1) 135-5555",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 17,
+            "mean_length": 12.395604395604396
+          }
+        },
+        "fax": {
+          "null_count": 22,
+          "null_ratio": 0.24175824175824176,
+          "distinct_count": 69,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "(02) 201 24 68",
+            "(1) 47.55.60.20",
+            "(206) 555-2174",
+            "(5) 545-3745",
+            "(514) 555-8055",
+            "(91) 555 91 99",
+            "035-640231",
+            "0921-12 34 67",
+            "61.77.61.11",
+            "981-443655"
+          ],
+          "top_values": [
+            {
+              "value": "(02) 201 24 68",
+              "count": 1
+            },
+            {
+              "value": "(071) 23 67 22 21",
+              "count": 1
+            },
+            {
+              "value": "(1) 123-5556",
+              "count": 1
+            },
+            {
+              "value": "(1) 135-4892",
+              "count": 1
+            },
+            {
+              "value": "(1) 135-5535",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 9,
+            "max_length": 17,
+            "mean_length": 12.318840579710145
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "customer_id": "WHITC",
+          "company_name": "White Clover Markets",
+          "contact_name": "Karl Jablonski",
+          "contact_title": "Owner",
+          "address": "305 - 14th Ave. S. Suite 3B",
+          "city": "Seattle",
+          "region": "WA",
+          "postal_code": "98128",
+          "country": "USA",
+          "phone": "(206) 555-4112",
+          "fax": "(206) 555-4115"
+        },
+        {
+          "customer_id": "SANTG",
+          "company_name": "Santé Gourmet",
+          "contact_name": "Jonas Bergulfsen",
+          "contact_title": "Owner",
+          "address": "Erling Skakkes gate 78",
+          "city": "Stavern",
+          "region": null,
+          "postal_code": "4110",
+          "country": "Norway",
+          "phone": "07-98 92 35",
+          "fax": "07-98 92 47"
+        },
+        {
+          "customer_id": "CENTC",
+          "company_name": "Centro comercial Moctezuma",
+          "contact_name": "Francisco Chang",
+          "contact_title": "Marketing Manager",
+          "address": "Sierras de Granada 9993",
+          "city": "México D.F.",
+          "region": null,
+          "postal_code": "05022",
+          "country": "Mexico",
+          "phone": "(5) 555-3392",
+          "fax": "(5) 555-7293"
+        },
+        {
+          "customer_id": "RANCH",
+          "company_name": "Rancho grande",
+          "contact_name": "Sergio Gutiérrez",
+          "contact_title": "Sales Representative",
+          "address": "Av. del Libertador 900",
+          "city": "Buenos Aires",
+          "region": null,
+          "postal_code": "1010",
+          "country": "Argentina",
+          "phone": "(1) 123-5555",
+          "fax": "(1) 123-5556"
+        },
+        {
+          "customer_id": "WANDK",
+          "company_name": "Die Wandernde Kuh",
+          "contact_name": "Rita Müller",
+          "contact_title": "Sales Representative",
+          "address": "Adenauerallee 900",
+          "city": "Stuttgart",
+          "region": null,
+          "postal_code": "70563",
+          "country": "Germany",
+          "phone": "0711-020361",
+          "fax": "0711-035428"
+        },
+        {
+          "customer_id": "FURIB",
+          "company_name": "Furia Bacalhau e Frutos do Mar",
+          "contact_name": "Lino Rodriguez",
+          "contact_title": "Sales Manager",
+          "address": "Jardim das rosas n. 32",
+          "city": "Lisboa",
+          "region": null,
+          "postal_code": "1675",
+          "country": "Portugal",
+          "phone": "(1) 354-2534",
+          "fax": "(1) 354-2535"
+        },
+        {
+          "customer_id": "NORTS",
+          "company_name": "North/South",
+          "contact_name": "Simon Crowther",
+          "contact_title": "Sales Associate",
+          "address": "South House 300 Queensbridge",
+          "city": "London",
+          "region": null,
+          "postal_code": "SW7 1RZ",
+          "country": "UK",
+          "phone": "(171) 555-7733",
+          "fax": "(171) 555-2530"
+        },
+        {
+          "customer_id": "PRINI",
+          "company_name": "Princesa Isabel Vinhos",
+          "contact_name": "Isabel de Castro",
+          "contact_title": "Sales Representative",
+          "address": "Estrada da saúde n. 58",
+          "city": "Lisboa",
+          "region": null,
+          "postal_code": "1756",
+          "country": "Portugal",
+          "phone": "(1) 356-5634",
+          "fax": null
+        },
+        {
+          "customer_id": "MAGAA",
+          "company_name": "Magazzini Alimentari Riuniti",
+          "contact_name": "Giovanni Rovelli",
+          "contact_title": "Marketing Manager",
+          "address": "Via Ludovico il Moro 22",
+          "city": "Bergamo",
+          "region": null,
+          "postal_code": "24100",
+          "country": "Italy",
+          "phone": "035-640230",
+          "fax": "035-640231"
+        },
+        {
+          "customer_id": "EASTC",
+          "company_name": "Eastern Connection",
+          "contact_name": "Ann Devon",
+          "contact_title": "Sales Agent",
+          "address": "35 King George",
+          "city": "London",
+          "region": null,
+          "postal_code": "WX3 6FW",
+          "country": "UK",
+          "phone": "(171) 555-0297",
+          "fax": "(171) 555-3373"
+        }
+      ]
+    },
+    "employee_territories": {
+      "row_count": 49,
+      "columns": {
+        "employee_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 0.1836734693877551,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "7",
+              "count": 10
+            },
+            {
+              "value": "2",
+              "count": 7
+            },
+            {
+              "value": "5",
+              "count": 7
+            },
+            {
+              "value": "9",
+              "count": 7
+            },
+            {
+              "value": "6",
+              "count": 5
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 9,
+            "mean": 5.510204081632653
+          }
+        },
+        "territory_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 49,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "01581",
+            "02184",
+            "07960",
+            "19428",
+            "30346",
+            "44122",
+            "55113",
+            "80909",
+            "94105",
+            "98104"
+          ],
+          "top_values": [
+            {
+              "value": "01581",
+              "count": 1
+            },
+            {
+              "value": "01730",
+              "count": 1
+            },
+            {
+              "value": "01833",
+              "count": 1
+            },
+            {
+              "value": "02116",
+              "count": 1
+            },
+            {
+              "value": "02139",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 5,
+            "mean_length": 5.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "employee_id": 7,
+          "territory_id": "60179"
+        },
+        {
+          "employee_id": 8,
+          "territory_id": "45839"
+        },
+        {
+          "employee_id": 2,
+          "territory_id": "01581"
+        },
+        {
+          "employee_id": 7,
+          "territory_id": "90405"
+        },
+        {
+          "employee_id": 4,
+          "territory_id": "27511"
+        },
+        {
+          "employee_id": 2,
+          "territory_id": "02116"
+        },
+        {
+          "employee_id": 8,
+          "territory_id": "44122"
+        },
+        {
+          "employee_id": 7,
+          "territory_id": "94025"
+        },
+        {
+          "employee_id": 6,
+          "territory_id": "85251"
+        },
+        {
+          "employee_id": 8,
+          "territory_id": "19428"
+        }
+      ]
+    },
+    "employees": {
+      "row_count": 9,
+      "columns": {
+        "employee_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "2",
+              "count": 1
+            },
+            {
+              "value": "3",
+              "count": 1
+            },
+            {
+              "value": "4",
+              "count": 1
+            },
+            {
+              "value": "5",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 9,
+            "mean": 5.0
+          }
+        },
+        "last_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Buchanan",
+            "Callahan",
+            "Davolio",
+            "Dodsworth",
+            "Fuller",
+            "King",
+            "Leverling",
+            "Peacock",
+            "Suyama"
+          ],
+          "top_values": [
+            {
+              "value": "Buchanan",
+              "count": 1
+            },
+            {
+              "value": "Callahan",
+              "count": 1
+            },
+            {
+              "value": "Davolio",
+              "count": 1
+            },
+            {
+              "value": "Dodsworth",
+              "count": 1
+            },
+            {
+              "value": "Fuller",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 9,
+            "mean_length": 7.111111111111111
+          }
+        },
+        "first_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Andrew",
+            "Anne",
+            "Janet",
+            "Laura",
+            "Margaret",
+            "Michael",
+            "Nancy",
+            "Robert",
+            "Steven"
+          ],
+          "top_values": [
+            {
+              "value": "Andrew",
+              "count": 1
+            },
+            {
+              "value": "Anne",
+              "count": 1
+            },
+            {
+              "value": "Janet",
+              "count": 1
+            },
+            {
+              "value": "Laura",
+              "count": 1
+            },
+            {
+              "value": "Margaret",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 8,
+            "mean_length": 5.777777777777778
+          }
+        },
+        "title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 4,
+          "distinct_ratio": 0.4444444444444444,
+          "examples": [
+            "Inside Sales Coordinator",
+            "Sales Manager",
+            "Sales Representative",
+            "Vice President, Sales"
+          ],
+          "top_values": [
+            {
+              "value": "Sales Representative",
+              "count": 6
+            },
+            {
+              "value": "Inside Sales Coordinator",
+              "count": 1
+            },
+            {
+              "value": "Sales Manager",
+              "count": 1
+            },
+            {
+              "value": "Vice President, Sales",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 13,
+            "max_length": 24,
+            "mean_length": 19.77777777777778
+          }
+        },
+        "title_of_courtesy": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 4,
+          "distinct_ratio": 0.4444444444444444,
+          "examples": [
+            "Dr.",
+            "Mr.",
+            "Mrs.",
+            "Ms."
+          ],
+          "top_values": [
+            {
+              "value": "Ms.",
+              "count": 4
+            },
+            {
+              "value": "Mr.",
+              "count": 3
+            },
+            {
+              "value": "Dr.",
+              "count": 1
+            },
+            {
+              "value": "Mrs.",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 4,
+            "mean_length": 3.111111111111111
+          }
+        },
+        "birth_date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1937-09-19",
+            "1948-12-08",
+            "1952-02-19",
+            "1955-03-04",
+            "1958-01-09",
+            "1960-05-29",
+            "1963-07-02",
+            "1963-08-30",
+            "1966-01-27"
+          ],
+          "top_values": [
+            {
+              "value": "1937-09-19",
+              "count": 1
+            },
+            {
+              "value": "1948-12-08",
+              "count": 1
+            },
+            {
+              "value": "1952-02-19",
+              "count": 1
+            },
+            {
+              "value": "1955-03-04",
+              "count": 1
+            },
+            {
+              "value": "1958-01-09",
+              "count": 1
+            }
+          ],
+          "temporal": {
+            "min": "1937-09-19",
+            "max": "1966-01-27"
+          }
+        },
+        "hire_date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 0.8888888888888888,
+          "examples": [
+            "1992-04-01",
+            "1992-05-01",
+            "1992-08-14",
+            "1993-05-03",
+            "1993-10-17",
+            "1994-01-02",
+            "1994-03-05",
+            "1994-11-15"
+          ],
+          "top_values": [
+            {
+              "value": "1993-10-17",
+              "count": 2
+            },
+            {
+              "value": "1992-04-01",
+              "count": 1
+            },
+            {
+              "value": "1992-05-01",
+              "count": 1
+            },
+            {
+              "value": "1992-08-14",
+              "count": 1
+            },
+            {
+              "value": "1993-05-03",
+              "count": 1
+            }
+          ],
+          "temporal": {
+            "min": "1992-04-01",
+            "max": "1994-11-15"
+          }
+        },
+        "address": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "14 Garrett Hill",
+            "4110 Old Redmond Rd.",
+            "4726 - 11th Ave. N.E.",
+            "507 - 20th Ave. E.\\nApt. 2A",
+            "7 Houndstooth Rd.",
+            "722 Moss Bay Blvd.",
+            "908 W. Capital Way",
+            "Coventry House\\nMiner Rd.",
+            "Edgeham Hollow\\nWinchester Way"
+          ],
+          "top_values": [
+            {
+              "value": "14 Garrett Hill",
+              "count": 1
+            },
+            {
+              "value": "4110 Old Redmond Rd.",
+              "count": 1
+            },
+            {
+              "value": "4726 - 11th Ave. N.E.",
+              "count": 1
+            },
+            {
+              "value": "507 - 20th Ave. E.\\nApt. 2A",
+              "count": 1
+            },
+            {
+              "value": "7 Houndstooth Rd.",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 15,
+            "max_length": 30,
+            "mean_length": 21.22222222222222
+          }
+        },
+        "city": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 5,
+          "distinct_ratio": 0.5555555555555556,
+          "examples": [
+            "Kirkland",
+            "London",
+            "Redmond",
+            "Seattle",
+            "Tacoma"
+          ],
+          "top_values": [
+            {
+              "value": "London",
+              "count": 4
+            },
+            {
+              "value": "Seattle",
+              "count": 2
+            },
+            {
+              "value": "Kirkland",
+              "count": 1
+            },
+            {
+              "value": "Redmond",
+              "count": 1
+            },
+            {
+              "value": "Tacoma",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 6,
+            "max_length": 8,
+            "mean_length": 6.555555555555555
+          }
+        },
+        "region": {
+          "null_count": 4,
+          "null_ratio": 0.4444444444444444,
+          "distinct_count": 1,
+          "distinct_ratio": 0.2,
+          "examples": [
+            "WA"
+          ],
+          "top_values": [
+            {
+              "value": "WA",
+              "count": 5
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 2,
+            "mean_length": 2.0
+          }
+        },
+        "postal_code": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "98033",
+            "98052",
+            "98105",
+            "98122",
+            "98401",
+            "EC2 7JR",
+            "RG1 9SP",
+            "SW1 8JR",
+            "WG2 7LT"
+          ],
+          "top_values": [
+            {
+              "value": "98033",
+              "count": 1
+            },
+            {
+              "value": "98052",
+              "count": 1
+            },
+            {
+              "value": "98105",
+              "count": 1
+            },
+            {
+              "value": "98122",
+              "count": 1
+            },
+            {
+              "value": "98401",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 7,
+            "mean_length": 5.888888888888889
+          }
+        },
+        "country": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.2222222222222222,
+          "examples": [
+            "UK",
+            "USA"
+          ],
+          "top_values": [
+            {
+              "value": "USA",
+              "count": 5
+            },
+            {
+              "value": "UK",
+              "count": 4
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 3,
+            "mean_length": 2.555555555555556
+          }
+        },
+        "home_phone": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "(206) 555-1189",
+            "(206) 555-3412",
+            "(206) 555-8122",
+            "(206) 555-9482",
+            "(206) 555-9857",
+            "(71) 555-4444",
+            "(71) 555-4848",
+            "(71) 555-5598",
+            "(71) 555-7773"
+          ],
+          "top_values": [
+            {
+              "value": "(206) 555-1189",
+              "count": 1
+            },
+            {
+              "value": "(206) 555-3412",
+              "count": 1
+            },
+            {
+              "value": "(206) 555-8122",
+              "count": 1
+            },
+            {
+              "value": "(206) 555-9482",
+              "count": 1
+            },
+            {
+              "value": "(206) 555-9857",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 13,
+            "max_length": 14,
+            "mean_length": 13.555555555555555
+          }
+        },
+        "extension": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "2344",
+            "3355",
+            "3453",
+            "3457",
+            "428",
+            "452",
+            "465",
+            "5176",
+            "5467"
+          ],
+          "top_values": [
+            {
+              "value": "2344",
+              "count": 1
+            },
+            {
+              "value": "3355",
+              "count": 1
+            },
+            {
+              "value": "3453",
+              "count": 1
+            },
+            {
+              "value": "3457",
+              "count": 1
+            },
+            {
+              "value": "428",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 4,
+            "mean_length": 3.6666666666666665
+          }
+        },
+        "photo": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.1111111111111111,
+          "examples": [],
+          "top_values": []
+        },
+        "notes": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Andrew received his BTS commercial in 1974 and a Ph.D. in international marketing from the University of Dallas in 1981.  He is fluent in French and Italian and reads German.  He joined the company as a sales representative, was promoted to sales manager in January 1992 and to vice president of sales in March 1993.  Andrew is a member of the Sales Management Roundtable, the Seattle Chamber of Commerce, and the Pacific Rim Importers Association.",
+            "Anne has a BA degree in English from St. Lawrence College.  She is fluent in French and German.",
+            "Education includes a BA in psychology from Colorado State University in 1970.  She also completed The Art of the Cold Call.  Nancy is a member of Toastmasters International.",
+            "Janet has a BS degree in chemistry from Boston College (1984).  She has also completed a certificate program in food retailing management.  Janet was hired as a sales associate in 1991 and promoted to sales representative in February 1992.",
+            "Laura received a BA in psychology from the University of Washington.  She has also completed a course in business French.  She reads and writes French.",
+            "Margaret holds a BA in English literature from Concordia College (1958) and an MA from the American Institute of Culinary Arts (1966).  She was assigned to the London office temporarily from July through November 1992.",
+            "Michael is a graduate of Sussex University (MA, economics, 1983) and the University of California at Los Angeles (MBA, marketing, 1986).  He has also taken the courses Multi-Cultural Selling and Time Management for the Sales Professional.  He is fluent in Japanese and can read and write French, Portuguese, and Spanish.",
+            "Robert King served in the Peace Corps and traveled extensively before completing his degree in English at the University of Michigan in 1992, the year he joined the company.  After completing a course entitled Selling in Europe, he was transferred to the London office in March 1993.",
+            "Steven Buchanan graduated from St. Andrews University, Scotland, with a BSC degree in 1976.  Upon joining the company as a sales representative in 1992, he spent 6 months in an orientation program at the Seattle office and then returned to his permanent post in London.  He was promoted to sales manager in March 1993.  Mr. Buchanan has completed the courses Successful Telemarketing and International Sales Management.  He is fluent in French."
+          ],
+          "top_values": [
+            {
+              "value": "Andrew received his BTS commercial in 1974 and a Ph.D. in international marketing from the University of Dallas in 1981.  He is fluent in French and Italian and reads German.  He joined the company as a sales representative, was promoted to sales manager in January 1992 and to vice president of sales in March 1993.  Andrew is a member of the Sales Management Roundtable, the Seattle Chamber of Commerce, and the Pacific Rim Importers Association.",
+              "count": 1
+            },
+            {
+              "value": "Anne has a BA degree in English from St. Lawrence College.  She is fluent in French and German.",
+              "count": 1
+            },
+            {
+              "value": "Education includes a BA in psychology from Colorado State University in 1970.  She also completed The Art of the Cold Call.  Nancy is a member of Toastmasters International.",
+              "count": 1
+            },
+            {
+              "value": "Janet has a BS degree in chemistry from Boston College (1984).  She has also completed a certificate program in food retailing management.  Janet was hired as a sales associate in 1991 and promoted to sales representative in February 1992.",
+              "count": 1
+            },
+            {
+              "value": "Laura received a BA in psychology from the University of Washington.  She has also completed a course in business French.  She reads and writes French.",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 95,
+            "max_length": 448,
+            "mean_length": 263.44444444444446
+          }
+        },
+        "reports_to": {
+          "null_count": 1,
+          "null_ratio": 0.1111111111111111,
+          "distinct_count": 2,
+          "distinct_ratio": 0.25,
+          "examples": [
+            "2",
+            "5"
+          ],
+          "top_values": [
+            {
+              "value": "2",
+              "count": 5
+            },
+            {
+              "value": "5",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 2,
+            "max": 5,
+            "mean": 3.125
+          }
+        },
+        "photo_path": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 5,
+          "distinct_ratio": 0.5555555555555556,
+          "examples": [
+            "http://accweb/emmployees/buchanan.bmp",
+            "http://accweb/emmployees/davolio.bmp",
+            "http://accweb/emmployees/fuller.bmp",
+            "http://accweb/emmployees/leverling.bmp",
+            "http://accweb/emmployees/peacock.bmp"
+          ],
+          "top_values": [
+            {
+              "value": "http://accweb/emmployees/davolio.bmp",
+              "count": 5
+            },
+            {
+              "value": "http://accweb/emmployees/buchanan.bmp",
+              "count": 1
+            },
+            {
+              "value": "http://accweb/emmployees/fuller.bmp",
+              "count": 1
+            },
+            {
+              "value": "http://accweb/emmployees/leverling.bmp",
+              "count": 1
+            },
+            {
+              "value": "http://accweb/emmployees/peacock.bmp",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 35,
+            "max_length": 38,
+            "mean_length": 36.22222222222222
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "employee_id": 7,
+          "last_name": "King",
+          "first_name": "Robert",
+          "title": "Sales Representative",
+          "title_of_courtesy": "Mr.",
+          "birth_date": "1960-05-29",
+          "hire_date": "1994-01-02",
+          "address": "Edgeham Hollow\\nWinchester Way",
+          "city": "London",
+          "region": null,
+          "postal_code": "RG1 9SP",
+          "country": "UK",
+          "home_phone": "(71) 555-5598",
+          "extension": "465",
+          "photo": "\\x",
+          "notes": "Robert King served in the Peace Corps and traveled extensively before completing his degree in English at the University of Michigan in 1992, the year he joined the company.  After completing a course entitled Selling in Europe, he was transferred to the London office in March 1993.",
+          "reports_to": 5,
+          "photo_path": "http://accweb/emmployees/davolio.bmp"
+        },
+        {
+          "employee_id": 5,
+          "last_name": "Buchanan",
+          "first_name": "Steven",
+          "title": "Sales Manager",
+          "title_of_courtesy": "Mr.",
+          "birth_date": "1955-03-04",
+          "hire_date": "1993-10-17",
+          "address": "14 Garrett Hill",
+          "city": "London",
+          "region": null,
+          "postal_code": "SW1 8JR",
+          "country": "UK",
+          "home_phone": "(71) 555-4848",
+          "extension": "3453",
+          "photo": "\\x",
+          "notes": "Steven Buchanan graduated from St. Andrews University, Scotland, with a BSC degree in 1976.  Upon joining the company as a sales representative in 1992, he spent 6 months in an orientation program at the Seattle office and then returned to his permanent post in London.  He was promoted to sales manager in March 1993.  Mr. Buchanan has completed the courses Successful Telemarketing and International Sales Management.  He is fluent in French.",
+          "reports_to": 2,
+          "photo_path": "http://accweb/emmployees/buchanan.bmp"
+        },
+        {
+          "employee_id": 3,
+          "last_name": "Leverling",
+          "first_name": "Janet",
+          "title": "Sales Representative",
+          "title_of_courtesy": "Ms.",
+          "birth_date": "1963-08-30",
+          "hire_date": "1992-04-01",
+          "address": "722 Moss Bay Blvd.",
+          "city": "Kirkland",
+          "region": "WA",
+          "postal_code": "98033",
+          "country": "USA",
+          "home_phone": "(206) 555-3412",
+          "extension": "3355",
+          "photo": "\\x",
+          "notes": "Janet has a BS degree in chemistry from Boston College (1984).  She has also completed a certificate program in food retailing management.  Janet was hired as a sales associate in 1991 and promoted to sales representative in February 1992.",
+          "reports_to": 2,
+          "photo_path": "http://accweb/emmployees/leverling.bmp"
+        },
+        {
+          "employee_id": 8,
+          "last_name": "Callahan",
+          "first_name": "Laura",
+          "title": "Inside Sales Coordinator",
+          "title_of_courtesy": "Ms.",
+          "birth_date": "1958-01-09",
+          "hire_date": "1994-03-05",
+          "address": "4726 - 11th Ave. N.E.",
+          "city": "Seattle",
+          "region": "WA",
+          "postal_code": "98105",
+          "country": "USA",
+          "home_phone": "(206) 555-1189",
+          "extension": "2344",
+          "photo": "\\x",
+          "notes": "Laura received a BA in psychology from the University of Washington.  She has also completed a course in business French.  She reads and writes French.",
+          "reports_to": 2,
+          "photo_path": "http://accweb/emmployees/davolio.bmp"
+        },
+        {
+          "employee_id": 6,
+          "last_name": "Suyama",
+          "first_name": "Michael",
+          "title": "Sales Representative",
+          "title_of_courtesy": "Mr.",
+          "birth_date": "1963-07-02",
+          "hire_date": "1993-10-17",
+          "address": "Coventry House\\nMiner Rd.",
+          "city": "London",
+          "region": null,
+          "postal_code": "EC2 7JR",
+          "country": "UK",
+          "home_phone": "(71) 555-7773",
+          "extension": "428",
+          "photo": "\\x",
+          "notes": "Michael is a graduate of Sussex University (MA, economics, 1983) and the University of California at Los Angeles (MBA, marketing, 1986).  He has also taken the courses Multi-Cultural Selling and Time Management for the Sales Professional.  He is fluent in Japanese and can read and write French, Portuguese, and Spanish.",
+          "reports_to": 5,
+          "photo_path": "http://accweb/emmployees/davolio.bmp"
+        },
+        {
+          "employee_id": 9,
+          "last_name": "Dodsworth",
+          "first_name": "Anne",
+          "title": "Sales Representative",
+          "title_of_courtesy": "Ms.",
+          "birth_date": "1966-01-27",
+          "hire_date": "1994-11-15",
+          "address": "7 Houndstooth Rd.",
+          "city": "London",
+          "region": null,
+          "postal_code": "WG2 7LT",
+          "country": "UK",
+          "home_phone": "(71) 555-4444",
+          "extension": "452",
+          "photo": "\\x",
+          "notes": "Anne has a BA degree in English from St. Lawrence College.  She is fluent in French and German.",
+          "reports_to": 5,
+          "photo_path": "http://accweb/emmployees/davolio.bmp"
+        },
+        {
+          "employee_id": 1,
+          "last_name": "Davolio",
+          "first_name": "Nancy",
+          "title": "Sales Representative",
+          "title_of_courtesy": "Ms.",
+          "birth_date": "1948-12-08",
+          "hire_date": "1992-05-01",
+          "address": "507 - 20th Ave. E.\\nApt. 2A",
+          "city": "Seattle",
+          "region": "WA",
+          "postal_code": "98122",
+          "country": "USA",
+          "home_phone": "(206) 555-9857",
+          "extension": "5467",
+          "photo": "\\x",
+          "notes": "Education includes a BA in psychology from Colorado State University in 1970.  She also completed The Art of the Cold Call.  Nancy is a member of Toastmasters International.",
+          "reports_to": 2,
+          "photo_path": "http://accweb/emmployees/davolio.bmp"
+        },
+        {
+          "employee_id": 2,
+          "last_name": "Fuller",
+          "first_name": "Andrew",
+          "title": "Vice President, Sales",
+          "title_of_courtesy": "Dr.",
+          "birth_date": "1952-02-19",
+          "hire_date": "1992-08-14",
+          "address": "908 W. Capital Way",
+          "city": "Tacoma",
+          "region": "WA",
+          "postal_code": "98401",
+          "country": "USA",
+          "home_phone": "(206) 555-9482",
+          "extension": "3457",
+          "photo": "\\x",
+          "notes": "Andrew received his BTS commercial in 1974 and a Ph.D. in international marketing from the University of Dallas in 1981.  He is fluent in French and Italian and reads German.  He joined the company as a sales representative, was promoted to sales manager in January 1992 and to vice president of sales in March 1993.  Andrew is a member of the Sales Management Roundtable, the Seattle Chamber of Commerce, and the Pacific Rim Importers Association.",
+          "reports_to": null,
+          "photo_path": "http://accweb/emmployees/fuller.bmp"
+        },
+        {
+          "employee_id": 4,
+          "last_name": "Peacock",
+          "first_name": "Margaret",
+          "title": "Sales Representative",
+          "title_of_courtesy": "Mrs.",
+          "birth_date": "1937-09-19",
+          "hire_date": "1993-05-03",
+          "address": "4110 Old Redmond Rd.",
+          "city": "Redmond",
+          "region": "WA",
+          "postal_code": "98052",
+          "country": "USA",
+          "home_phone": "(206) 555-8122",
+          "extension": "5176",
+          "photo": "\\x",
+          "notes": "Margaret holds a BA in English literature from Concordia College (1958) and an MA from the American Institute of Culinary Arts (1966).  She was assigned to the London office temporarily from July through November 1992.",
+          "reports_to": 2,
+          "photo_path": "http://accweb/emmployees/peacock.bmp"
+        }
+      ]
+    },
+    "order_details": {
+      "row_count": 2155,
+      "columns": {
+        "order_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 830,
+          "distinct_ratio": 0.3851508120649652,
+          "examples": [
+            "10248",
+            "10340",
+            "10432",
+            "10524",
+            "10616",
+            "10708",
+            "10800",
+            "10892",
+            "10984",
+            "11077"
+          ],
+          "top_values": [
+            {
+              "value": "11077",
+              "count": 25
+            },
+            {
+              "value": "10657",
+              "count": 6
+            },
+            {
+              "value": "10847",
+              "count": 6
+            },
+            {
+              "value": "10979",
+              "count": 6
+            },
+            {
+              "value": "10273",
+              "count": 5
+            }
+          ],
+          "numeric": {
+            "min": 10248,
+            "max": 11077,
+            "mean": 10659.375870069605
+          }
+        },
+        "product_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 77,
+          "distinct_ratio": 0.0357308584686775,
+          "examples": [
+            "1",
+            "17",
+            "24",
+            "32",
+            "4",
+            "48",
+            "55",
+            "63",
+            "70",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "59",
+              "count": 54
+            },
+            {
+              "value": "24",
+              "count": 51
+            },
+            {
+              "value": "31",
+              "count": 51
+            },
+            {
+              "value": "60",
+              "count": 51
+            },
+            {
+              "value": "56",
+              "count": 50
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 77,
+            "mean": 40.79303944315545
+          }
+        },
+        "unit_price": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 116,
+          "distinct_ratio": 0.05382830626450116,
+          "examples": [
+            "10",
+            "13.6",
+            "17.2",
+            "20.7",
+            "25",
+            "30",
+            "36.8",
+            "5.6",
+            "7.6",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "18",
+              "count": 102
+            },
+            {
+              "value": "10",
+              "count": 71
+            },
+            {
+              "value": "14",
+              "count": 56
+            },
+            {
+              "value": "12.5",
+              "count": 55
+            },
+            {
+              "value": "19",
+              "count": 53
+            }
+          ],
+          "numeric": {
+            "min": 2.0,
+            "max": 263.5,
+            "mean": 26.218519710222143
+          }
+        },
+        "quantity": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 55,
+          "distinct_ratio": 0.025522041763341066,
+          "examples": [
+            "1",
+            "120",
+            "18",
+            "25",
+            "33",
+            "42",
+            "50",
+            "60",
+            "77",
+            "91"
+          ],
+          "top_values": [
+            {
+              "value": "20",
+              "count": 252
+            },
+            {
+              "value": "30",
+              "count": 194
+            },
+            {
+              "value": "10",
+              "count": 181
+            },
+            {
+              "value": "15",
+              "count": 169
+            },
+            {
+              "value": "40",
+              "count": 113
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 130,
+            "mean": 23.812993039443157
+          }
+        },
+        "discount": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 11,
+          "distinct_ratio": 0.005104408352668214,
+          "examples": [
+            "0",
+            "0.01",
+            "0.02",
+            "0.03",
+            "0.04",
+            "0.05",
+            "0.06",
+            "0.1",
+            "0.15",
+            "0.25"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 1317
+            },
+            {
+              "value": "0.05",
+              "count": 185
+            },
+            {
+              "value": "0.1",
+              "count": 173
+            },
+            {
+              "value": "0.2",
+              "count": 161
+            },
+            {
+              "value": "0.15",
+              "count": 157
+            }
+          ],
+          "numeric": {
+            "min": 0.0,
+            "max": 0.25,
+            "mean": 0.05616705420226066
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "order_id": 10423,
+          "product_id": 31,
+          "unit_price": 10.0,
+          "quantity": 14,
+          "discount": 0.0
+        },
+        {
+          "order_id": 10548,
+          "product_id": 41,
+          "unit_price": 9.65,
+          "quantity": 14,
+          "discount": 0.0
+        },
+        {
+          "order_id": 11005,
+          "product_id": 1,
+          "unit_price": 18.0,
+          "quantity": 2,
+          "discount": 0.0
+        },
+        {
+          "order_id": 11077,
+          "product_id": 4,
+          "unit_price": 22.0,
+          "quantity": 1,
+          "discount": 0.0
+        },
+        {
+          "order_id": 10869,
+          "product_id": 1,
+          "unit_price": 18.0,
+          "quantity": 40,
+          "discount": 0.0
+        },
+        {
+          "order_id": 11039,
+          "product_id": 49,
+          "unit_price": 20.0,
+          "quantity": 60,
+          "discount": 0.0
+        },
+        {
+          "order_id": 10264,
+          "product_id": 41,
+          "unit_price": 7.7,
+          "quantity": 25,
+          "discount": 0.15
+        },
+        {
+          "order_id": 10479,
+          "product_id": 38,
+          "unit_price": 210.8,
+          "quantity": 30,
+          "discount": 0.0
+        },
+        {
+          "order_id": 10698,
+          "product_id": 29,
+          "unit_price": 123.79,
+          "quantity": 12,
+          "discount": 0.05
+        },
+        {
+          "order_id": 10276,
+          "product_id": 10,
+          "unit_price": 24.8,
+          "quantity": 15,
+          "discount": 0.0
+        }
+      ]
+    },
+    "orders": {
+      "row_count": 830,
+      "columns": {
+        "order_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 830,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "10248",
+            "10340",
+            "10432",
+            "10524",
+            "10616",
+            "10708",
+            "10800",
+            "10892",
+            "10984",
+            "11077"
+          ],
+          "top_values": [
+            {
+              "value": "10248",
+              "count": 1
+            },
+            {
+              "value": "10249",
+              "count": 1
+            },
+            {
+              "value": "10250",
+              "count": 1
+            },
+            {
+              "value": "10251",
+              "count": 1
+            },
+            {
+              "value": "10252",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 10248,
+            "max": 11077,
+            "mean": 10662.5
+          }
+        },
+        "customer_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 89,
+          "distinct_ratio": 0.10722891566265061,
+          "examples": [
+            "ALFKI",
+            "BOTTM",
+            "ERNSH",
+            "GOURL",
+            "LAMAI",
+            "MAISD",
+            "QUEDE",
+            "SAVEA",
+            "TRADH",
+            "WOLZA"
+          ],
+          "top_values": [
+            {
+              "value": "SAVEA",
+              "count": 31
+            },
+            {
+              "value": "ERNSH",
+              "count": 30
+            },
+            {
+              "value": "QUICK",
+              "count": 28
+            },
+            {
+              "value": "FOLKO",
+              "count": 19
+            },
+            {
+              "value": "HUNGO",
+              "count": 19
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 5,
+            "mean_length": 5.0
+          }
+        },
+        "employee_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 9,
+          "distinct_ratio": 0.010843373493975903,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "4",
+              "count": 156
+            },
+            {
+              "value": "3",
+              "count": 127
+            },
+            {
+              "value": "1",
+              "count": 123
+            },
+            {
+              "value": "8",
+              "count": 104
+            },
+            {
+              "value": "2",
+              "count": 96
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 9,
+            "mean": 4.403614457831325
+          }
+        },
+        "order_date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 480,
+          "distinct_ratio": 0.5783132530120482,
+          "examples": [
+            "1996-07-04",
+            "1996-09-17",
+            "1996-11-29",
+            "1997-02-12",
+            "1997-04-28",
+            "1997-07-11",
+            "1997-09-24",
+            "1997-12-08",
+            "1998-02-19",
+            "1998-05-06"
+          ],
+          "top_values": [
+            {
+              "value": "1998-02-26",
+              "count": 6
+            },
+            {
+              "value": "1998-03-03",
+              "count": 4
+            },
+            {
+              "value": "1998-03-06",
+              "count": 4
+            },
+            {
+              "value": "1998-03-11",
+              "count": 4
+            },
+            {
+              "value": "1998-03-16",
+              "count": 4
+            }
+          ],
+          "temporal": {
+            "min": "1996-07-04",
+            "max": "1998-05-06"
+          }
+        },
+        "required_date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 454,
+          "distinct_ratio": 0.5469879518072289,
+          "examples": [
+            "1996-07-24",
+            "1996-10-16",
+            "1997-01-01",
+            "1997-03-20",
+            "1997-06-04",
+            "1997-08-19",
+            "1997-10-30",
+            "1998-01-14",
+            "1998-03-26",
+            "1998-06-11"
+          ],
+          "top_values": [
+            {
+              "value": "1998-03-26",
+              "count": 7
+            },
+            {
+              "value": "1998-04-28",
+              "count": 6
+            },
+            {
+              "value": "1997-02-13",
+              "count": 5
+            },
+            {
+              "value": "1998-03-24",
+              "count": 5
+            },
+            {
+              "value": "1998-04-08",
+              "count": 5
+            }
+          ],
+          "temporal": {
+            "min": "1996-07-24",
+            "max": "1998-06-11"
+          }
+        },
+        "shipped_date": {
+          "null_count": 21,
+          "null_ratio": 0.02530120481927711,
+          "distinct_count": 387,
+          "distinct_ratio": 0.4783683559950556,
+          "examples": [
+            "1996-07-10",
+            "1996-10-08",
+            "1997-01-02",
+            "1997-03-13",
+            "1997-05-26",
+            "1997-08-11",
+            "1997-10-21",
+            "1998-01-01",
+            "1998-03-06",
+            "1998-05-06"
+          ],
+          "top_values": [
+            {
+              "value": "1998-04-10",
+              "count": 8
+            },
+            {
+              "value": "1998-03-18",
+              "count": 7
+            },
+            {
+              "value": "1998-01-23",
+              "count": 6
+            },
+            {
+              "value": "1998-01-30",
+              "count": 6
+            },
+            {
+              "value": "1998-04-08",
+              "count": 6
+            }
+          ],
+          "temporal": {
+            "min": "1996-07-10",
+            "max": "1998-05-06"
+          }
+        },
+        "ship_via": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 3,
+          "distinct_ratio": 0.0036144578313253013,
+          "examples": [
+            "1",
+            "2",
+            "3"
+          ],
+          "top_values": [
+            {
+              "value": "2",
+              "count": 326
+            },
+            {
+              "value": "3",
+              "count": 255
+            },
+            {
+              "value": "1",
+              "count": 249
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 3,
+            "mean": 2.0072289156626506
+          }
+        },
+        "freight": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 799,
+          "distinct_ratio": 0.9626506024096385,
+          "examples": [
+            "0.02",
+            "117.33",
+            "154.72",
+            "20.25",
+            "27.94",
+            "350.64",
+            "45.59",
+            "6.88",
+            "76.1",
+            "99.23"
+          ],
+          "top_values": [
+            {
+              "value": "0.56",
+              "count": 2
+            },
+            {
+              "value": "0.75",
+              "count": 2
+            },
+            {
+              "value": "1.15",
+              "count": 2
+            },
+            {
+              "value": "1.21",
+              "count": 2
+            },
+            {
+              "value": "1.27",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 0.02,
+            "max": 1007.64,
+            "mean": 78.244204877492
+          }
+        },
+        "ship_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 90,
+          "distinct_ratio": 0.10843373493975904,
+          "examples": [
+            "Alfred's Futterkiste",
+            "Bon app'",
+            "Du monde entier",
+            "GROSELLA-Restaurante",
+            "Königlich Essen",
+            "Magazzini Alimentari Riuniti",
+            "Princesa Isabel Vinhos",
+            "Santé Gourmet",
+            "Tortuga Restaurante",
+            "Wolski Zajazd"
+          ],
+          "top_values": [
+            {
+              "value": "Save-a-lot Markets",
+              "count": 31
+            },
+            {
+              "value": "Ernst Handel",
+              "count": 30
+            },
+            {
+              "value": "QUICK-Stop",
+              "count": 28
+            },
+            {
+              "value": "Folk och fä HB",
+              "count": 19
+            },
+            {
+              "value": "Hungry Owl All-Night Grocers",
+              "count": 19
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 34,
+            "mean_length": 17.68313253012048
+          }
+        },
+        "ship_address": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 89,
+          "distinct_ratio": 0.10722891566265061,
+          "examples": [
+            "1 rue Alsace-Lorraine",
+            "24, place Kléber",
+            "5ª Ave. Los Palos Grandes",
+            "Alameda dos Canàrios, 891",
+            "Berkeley Gardens 12  Brewery",
+            "Cerrito 333",
+            "Heerstr. 22",
+            "Obere Str. 57",
+            "South House 300 Queensbridge",
+            "Åkergatan 24"
+          ],
+          "top_values": [
+            {
+              "value": "187 Suffolk Ln.",
+              "count": 31
+            },
+            {
+              "value": "Kirchgasse 6",
+              "count": 30
+            },
+            {
+              "value": "Taucherstraße 10",
+              "count": 28
+            },
+            {
+              "value": "8 Johnstown Road",
+              "count": 19
+            },
+            {
+              "value": "Åkergatan 24",
+              "count": 19
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 11,
+            "max_length": 46,
+            "mean_length": 18.17590361445783
+          }
+        },
+        "ship_city": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 70,
+          "distinct_ratio": 0.08433734939759036,
+          "examples": [
+            "Aachen",
+            "Bern",
+            "Caracas",
+            "Frankfurt a.M.",
+            "Köln",
+            "Madrid",
+            "Oulu",
+            "Salzburg",
+            "Stuttgart",
+            "Århus"
+          ],
+          "top_values": [
+            {
+              "value": "Rio de Janeiro",
+              "count": 34
+            },
+            {
+              "value": "London",
+              "count": 33
+            },
+            {
+              "value": "Boise",
+              "count": 31
+            },
+            {
+              "value": "Sao Paulo",
+              "count": 31
+            },
+            {
+              "value": "Graz",
+              "count": 30
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 15,
+            "mean_length": 8.092771084337349
+          }
+        },
+        "ship_region": {
+          "null_count": 507,
+          "null_ratio": 0.6108433734939759,
+          "distinct_count": 19,
+          "distinct_ratio": 0.058823529411764705,
+          "examples": [
+            "AK",
+            "CA",
+            "DF",
+            "ID",
+            "Lara",
+            "NM",
+            "OR",
+            "RJ",
+            "Táchira",
+            "WY"
+          ],
+          "top_values": [
+            {
+              "value": "SP",
+              "count": 49
+            },
+            {
+              "value": "RJ",
+              "count": 34
+            },
+            {
+              "value": "ID",
+              "count": 31
+            },
+            {
+              "value": "OR",
+              "count": 28
+            },
+            {
+              "value": "Co. Cork",
+              "count": 19
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 13,
+            "mean_length": 3.7492260061919507
+          }
+        },
+        "ship_postal_code": {
+          "null_count": 19,
+          "null_ratio": 0.02289156626506024,
+          "distinct_count": 84,
+          "distinct_ratio": 0.10357583230579531,
+          "examples": [
+            "01-012",
+            "05033",
+            "1081",
+            "24100",
+            "44000",
+            "60528",
+            "80805",
+            "97403",
+            "EC2 5NT",
+            "WX3 6FW"
+          ],
+          "top_values": [
+            {
+              "value": "83720",
+              "count": 31
+            },
+            {
+              "value": "8010",
+              "count": 30
+            },
+            {
+              "value": "01307",
+              "count": 28
+            },
+            {
+              "value": "S-844 67",
+              "count": 19
+            },
+            {
+              "value": "5022",
+              "count": 18
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 9,
+            "mean_length": 5.6140567200986435
+          }
+        },
+        "ship_country": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 21,
+          "distinct_ratio": 0.02530120481927711,
+          "examples": [
+            "Argentina",
+            "Belgium",
+            "Canada",
+            "Finland",
+            "Germany",
+            "Mexico",
+            "Poland",
+            "Spain",
+            "Switzerland",
+            "Venezuela"
+          ],
+          "top_values": [
+            {
+              "value": "Germany",
+              "count": 122
+            },
+            {
+              "value": "USA",
+              "count": 122
+            },
+            {
+              "value": "Brazil",
+              "count": 83
+            },
+            {
+              "value": "France",
+              "count": 77
+            },
+            {
+              "value": "UK",
+              "count": 56
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 11,
+            "mean_length": 5.880722891566265
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "order_id": 10856,
+          "customer_id": "ANTON",
+          "employee_id": 3,
+          "order_date": "1998-01-28",
+          "required_date": "1998-02-25",
+          "shipped_date": "1998-02-10",
+          "ship_via": 2,
+          "freight": 58.43,
+          "ship_name": "Antonio Moreno Taquería",
+          "ship_address": "Mataderos  2312",
+          "ship_city": "México D.F.",
+          "ship_region": null,
+          "ship_postal_code": "05023",
+          "ship_country": "Mexico"
+        },
+        {
+          "order_id": 10426,
+          "customer_id": "GALED",
+          "employee_id": 4,
+          "order_date": "1997-01-27",
+          "required_date": "1997-02-24",
+          "shipped_date": "1997-02-06",
+          "ship_via": 1,
+          "freight": 18.69,
+          "ship_name": "Galería del gastronómo",
+          "ship_address": "Rambla de Cataluña, 23",
+          "ship_city": "Barcelona",
+          "ship_region": null,
+          "ship_postal_code": "8022",
+          "ship_country": "Spain"
+        },
+        {
+          "order_id": 10923,
+          "customer_id": "LAMAI",
+          "employee_id": 7,
+          "order_date": "1998-03-03",
+          "required_date": "1998-04-14",
+          "shipped_date": "1998-03-13",
+          "ship_via": 3,
+          "freight": 68.26,
+          "ship_name": "La maison d'Asie",
+          "ship_address": "1 rue Alsace-Lorraine",
+          "ship_city": "Toulouse",
+          "ship_region": null,
+          "ship_postal_code": "31000",
+          "ship_country": "France"
+        },
+        {
+          "order_id": 10398,
+          "customer_id": "SAVEA",
+          "employee_id": 2,
+          "order_date": "1996-12-30",
+          "required_date": "1997-01-27",
+          "shipped_date": "1997-01-09",
+          "ship_via": 3,
+          "freight": 89.16,
+          "ship_name": "Save-a-lot Markets",
+          "ship_address": "187 Suffolk Ln.",
+          "ship_city": "Boise",
+          "ship_region": "ID",
+          "ship_postal_code": "83720",
+          "ship_country": "USA"
+        },
+        {
+          "order_id": 10643,
+          "customer_id": "ALFKI",
+          "employee_id": 6,
+          "order_date": "1997-08-25",
+          "required_date": "1997-09-22",
+          "shipped_date": "1997-09-02",
+          "ship_via": 1,
+          "freight": 29.46,
+          "ship_name": "Alfreds Futterkiste",
+          "ship_address": "Obere Str. 57",
+          "ship_city": "Berlin",
+          "ship_region": null,
+          "ship_postal_code": "12209",
+          "ship_country": "Germany"
+        },
+        {
+          "order_id": 10336,
+          "customer_id": "PRINI",
+          "employee_id": 7,
+          "order_date": "1996-10-23",
+          "required_date": "1996-11-20",
+          "shipped_date": "1996-10-25",
+          "ship_via": 2,
+          "freight": 15.51,
+          "ship_name": "Princesa Isabel Vinhos",
+          "ship_address": "Estrada da saúde n. 58",
+          "ship_city": "Lisboa",
+          "ship_region": null,
+          "ship_postal_code": "1756",
+          "ship_country": "Portugal"
+        },
+        {
+          "order_id": 10749,
+          "customer_id": "ISLAT",
+          "employee_id": 4,
+          "order_date": "1997-11-20",
+          "required_date": "1997-12-18",
+          "shipped_date": "1997-12-19",
+          "ship_via": 2,
+          "freight": 61.53,
+          "ship_name": "Island Trading",
+          "ship_address": "Garden House Crowther Way",
+          "ship_city": "Cowes",
+          "ship_region": "Isle of Wight",
+          "ship_postal_code": "PO31 7PJ",
+          "ship_country": "UK"
+        },
+        {
+          "order_id": 10777,
+          "customer_id": "GOURL",
+          "employee_id": 7,
+          "order_date": "1997-12-15",
+          "required_date": "1997-12-29",
+          "shipped_date": "1998-01-21",
+          "ship_via": 2,
+          "freight": 3.01,
+          "ship_name": "Gourmet Lanchonetes",
+          "ship_address": "Av. Brasil, 442",
+          "ship_city": "Campinas",
+          "ship_region": "SP",
+          "ship_postal_code": "04876-786",
+          "ship_country": "Brazil"
+        },
+        {
+          "order_id": 10415,
+          "customer_id": "HUNGC",
+          "employee_id": 3,
+          "order_date": "1997-01-15",
+          "required_date": "1997-02-12",
+          "shipped_date": "1997-01-24",
+          "ship_via": 1,
+          "freight": 0.2,
+          "ship_name": "Hungry Coyote Import Store",
+          "ship_address": "City Center Plaza 516 Main St.",
+          "ship_city": "Elgin",
+          "ship_region": "OR",
+          "ship_postal_code": "97827",
+          "ship_country": "USA"
+        },
+        {
+          "order_id": 10904,
+          "customer_id": "WHITC",
+          "employee_id": 3,
+          "order_date": "1998-02-24",
+          "required_date": "1998-03-24",
+          "shipped_date": "1998-02-27",
+          "ship_via": 3,
+          "freight": 162.95,
+          "ship_name": "White Clover Markets",
+          "ship_address": "1029 - 12th Ave. S.",
+          "ship_city": "Seattle",
+          "ship_region": "WA",
+          "ship_postal_code": "98124",
+          "ship_country": "USA"
+        }
+      ]
+    },
+    "products": {
+      "row_count": 77,
+      "columns": {
+        "product_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 77,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "17",
+            "24",
+            "32",
+            "4",
+            "48",
+            "55",
+            "63",
+            "70",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "11",
+              "count": 1
+            },
+            {
+              "value": "12",
+              "count": 1
+            },
+            {
+              "value": "13",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 77,
+            "mean": 39.0
+          }
+        },
+        "product_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 77,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Alice Mutton",
+            "Chef Anton's Cajun Seasoning",
+            "Genen Shouyu",
+            "Gustaf's Knäckebröd",
+            "Longlife Tofu",
+            "Northwoods Cranberry Sauce",
+            "Queso Manchego La Pastora",
+            "Scottish Longbreads",
+            "Teatime Chocolate Biscuits",
+            "Zaanse koeken"
+          ],
+          "top_values": [
+            {
+              "value": "Alice Mutton",
+              "count": 1
+            },
+            {
+              "value": "Aniseed Syrup",
+              "count": 1
+            },
+            {
+              "value": "Boston Crab Meat",
+              "count": 1
+            },
+            {
+              "value": "Camembert Pierrot",
+              "count": 1
+            },
+            {
+              "value": "Carnarvon Tigers",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 32,
+            "mean_length": 16.376623376623378
+          }
+        },
+        "supplier_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 0.37662337662337664,
+          "examples": [
+            "1",
+            "12",
+            "15",
+            "18",
+            "20",
+            "23",
+            "26",
+            "29",
+            "5",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "12",
+              "count": 5
+            },
+            {
+              "value": "7",
+              "count": 5
+            },
+            {
+              "value": "8",
+              "count": 5
+            },
+            {
+              "value": "2",
+              "count": 4
+            },
+            {
+              "value": "11",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 29,
+            "mean": 13.74025974025974
+          }
+        },
+        "category_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 8,
+          "distinct_ratio": 0.1038961038961039,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "top_values": [
+            {
+              "value": "3",
+              "count": 13
+            },
+            {
+              "value": "1",
+              "count": 12
+            },
+            {
+              "value": "2",
+              "count": 12
+            },
+            {
+              "value": "8",
+              "count": 12
+            },
+            {
+              "value": "4",
+              "count": 10
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 8,
+            "mean": 4.116883116883117
+          }
+        },
+        "quantity_per_unit": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 70,
+          "distinct_ratio": 0.9090909090909091,
+          "examples": [
+            "1 kg pkg.",
+            "10 kg pkg.",
+            "12 - 12 oz jars",
+            "12 boxes",
+            "18 - 500 g pkgs.",
+            "24 - 12 oz bottles",
+            "24 - 50 g pkgs.",
+            "25 - 825 g cans",
+            "48 - 6 oz jars",
+            "750 cc per bottle"
+          ],
+          "top_values": [
+            {
+              "value": "24 - 12 oz bottles",
+              "count": 4
+            },
+            {
+              "value": "10 - 500 g pkgs.",
+              "count": 2
+            },
+            {
+              "value": "24 - 200 g pkgs.",
+              "count": 2
+            },
+            {
+              "value": "24 - 250 g pkgs.",
+              "count": 2
+            },
+            {
+              "value": "5 kg pkg.",
+              "count": 2
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 20,
+            "mean_length": 14.675324675324676
+          }
+        },
+        "unit_price": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 61,
+          "distinct_ratio": 0.7922077922077922,
+          "examples": [
+            "10",
+            "13.25",
+            "18.4",
+            "21.05",
+            "25",
+            "31.23",
+            "38",
+            "46",
+            "7.45",
+            "97"
+          ],
+          "top_values": [
+            {
+              "value": "14",
+              "count": 4
+            },
+            {
+              "value": "18",
+              "count": 4
+            },
+            {
+              "value": "10",
+              "count": 3
+            },
+            {
+              "value": "12.5",
+              "count": 2
+            },
+            {
+              "value": "13",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 2.5,
+            "max": 263.5,
+            "mean": 28.83389609200614
+          }
+        },
+        "units_in_stock": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 51,
+          "distinct_ratio": 0.6623376623376623,
+          "examples": [
+            "0",
+            "111",
+            "125",
+            "19",
+            "26",
+            "32",
+            "40",
+            "53",
+            "69",
+            "95"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 5
+            },
+            {
+              "value": "15",
+              "count": 4
+            },
+            {
+              "value": "17",
+              "count": 4
+            },
+            {
+              "value": "26",
+              "count": 4
+            },
+            {
+              "value": "20",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 125,
+            "mean": 40.506493506493506
+          }
+        },
+        "units_on_order": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 10,
+          "distinct_ratio": 0.12987012987012986,
+          "examples": [
+            "0",
+            "10",
+            "100",
+            "20",
+            "30",
+            "40",
+            "50",
+            "60",
+            "70",
+            "80"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 60
+            },
+            {
+              "value": "10",
+              "count": 4
+            },
+            {
+              "value": "70",
+              "count": 4
+            },
+            {
+              "value": "40",
+              "count": 3
+            },
+            {
+              "value": "100",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 100,
+            "mean": 10.12987012987013
+          }
+        },
+        "reorder_level": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 0.09090909090909091,
+          "examples": [
+            "0",
+            "10",
+            "15",
+            "20",
+            "25",
+            "30",
+            "5"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 24
+            },
+            {
+              "value": "25",
+              "count": 12
+            },
+            {
+              "value": "15",
+              "count": 10
+            },
+            {
+              "value": "20",
+              "count": 8
+            },
+            {
+              "value": "30",
+              "count": 8
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 30,
+            "mean": 12.467532467532468
+          }
+        },
+        "discontinued": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.025974025974025976,
+          "examples": [
+            "0",
+            "1"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 67
+            },
+            {
+              "value": "1",
+              "count": 10
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.12987012987012986
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "product_id": 2,
+          "product_name": "Chang",
+          "supplier_id": 1,
+          "category_id": 1,
+          "quantity_per_unit": "24 - 12 oz bottles",
+          "unit_price": 19.0,
+          "units_in_stock": 17,
+          "units_on_order": 40,
+          "reorder_level": 25,
+          "discontinued": 1
+        },
+        {
+          "product_id": 37,
+          "product_name": "Gravad lax",
+          "supplier_id": 17,
+          "category_id": 8,
+          "quantity_per_unit": "12 - 500 g pkgs.",
+          "unit_price": 26.0,
+          "units_in_stock": 11,
+          "units_on_order": 50,
+          "reorder_level": 25,
+          "discontinued": 0
+        },
+        {
+          "product_id": 53,
+          "product_name": "Perth Pasties",
+          "supplier_id": 24,
+          "category_id": 6,
+          "quantity_per_unit": "48 pieces",
+          "unit_price": 32.8,
+          "units_in_stock": 0,
+          "units_on_order": 0,
+          "reorder_level": 0,
+          "discontinued": 1
+        },
+        {
+          "product_id": 60,
+          "product_name": "Camembert Pierrot",
+          "supplier_id": 28,
+          "category_id": 4,
+          "quantity_per_unit": "15 - 300 g rounds",
+          "unit_price": 34.0,
+          "units_in_stock": 19,
+          "units_on_order": 0,
+          "reorder_level": 0,
+          "discontinued": 0
+        },
+        {
+          "product_id": 75,
+          "product_name": "Rhönbräu Klosterbier",
+          "supplier_id": 12,
+          "category_id": 1,
+          "quantity_per_unit": "24 - 0.5 l bottles",
+          "unit_price": 7.75,
+          "units_in_stock": 125,
+          "units_on_order": 0,
+          "reorder_level": 25,
+          "discontinued": 0
+        },
+        {
+          "product_id": 27,
+          "product_name": "Schoggi Schokolade",
+          "supplier_id": 11,
+          "category_id": 3,
+          "quantity_per_unit": "100 - 100 g pieces",
+          "unit_price": 43.9,
+          "units_in_stock": 49,
+          "units_on_order": 0,
+          "reorder_level": 30,
+          "discontinued": 0
+        },
+        {
+          "product_id": 54,
+          "product_name": "Tourtière",
+          "supplier_id": 25,
+          "category_id": 6,
+          "quantity_per_unit": "16 pies",
+          "unit_price": 7.45,
+          "units_in_stock": 21,
+          "units_on_order": 0,
+          "reorder_level": 10,
+          "discontinued": 0
+        },
+        {
+          "product_id": 73,
+          "product_name": "Röd Kaviar",
+          "supplier_id": 17,
+          "category_id": 8,
+          "quantity_per_unit": "24 - 150 g jars",
+          "unit_price": 15.0,
+          "units_in_stock": 101,
+          "units_on_order": 0,
+          "reorder_level": 5,
+          "discontinued": 0
+        },
+        {
+          "product_id": 62,
+          "product_name": "Tarte au sucre",
+          "supplier_id": 29,
+          "category_id": 3,
+          "quantity_per_unit": "48 pies",
+          "unit_price": 49.3,
+          "units_in_stock": 17,
+          "units_on_order": 0,
+          "reorder_level": 0,
+          "discontinued": 0
+        },
+        {
+          "product_id": 30,
+          "product_name": "Nord-Ost Matjeshering",
+          "supplier_id": 13,
+          "category_id": 8,
+          "quantity_per_unit": "10 - 200 g glasses",
+          "unit_price": 25.89,
+          "units_in_stock": 10,
+          "units_on_order": 0,
+          "reorder_level": 15,
+          "discontinued": 0
+        }
+      ]
+    },
+    "region": {
+      "row_count": 4,
+      "columns": {
+        "region_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 4,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "2",
+              "count": 1
+            },
+            {
+              "value": "3",
+              "count": 1
+            },
+            {
+              "value": "4",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 4,
+            "mean": 2.5
+          }
+        },
+        "region_description": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 4,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Eastern",
+            "Northern",
+            "Southern",
+            "Western"
+          ],
+          "top_values": [
+            {
+              "value": "Eastern",
+              "count": 1
+            },
+            {
+              "value": "Northern",
+              "count": 1
+            },
+            {
+              "value": "Southern",
+              "count": 1
+            },
+            {
+              "value": "Western",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 7,
+            "max_length": 8,
+            "mean_length": 7.5
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "region_id": 3,
+          "region_description": "Northern"
+        },
+        {
+          "region_id": 4,
+          "region_description": "Southern"
+        },
+        {
+          "region_id": 2,
+          "region_description": "Western"
+        },
+        {
+          "region_id": 1,
+          "region_description": "Eastern"
+        }
+      ]
+    },
+    "shippers": {
+      "row_count": 6,
+      "columns": {
+        "shipper_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 6,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "2",
+              "count": 1
+            },
+            {
+              "value": "3",
+              "count": 1
+            },
+            {
+              "value": "4",
+              "count": 1
+            },
+            {
+              "value": "5",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 6,
+            "mean": 3.5
+          }
+        },
+        "company_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 6,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Alliance Shippers",
+            "DHL",
+            "Federal Shipping",
+            "Speedy Express",
+            "UPS",
+            "United Package"
+          ],
+          "top_values": [
+            {
+              "value": "Alliance Shippers",
+              "count": 1
+            },
+            {
+              "value": "DHL",
+              "count": 1
+            },
+            {
+              "value": "Federal Shipping",
+              "count": 1
+            },
+            {
+              "value": "Speedy Express",
+              "count": 1
+            },
+            {
+              "value": "UPS",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 17,
+            "mean_length": 11.166666666666666
+          }
+        },
+        "phone": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 6,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "(503) 555-3199",
+            "(503) 555-9831",
+            "(503) 555-9931",
+            "1-800-222-0451",
+            "1-800-225-5345",
+            "1-800-782-7892"
+          ],
+          "top_values": [
+            {
+              "value": "(503) 555-3199",
+              "count": 1
+            },
+            {
+              "value": "(503) 555-9831",
+              "count": 1
+            },
+            {
+              "value": "(503) 555-9931",
+              "count": 1
+            },
+            {
+              "value": "1-800-222-0451",
+              "count": 1
+            },
+            {
+              "value": "1-800-225-5345",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 14,
+            "max_length": 14,
+            "mean_length": 14.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "shipper_id": 3,
+          "company_name": "Federal Shipping",
+          "phone": "(503) 555-9931"
+        },
+        {
+          "shipper_id": 2,
+          "company_name": "United Package",
+          "phone": "(503) 555-3199"
+        },
+        {
+          "shipper_id": 6,
+          "company_name": "DHL",
+          "phone": "1-800-225-5345"
+        },
+        {
+          "shipper_id": 4,
+          "company_name": "Alliance Shippers",
+          "phone": "1-800-222-0451"
+        },
+        {
+          "shipper_id": 1,
+          "company_name": "Speedy Express",
+          "phone": "(503) 555-9831"
+        },
+        {
+          "shipper_id": 5,
+          "company_name": "UPS",
+          "phone": "1-800-782-7892"
+        }
+      ]
+    },
+    "suppliers": {
+      "row_count": 29,
+      "columns": {
+        "supplier_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "12",
+            "15",
+            "18",
+            "20",
+            "23",
+            "26",
+            "29",
+            "5",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "11",
+              "count": 1
+            },
+            {
+              "value": "12",
+              "count": 1
+            },
+            {
+              "value": "13",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 29,
+            "mean": 15.0
+          }
+        },
+        "company_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Aux joyeux ecclésiastiques",
+            "Escargots Nouveaux",
+            "Forêts d'érables",
+            "Grandma Kelly's Homestead",
+            "Leka Trading",
+            "Mayumi's",
+            "Nord-Ost-Fisch Handelsgesellschaft mbH",
+            "Pasta Buttini s.r.l.",
+            "Refrescos Americanas LTDA",
+            "Zaanse Snoepfabriek"
+          ],
+          "top_values": [
+            {
+              "value": "Aux joyeux ecclésiastiques",
+              "count": 1
+            },
+            {
+              "value": "Bigfoot Breweries",
+              "count": 1
+            },
+            {
+              "value": "Cooperativa de Quesos 'Las Cabras'",
+              "count": 1
+            },
+            {
+              "value": "Escargots Nouveaux",
+              "count": 1
+            },
+            {
+              "value": "Exotic Liquids",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 38,
+            "mean_length": 19.20689655172414
+          }
+        },
+        "contact_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Anne Heikkonen",
+            "Carlos Diaz",
+            "Charlotte Cooper",
+            "Eliane Noz",
+            "Guylène Nodier",
+            "Lars Peterson",
+            "Mayumi Ohno",
+            "Peter Wilson",
+            "Robb Merchant",
+            "Yoshi Nagase"
+          ],
+          "top_values": [
+            {
+              "value": "Anne Heikkonen",
+              "count": 1
+            },
+            {
+              "value": "Antonio del Valle Saavedra",
+              "count": 1
+            },
+            {
+              "value": "Beate Vileid",
+              "count": 1
+            },
+            {
+              "value": "Carlos Diaz",
+              "count": 1
+            },
+            {
+              "value": "Chandra Leka",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 10,
+            "max_length": 26,
+            "mean_length": 13.275862068965518
+          }
+        },
+        "contact_title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 15,
+          "distinct_ratio": 0.5172413793103449,
+          "examples": [
+            "Accounting Manager",
+            "Coordinator Foreign Markets",
+            "International Marketing Mgr.",
+            "Marketing Manager",
+            "Order Administrator",
+            "Owner",
+            "Purchasing Manager",
+            "Regional Account Rep.",
+            "Sales Manager",
+            "Wholesale Account Agent"
+          ],
+          "top_values": [
+            {
+              "value": "Sales Representative",
+              "count": 6
+            },
+            {
+              "value": "Marketing Manager",
+              "count": 5
+            },
+            {
+              "value": "Sales Manager",
+              "count": 4
+            },
+            {
+              "value": "Accounting Manager",
+              "count": 2
+            },
+            {
+              "value": "Order Administrator",
+              "count": 2
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 28,
+            "mean_length": 18.03448275862069
+          }
+        },
+        "address": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "148 rue Chasseur",
+            "22, rue H. Voiron",
+            "3400 - 8th Avenue Suite 210",
+            "707 Oxford Rd.",
+            "92 Setsuko Chuo-ku",
+            "Bogenallee 51",
+            "Frahmredder 112a",
+            "Lyngbysild Fiskebakken 10",
+            "Tiergartenstraße 5",
+            "Viale Dante, 75"
+          ],
+          "top_values": [
+            {
+              "value": "148 rue Chasseur",
+              "count": 1
+            },
+            {
+              "value": "170 Prince Edward Parade Hunter's Hill",
+              "count": 1
+            },
+            {
+              "value": "203, Rue des Francs-Bourgeois",
+              "count": 1
+            },
+            {
+              "value": "22, rue H. Voiron",
+              "count": 1
+            },
+            {
+              "value": "29 King's Way",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 12,
+            "max_length": 45,
+            "mean_length": 20.413793103448278
+          }
+        },
+        "city": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Ann Arbor",
+            "Berlin",
+            "Frankfurt",
+            "London",
+            "Melbourne",
+            "New Orleans",
+            "Paris",
+            "Sandvika",
+            "Ste-Hyacinthe",
+            "Zaandam"
+          ],
+          "top_values": [
+            {
+              "value": "Ann Arbor",
+              "count": 1
+            },
+            {
+              "value": "Annecy",
+              "count": 1
+            },
+            {
+              "value": "Bend",
+              "count": 1
+            },
+            {
+              "value": "Berlin",
+              "count": 1
+            },
+            {
+              "value": "Boston",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 13,
+            "mean_length": 7.655172413793103
+          }
+        },
+        "region": {
+          "null_count": 20,
+          "null_ratio": 0.6896551724137931,
+          "distinct_count": 8,
+          "distinct_ratio": 0.8888888888888888,
+          "examples": [
+            "Asturias",
+            "LA",
+            "MA",
+            "MI",
+            "NSW",
+            "OR",
+            "Québec",
+            "Victoria"
+          ],
+          "top_values": [
+            {
+              "value": "Québec",
+              "count": 2
+            },
+            {
+              "value": "Asturias",
+              "count": 1
+            },
+            {
+              "value": "LA",
+              "count": 1
+            },
+            {
+              "value": "MA",
+              "count": 1
+            },
+            {
+              "value": "MI",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 8,
+            "mean_length": 4.333333333333333
+          }
+        },
+        "postal_code": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "02134",
+            "10785",
+            "27478",
+            "33007",
+            "53120",
+            "60439",
+            "74000",
+            "97101",
+            "H1J 1C3",
+            "S-345 67"
+          ],
+          "top_values": [
+            {
+              "value": "02134",
+              "count": 1
+            },
+            {
+              "value": "0512",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "10785",
+              "count": 1
+            },
+            {
+              "value": "1320",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 3,
+            "max_length": 8,
+            "mean_length": 5.206896551724138
+          }
+        },
+        "country": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 16,
+          "distinct_ratio": 0.5517241379310345,
+          "examples": [
+            "Australia",
+            "Brazil",
+            "Denmark",
+            "France",
+            "Germany",
+            "Japan",
+            "Norway",
+            "Singapore",
+            "Sweden",
+            "USA"
+          ],
+          "top_values": [
+            {
+              "value": "USA",
+              "count": 4
+            },
+            {
+              "value": "France",
+              "count": 3
+            },
+            {
+              "value": "Germany",
+              "count": 3
+            },
+            {
+              "value": "Australia",
+              "count": 2
+            },
+            {
+              "value": "Canada",
+              "count": 2
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 11,
+            "mean_length": 5.793103448275862
+          }
+        },
+        "phone": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 29,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "(0)2-953010",
+            "(03) 3555-5011",
+            "(0544) 60323",
+            "(089) 6547665",
+            "(11) 555 4640",
+            "(171) 555-2222",
+            "(514) 555-2955",
+            "(953) 10956",
+            "08-123 45 67",
+            "85.57.00.07"
+          ],
+          "top_values": [
+            {
+              "value": "(0)2-953010",
+              "count": 1
+            },
+            {
+              "value": "(010) 9984510",
+              "count": 1
+            },
+            {
+              "value": "(02) 555-5914",
+              "count": 1
+            },
+            {
+              "value": "(03) 3555-5011",
+              "count": 1
+            },
+            {
+              "value": "(03) 444-2343",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 15,
+            "mean_length": 12.620689655172415
+          }
+        },
+        "fax": {
+          "null_count": 16,
+          "null_ratio": 0.5517241379310345,
+          "distinct_count": 13,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "(02) 555-4873",
+            "(03) 444-6588",
+            "(04721) 8714",
+            "(089) 6547667",
+            "(1) 03.83.00.62",
+            "(12345) 1210",
+            "(514) 555-2921",
+            "(617) 555-3389",
+            "031-987 65 91",
+            "43844115"
+          ],
+          "top_values": [
+            {
+              "value": "(02) 555-4873",
+              "count": 1
+            },
+            {
+              "value": "(03) 444-6588",
+              "count": 1
+            },
+            {
+              "value": "(04721) 8714",
+              "count": 1
+            },
+            {
+              "value": "(0544) 60603",
+              "count": 1
+            },
+            {
+              "value": "(089) 6547667",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 8,
+            "max_length": 15,
+            "mean_length": 12.615384615384615
+          }
+        },
+        "homepage": {
+          "null_count": 24,
+          "null_ratio": 0.8275862068965517,
+          "distinct_count": 5,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "#CAJUN.HTM#",
+            "#FORMAGGI.HTM#",
+            "G'day Mate (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/gdaymate.htm#",
+            "Mayumi's (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/mayumi.htm#",
+            "Plutzer (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/plutzer.htm#"
+          ],
+          "top_values": [
+            {
+              "value": "#CAJUN.HTM#",
+              "count": 1
+            },
+            {
+              "value": "#FORMAGGI.HTM#",
+              "count": 1
+            },
+            {
+              "value": "G'day Mate (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/gdaymate.htm#",
+              "count": 1
+            },
+            {
+              "value": "Mayumi's (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/mayumi.htm#",
+              "count": 1
+            },
+            {
+              "value": "Plutzer (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/plutzer.htm#",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 11,
+            "max_length": 94,
+            "mean_length": 59.8
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "supplier_id": 19,
+          "company_name": "New England Seafood Cannery",
+          "contact_name": "Robb Merchant",
+          "contact_title": "Wholesale Account Agent",
+          "address": "Order Processing Dept. 2100 Paul Revere Blvd.",
+          "city": "Boston",
+          "region": "MA",
+          "postal_code": "02134",
+          "country": "USA",
+          "phone": "(617) 555-3267",
+          "fax": "(617) 555-3389",
+          "homepage": null
+        },
+        {
+          "supplier_id": 11,
+          "company_name": "Heli Süßwaren GmbH & Co. KG",
+          "contact_name": "Petra Winkler",
+          "contact_title": "Sales Manager",
+          "address": "Tiergartenstraße 5",
+          "city": "Berlin",
+          "region": null,
+          "postal_code": "10785",
+          "country": "Germany",
+          "phone": "(010) 9984510",
+          "fax": null,
+          "homepage": null
+        },
+        {
+          "supplier_id": 10,
+          "company_name": "Refrescos Americanas LTDA",
+          "contact_name": "Carlos Diaz",
+          "contact_title": "Marketing Manager",
+          "address": "Av. das Americanas 12.890",
+          "city": "Sao Paulo",
+          "region": null,
+          "postal_code": "5442",
+          "country": "Brazil",
+          "phone": "(11) 555 4640",
+          "fax": null,
+          "homepage": null
+        },
+        {
+          "supplier_id": 23,
+          "company_name": "Karkki Oy",
+          "contact_name": "Anne Heikkonen",
+          "contact_title": "Product Manager",
+          "address": "Valtakatu 12",
+          "city": "Lappeenranta",
+          "region": null,
+          "postal_code": "53120",
+          "country": "Finland",
+          "phone": "(953) 10956",
+          "fax": null,
+          "homepage": null
+        },
+        {
+          "supplier_id": 20,
+          "company_name": "Leka Trading",
+          "contact_name": "Chandra Leka",
+          "contact_title": "Owner",
+          "address": "471 Serangoon Loop, Suite #402",
+          "city": "Singapore",
+          "region": null,
+          "postal_code": "0512",
+          "country": "Singapore",
+          "phone": "555-8787",
+          "fax": null,
+          "homepage": null
+        },
+        {
+          "supplier_id": 12,
+          "company_name": "Plutzer Lebensmittelgroßmärkte AG",
+          "contact_name": "Martin Bein",
+          "contact_title": "International Marketing Mgr.",
+          "address": "Bogenallee 51",
+          "city": "Frankfurt",
+          "region": null,
+          "postal_code": "60439",
+          "country": "Germany",
+          "phone": "(069) 992755",
+          "fax": null,
+          "homepage": "Plutzer (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/plutzer.htm#"
+        },
+        {
+          "supplier_id": 8,
+          "company_name": "Specialty Biscuits, Ltd.",
+          "contact_name": "Peter Wilson",
+          "contact_title": "Sales Representative",
+          "address": "29 King's Way",
+          "city": "Manchester",
+          "region": null,
+          "postal_code": "M14 GSD",
+          "country": "UK",
+          "phone": "(161) 555-4448",
+          "fax": null,
+          "homepage": null
+        },
+        {
+          "supplier_id": 6,
+          "company_name": "Mayumi's",
+          "contact_name": "Mayumi Ohno",
+          "contact_title": "Marketing Representative",
+          "address": "92 Setsuko Chuo-ku",
+          "city": "Osaka",
+          "region": null,
+          "postal_code": "545",
+          "country": "Japan",
+          "phone": "(06) 431-7877",
+          "fax": null,
+          "homepage": "Mayumi's (on the World Wide Web)#http://www.microsoft.com/accessdev/sampleapps/mayumi.htm#"
+        },
+        {
+          "supplier_id": 5,
+          "company_name": "Cooperativa de Quesos 'Las Cabras'",
+          "contact_name": "Antonio del Valle Saavedra",
+          "contact_title": "Export Administrator",
+          "address": "Calle del Rosal 4",
+          "city": "Oviedo",
+          "region": "Asturias",
+          "postal_code": "33007",
+          "country": "Spain",
+          "phone": "(98) 598 76 54",
+          "fax": null,
+          "homepage": null
+        },
+        {
+          "supplier_id": 13,
+          "company_name": "Nord-Ost-Fisch Handelsgesellschaft mbH",
+          "contact_name": "Sven Petersen",
+          "contact_title": "Coordinator Foreign Markets",
+          "address": "Frahmredder 112a",
+          "city": "Cuxhaven",
+          "region": null,
+          "postal_code": "27478",
+          "country": "Germany",
+          "phone": "(04721) 8713",
+          "fax": "(04721) 8714",
+          "homepage": null
+        }
+      ]
+    },
+    "territories": {
+      "row_count": 53,
+      "columns": {
+        "territory_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 53,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "01581",
+            "02184",
+            "08837",
+            "19713",
+            "31406",
+            "45839",
+            "55439",
+            "80202",
+            "94105",
+            "98104"
+          ],
+          "top_values": [
+            {
+              "value": "01581",
+              "count": 1
+            },
+            {
+              "value": "01730",
+              "count": 1
+            },
+            {
+              "value": "01833",
+              "count": 1
+            },
+            {
+              "value": "02116",
+              "count": 1
+            },
+            {
+              "value": "02139",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 5,
+            "max_length": 5,
+            "mean_length": 5.0
+          }
+        },
+        "territory_description": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 52,
+          "distinct_ratio": 0.9811320754716981,
+          "examples": [
+            "Atlanta",
+            "Bentonville",
+            "Cary",
+            "Edison",
+            "Hoffman Estates",
+            "Morristown",
+            "Portsmouth",
+            "Roseville",
+            "Scottsdale",
+            "Wilton"
+          ],
+          "top_values": [
+            {
+              "value": "New York",
+              "count": 2
+            },
+            {
+              "value": "Atlanta",
+              "count": 1
+            },
+            {
+              "value": "Austin",
+              "count": 1
+            },
+            {
+              "value": "Beachwood",
+              "count": 1
+            },
+            {
+              "value": "Bedford",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 16,
+            "mean_length": 8.60377358490566
+          }
+        },
+        "region_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 4,
+          "distinct_ratio": 0.07547169811320754,
+          "examples": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 19
+            },
+            {
+              "value": "2",
+              "count": 15
+            },
+            {
+              "value": "3",
+              "count": 11
+            },
+            {
+              "value": "4",
+              "count": 8
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 4,
+            "mean": 2.150943396226415
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "territory_id": "48075",
+          "territory_description": "Southfield",
+          "region_id": 3
+        },
+        {
+          "territory_id": "98104",
+          "territory_description": "Seattle",
+          "region_id": 2
+        },
+        {
+          "territory_id": "30346",
+          "territory_description": "Atlanta",
+          "region_id": 4
+        },
+        {
+          "territory_id": "60179",
+          "territory_description": "Hoffman Estates",
+          "region_id": 2
+        },
+        {
+          "territory_id": "53404",
+          "territory_description": "Racine",
+          "region_id": 3
+        },
+        {
+          "territory_id": "10038",
+          "territory_description": "New York",
+          "region_id": 1
+        },
+        {
+          "territory_id": "44122",
+          "territory_description": "Beachwood",
+          "region_id": 3
+        },
+        {
+          "territory_id": "94105",
+          "territory_description": "San Francisco",
+          "region_id": 2
+        },
+        {
+          "territory_id": "19428",
+          "territory_description": "Philadelphia",
+          "region_id": 3
+        },
+        {
+          "territory_id": "06897",
+          "territory_description": "Wilton",
+          "region_id": 1
+        }
+      ]
+    },
+    "us_states": {
+      "row_count": 51,
+      "columns": {
+        "state_id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 51,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "14",
+            "2",
+            "24",
+            "3",
+            "34",
+            "4",
+            "44",
+            "5",
+            "9"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "11",
+              "count": 1
+            },
+            {
+              "value": "12",
+              "count": 1
+            },
+            {
+              "value": "13",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 51,
+            "mean": 26.0
+          }
+        },
+        "state_name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 51,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Alabama",
+            "Colorado",
+            "Hawaii",
+            "Kansas",
+            "Michigan",
+            "Nebraska",
+            "North Carolina",
+            "Pennsylvania",
+            "Utah",
+            "Wyoming"
+          ],
+          "top_values": [
+            {
+              "value": "Alabama",
+              "count": 1
+            },
+            {
+              "value": "Alaska",
+              "count": 1
+            },
+            {
+              "value": "Arizona",
+              "count": 1
+            },
+            {
+              "value": "Arkansas",
+              "count": 1
+            },
+            {
+              "value": "California",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 20,
+            "mean_length": 8.666666666666666
+          }
+        },
+        "state_abbr": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 51,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "AK",
+            "CO",
+            "HI",
+            "KS",
+            "MI",
+            "NC",
+            "NV",
+            "PA",
+            "UT",
+            "WY"
+          ],
+          "top_values": [
+            {
+              "value": "AK",
+              "count": 1
+            },
+            {
+              "value": "AL",
+              "count": 1
+            },
+            {
+              "value": "AR",
+              "count": 1
+            },
+            {
+              "value": "AZ",
+              "count": 1
+            },
+            {
+              "value": "CA",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 2,
+            "max_length": 2,
+            "mean_length": 2.0
+          }
+        },
+        "state_region": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 5,
+          "distinct_ratio": 0.09803921568627451,
+          "examples": [
+            "east",
+            "midwest",
+            "north",
+            "south",
+            "west"
+          ],
+          "top_values": [
+            {
+              "value": "east",
+              "count": 13
+            },
+            {
+              "value": "midwest",
+              "count": 12
+            },
+            {
+              "value": "west",
+              "count": 12
+            },
+            {
+              "value": "south",
+              "count": 9
+            },
+            {
+              "value": "north",
+              "count": 5
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 7,
+            "mean_length": 4.980392156862745
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "state_id": 21,
+          "state_name": "Maryland",
+          "state_abbr": "MD",
+          "state_region": "east"
+        },
+        {
+          "state_id": 47,
+          "state_name": "Virginia",
+          "state_abbr": "VA",
+          "state_region": "east"
+        },
+        {
+          "state_id": 17,
+          "state_name": "Kansas",
+          "state_abbr": "KS",
+          "state_region": "midwest"
+        },
+        {
+          "state_id": 3,
+          "state_name": "Arizona",
+          "state_abbr": "AZ",
+          "state_region": "west"
+        },
+        {
+          "state_id": 6,
+          "state_name": "Colorado",
+          "state_abbr": "CO",
+          "state_region": "west"
+        },
+        {
+          "state_id": 11,
+          "state_name": "Georgia",
+          "state_abbr": "GA",
+          "state_region": "south"
+        },
+        {
+          "state_id": 4,
+          "state_name": "Arkansas",
+          "state_abbr": "AR",
+          "state_region": "south"
+        },
+        {
+          "state_id": 42,
+          "state_name": "South Dakota",
+          "state_abbr": "SD",
+          "state_region": "midwest"
+        },
+        {
+          "state_id": 45,
+          "state_name": "Utah",
+          "state_abbr": "UT",
+          "state_region": "west"
+        },
+        {
+          "state_id": 31,
+          "state_name": "New Jersey",
+          "state_abbr": "NJ",
+          "state_region": "east"
+        }
+      ]
+    }
+  }
+}

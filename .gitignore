@@ -223,5 +223,3 @@ __marimo__/
 .eda_runtime/
 tmp/
 
-# Generated preprocessing exports
-/out/

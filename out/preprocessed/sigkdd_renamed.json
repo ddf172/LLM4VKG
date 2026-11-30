@@ -1,0 +1,4832 @@
+{
+  "schema_name": "sigkdd_renamed",
+  "schema": {
+    "abstracts": {
+      "table_name": "abstracts",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "documents",
+          "foreign_column": "id",
+          "constraint_name": "FKAbstractURI"
+        }
+      ]
+    },
+    "acm_sigkdds": {
+      "table_name": "acm_sigkdds",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "author_deadline_author_notificat": {
+      "table_name": "author_deadline_author_notificat",
+      "columns": [
+        {
+          "column_name": "aid",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "did",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "aid",
+        "did"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "aid",
+          "foreign_table": "authors",
+          "foreign_column": "id",
+          "constraint_name": "FKnotification_untilAuthor"
+        },
+        {
+          "column_name": "did",
+          "foreign_table": "deadline_author_notificats",
+          "foreign_column": "id",
+          "constraint_name": "FKnotification_untilDeadl"
+        }
+      ]
+    },
+    "author_paper_students": {
+      "table_name": "author_paper_students",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "authors",
+          "foreign_column": "id",
+          "constraint_name": "FKAuthor_of_paper_studentURI"
+        }
+      ]
+    },
+    "author_papers": {
+      "table_name": "author_papers",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "authors",
+          "foreign_column": "id",
+          "constraint_name": "FKAuthor_of_paperURI"
+        }
+      ]
+    },
+    "authors": {
+      "table_name": "authors",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "speakers",
+          "foreign_column": "id",
+          "constraint_name": "FKAuthorURI"
+        }
+      ]
+    },
+    "award_author": {
+      "table_name": "award_author",
+      "columns": [
+        {
+          "column_name": "author",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "award",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "author",
+        "award"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "author",
+          "foreign_table": "authors",
+          "foreign_column": "id",
+          "constraint_name": "FKobtainAuthor"
+        },
+        {
+          "column_name": "award",
+          "foreign_table": "awards",
+          "foreign_column": "id",
+          "constraint_name": "FKobtainAward"
+        }
+      ]
+    },
+    "awards": {
+      "table_name": "awards",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "best_applications_paper_as": {
+      "table_name": "best_applications_paper_as",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "awards",
+          "foreign_column": "id",
+          "constraint_name": "FKBest_Applications_Paper_AURI"
+        }
+      ]
+    },
+    "best_paper_awards_committs": {
+      "table_name": "best_paper_awards_committs",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "award",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "award",
+          "foreign_table": "awards",
+          "foreign_column": "id",
+          "constraint_name": "FKBest_Paper_Awards_Commi"
+        },
+        {
+          "column_name": "id",
+          "foreign_table": "committees",
+          "foreign_column": "id",
+          "constraint_name": "FKBest_Paper_Awards_CommittURI"
+        }
+      ]
+    },
+    "best_research_paper_awards": {
+      "table_name": "best_research_paper_awards",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "awards",
+          "foreign_column": "id",
+          "constraint_name": "FKBest_Research_Paper_AwardURI"
+        }
+      ]
+    },
+    "best_student_paper_awards": {
+      "table_name": "best_student_paper_awards",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "awards",
+          "foreign_column": "id",
+          "constraint_name": "FKBest_Student_Paper_AwardURI"
+        }
+      ]
+    },
+    "best_student_paper_suppors": {
+      "table_name": "best_student_paper_suppors",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "sponzors",
+          "foreign_column": "id",
+          "constraint_name": "FKBest_Student_Paper_SupporURI"
+        }
+      ]
+    },
+    "bronze_supporters": {
+      "table_name": "bronze_supporters",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "sponzors",
+          "foreign_column": "id",
+          "constraint_name": "FKBronze_SupporterURI"
+        }
+      ]
+    },
+    "committees": {
+      "table_name": "committees",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "ref",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "committee",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ref",
+          "foreign_table": "conferences",
+          "foreign_column": "id",
+          "constraint_name": "FKCommitteehasCommittee_Inv"
+        },
+        {
+          "column_name": "committee",
+          "foreign_table": "conferences",
+          "foreign_column": "id",
+          "constraint_name": "FKCommitteeisCommitteeOf"
+        }
+      ]
+    },
+    "conference_halls": {
+      "table_name": "conference_halls",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "places",
+          "foreign_column": "id",
+          "constraint_name": "FKConference_hallURI"
+        }
+      ]
+    },
+    "conferences": {
+      "table_name": "conferences",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "holded",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "start_conference",
+          "data_type": "date",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "city_conference",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "name_conference",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "end_conference",
+          "data_type": "date",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "holded",
+          "foreign_table": "acm_sigkdds",
+          "foreign_column": "id",
+          "constraint_name": "FKConferenceholded_by"
+        }
+      ]
+    },
+    "deadline_abstract_submiss": {
+      "table_name": "deadline_abstract_submiss",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "deadlines",
+          "foreign_column": "id",
+          "constraint_name": "FKDeadline_Abstract_SubmissURI"
+        }
+      ]
+    },
+    "deadline_author_notificats": {
+      "table_name": "deadline_author_notificats",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "deadlines",
+          "foreign_column": "id",
+          "constraint_name": "FKDeadline_Author_notificatURI"
+        }
+      ]
+    },
+    "deadline_document": {
+      "table_name": "deadline_document",
+      "columns": [
+        {
+          "column_name": "document",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "deadline",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "document",
+        "deadline"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "deadline",
+          "foreign_table": "deadlines",
+          "foreign_column": "id",
+          "constraint_name": "FKsubmit_untilDeadline"
+        },
+        {
+          "column_name": "document",
+          "foreign_table": "documents",
+          "foreign_column": "id",
+          "constraint_name": "FKsubmit_untilDocument"
+        }
+      ]
+    },
+    "deadline_paper_submissions": {
+      "table_name": "deadline_paper_submissions",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "deadlines",
+          "foreign_column": "id",
+          "constraint_name": "FKDeadline_Paper_SubmissionURI"
+        }
+      ]
+    },
+    "deadlines": {
+      "table_name": "deadlines",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "designed",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "date",
+          "data_type": "date",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "designed",
+          "foreign_table": "acm_sigkdds",
+          "foreign_column": "id",
+          "constraint_name": "FKDeadlinedesigned_by"
+        }
+      ]
+    },
+    "documents": {
+      "table_name": "documents",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "e_mails": {
+      "table_name": "e_mails",
+      "columns": [
+        {
+          "column_name": "person",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "value",
+          "data_type": "character varying",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "person",
+        "value"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "person",
+          "foreign_table": "persons",
+          "foreign_column": "id",
+          "constraint_name": "FKE-mailPerson"
+        }
+      ]
+    },
+    "exhibitors": {
+      "table_name": "exhibitors",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "sponzors",
+          "foreign_column": "id",
+          "constraint_name": "FKExhibitorURI"
+        }
+      ]
+    },
+    "fees": {
+      "table_name": "fees",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "currency",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "price",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "general_chairs": {
+      "table_name": "general_chairs",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "organizators",
+          "foreign_column": "id",
+          "constraint_name": "FKGeneral_ChairURI"
+        }
+      ]
+    },
+    "gold_supporters": {
+      "table_name": "gold_supporters",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "sponzors",
+          "foreign_column": "id",
+          "constraint_name": "FKGold_SupporterURI"
+        }
+      ]
+    },
+    "hotels": {
+      "table_name": "hotels",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "places",
+          "foreign_column": "id",
+          "constraint_name": "FKHotelURI"
+        }
+      ]
+    },
+    "invited_speakers": {
+      "table_name": "invited_speakers",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "speakers",
+          "foreign_column": "id",
+          "constraint_name": "FKInvited_SpeakerURI"
+        }
+      ]
+    },
+    "listeners": {
+      "table_name": "listeners",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "persons",
+          "foreign_column": "id",
+          "constraint_name": "FKListenerURI"
+        }
+      ]
+    },
+    "main_offices": {
+      "table_name": "main_offices",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "places",
+          "foreign_column": "id",
+          "constraint_name": "FKMain_officeURI"
+        }
+      ]
+    },
+    "organizators": {
+      "table_name": "organizators",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "persons",
+          "foreign_column": "id",
+          "constraint_name": "FKOrganizatorURI"
+        }
+      ]
+    },
+    "organizing_committee_membs": {
+      "table_name": "organizing_committee_membs",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "organizators",
+          "foreign_column": "id",
+          "constraint_name": "FKOrganizing_Committee_membURI"
+        }
+      ]
+    },
+    "organizing_committees": {
+      "table_name": "organizing_committees",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "committees",
+          "foreign_column": "id",
+          "constraint_name": "FKOrganizing_CommitteeURI"
+        }
+      ]
+    },
+    "paper_author": {
+      "table_name": "paper_author",
+      "columns": [
+        {
+          "column_name": "aid",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "pid",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "aid",
+        "pid"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "aid",
+          "foreign_table": "authors",
+          "foreign_column": "id",
+          "constraint_name": "FKsubmitAuthor"
+        },
+        {
+          "column_name": "pid",
+          "foreign_table": "papers",
+          "foreign_column": "id",
+          "constraint_name": "FKsubmitPaper"
+        }
+      ]
+    },
+    "papers": {
+      "table_name": "papers",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "documents",
+          "foreign_column": "id",
+          "constraint_name": "FKPaperURI"
+        }
+      ]
+    },
+    "persons": {
+      "table_name": "persons",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "nation",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "place_person": {
+      "table_name": "place_person",
+      "columns": [
+        {
+          "column_name": "person",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "place",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "person",
+        "place"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "person",
+          "foreign_table": "persons",
+          "foreign_column": "id",
+          "constraint_name": "FKcan_stay_inPerson"
+        },
+        {
+          "column_name": "place",
+          "foreign_table": "places",
+          "foreign_column": "id",
+          "constraint_name": "FKcan_stay_inPlace"
+        }
+      ]
+    },
+    "places": {
+      "table_name": "places",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "lat",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "long",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "street",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "postal_code",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "platinum_supporters": {
+      "table_name": "platinum_supporters",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "sponzors",
+          "foreign_column": "id",
+          "constraint_name": "FKPlatinum_SupporterURI"
+        }
+      ]
+    },
+    "program_chairs": {
+      "table_name": "program_chairs",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "organizators",
+          "foreign_column": "id",
+          "constraint_name": "FKProgram_ChairURI"
+        }
+      ]
+    },
+    "program_committee_members": {
+      "table_name": "program_committee_members",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "organizators",
+          "foreign_column": "id",
+          "constraint_name": "FKProgram_Committee_memberURI"
+        }
+      ]
+    },
+    "program_committees": {
+      "table_name": "program_committees",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "label",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "committees",
+          "foreign_column": "id",
+          "constraint_name": "FKProgram_CommitteeURI"
+        }
+      ]
+    },
+    "registration_fee_person": {
+      "table_name": "registration_fee_person",
+      "columns": [
+        {
+          "column_name": "pid",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "rid",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "pid",
+        "rid"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "pid",
+          "foreign_table": "persons",
+          "foreign_column": "id",
+          "constraint_name": "FKpayPerson"
+        },
+        {
+          "column_name": "rid",
+          "foreign_table": "registration_fees",
+          "foreign_column": "id",
+          "constraint_name": "FKpayRegistration_fee"
+        }
+      ]
+    },
+    "registration_fees": {
+      "table_name": "registration_fees",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "fees",
+          "foreign_column": "id",
+          "constraint_name": "FKRegistration_feeURI"
+        }
+      ]
+    },
+    "registration_non_members": {
+      "table_name": "registration_non_members",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "registration_fees",
+          "foreign_column": "id",
+          "constraint_name": "FKRegistration_Non-MemberURI"
+        }
+      ]
+    },
+    "registration_sigkdd_members": {
+      "table_name": "registration_sigkdd_members",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "registration_fees",
+          "foreign_column": "id",
+          "constraint_name": "FKRegistration_SIGKDD_Mem"
+        }
+      ]
+    },
+    "registration_sigmod_members": {
+      "table_name": "registration_sigmod_members",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "registration_fees",
+          "foreign_column": "id",
+          "constraint_name": "FKRegistration_SIGMOD_Mem"
+        }
+      ]
+    },
+    "registration_students": {
+      "table_name": "registration_students",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "registration_fees",
+          "foreign_column": "id",
+          "constraint_name": "FKRegistration_StudentURI"
+        }
+      ]
+    },
+    "reviews": {
+      "table_name": "reviews",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "ref",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "review",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "internal_id",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "text",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "documents",
+          "foreign_column": "id",
+          "constraint_name": "FKReviewURI"
+        },
+        {
+          "column_name": "ref",
+          "foreign_table": "documents",
+          "foreign_column": "id",
+          "constraint_name": "FKReviewhasReview_Inv"
+        },
+        {
+          "column_name": "review",
+          "foreign_table": "documents",
+          "foreign_column": "id",
+          "constraint_name": "FKReviewisReviewOf"
+        }
+      ]
+    },
+    "silver_supporters": {
+      "table_name": "silver_supporters",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "sponzors",
+          "foreign_column": "id",
+          "constraint_name": "FKSilver_SupporterURI"
+        }
+      ]
+    },
+    "speaker_document": {
+      "table_name": "speaker_document",
+      "columns": [
+        {
+          "column_name": "sid",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "did",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "sid",
+        "did"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "did",
+          "foreign_table": "documents",
+          "foreign_column": "id",
+          "constraint_name": "FKpresentationDocument"
+        },
+        {
+          "column_name": "sid",
+          "foreign_table": "speakers",
+          "foreign_column": "id",
+          "constraint_name": "FKpresentationSpeaker"
+        }
+      ]
+    },
+    "speakers": {
+      "table_name": "speakers",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "persons",
+          "foreign_column": "id",
+          "constraint_name": "FKSpeakerURI"
+        }
+      ]
+    },
+    "sponzor_acm_sigkdd": {
+      "table_name": "sponzor_acm_sigkdd",
+      "columns": [
+        {
+          "column_name": "aid",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "sid",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "aid",
+        "sid"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "aid",
+          "foreign_table": "acm_sigkdds",
+          "foreign_column": "id",
+          "constraint_name": "FKsearchACM_SIGKDD"
+        },
+        {
+          "column_name": "sid",
+          "foreign_table": "sponzors",
+          "foreign_column": "id",
+          "constraint_name": "FKsearchSponzor"
+        }
+      ]
+    },
+    "sponzor_fees": {
+      "table_name": "sponzor_fees",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "fees",
+          "foreign_column": "id",
+          "constraint_name": "FKSponzor_feeURI"
+        }
+      ]
+    },
+    "sponzors": {
+      "table_name": "sponzors",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "name_sponsor",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "persons",
+          "foreign_column": "id",
+          "constraint_name": "FKSponzorURI"
+        }
+      ]
+    },
+    "webmasters": {
+      "table_name": "webmasters",
+      "columns": [
+        {
+          "column_name": "id",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "id",
+          "foreign_table": "organizators",
+          "foreign_column": "id",
+          "constraint_name": "FKWebmasterURI"
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "abstracts": {
+      "row_count": 367,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1000",
+            "1226",
+            "1414",
+            "160",
+            "1741",
+            "1892",
+            "2022",
+            "361",
+            "741",
+            "992"
+          ],
+          "top_values": [
+            {
+              "value": "1000",
+              "count": 1
+            },
+            {
+              "value": "1007",
+              "count": 1
+            },
+            {
+              "value": "1016",
+              "count": 1
+            },
+            {
+              "value": "102",
+              "count": 1
+            },
+            {
+              "value": "1021",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 6,
+            "max": 2074,
+            "mean": 1286.8964577656675
+          }
+        },
+        "title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 316,
+          "distinct_ratio": 0.8610354223433242,
+          "examples": [
+            "acridities unrealistic substituting surges preheats loggias",
+            "cerebrum gloves mohairs admiralties bewigged playgoers cheques batting",
+            "evasiveness toto teashop reaccepts gunneries exorcises",
+            "heliocentricity excretions recelebrating dually",
+            "loftily yabber reprovingly blungers dwarflike",
+            "outflanking funnyman commuted lachrymation",
+            "preprocessor despising loftily yabber reprovingly blungers",
+            "sharpers forbearer anesthetization undermentioned",
+            "teashop reaccepts gunneries exorcises pirog desexes",
+            "zanier corkscrewed promiscuousness clewed"
+          ],
+          "top_values": [
+            {
+              "value": "bering evasiveness toto teashop reaccepts",
+              "count": 3
+            },
+            {
+              "value": "embossers cerebrum gloves mohairs admiralties bewigged playgoers cheques batting",
+              "count": 3
+            },
+            {
+              "value": "funnyman commuted lachrymation floweret arcadian",
+              "count": 3
+            },
+            {
+              "value": "grunts venturers valiantly unremorsefully extradites",
+              "count": 3
+            },
+            {
+              "value": "recelebrating dually plateauing reoccupations embossers",
+              "count": 3
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 27,
+            "max_length": 101,
+            "mean_length": 62.997275204359674
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 493,
+          "title": "overbites terminals giros podgy vagus kinkiest"
+        },
+        {
+          "id": 1474,
+          "title": "funnyman commuted lachrymation floweret arcadian"
+        },
+        {
+          "id": 1933,
+          "title": "exorcises pirog desexes summable"
+        },
+        {
+          "id": 1779,
+          "title": "forbearer anesthetization undermentioned outflanking"
+        },
+        {
+          "id": 1524,
+          "title": "preprocessor despising loftily yabber reprovingly blungers"
+        },
+        {
+          "id": 2015,
+          "title": "kerneling napoleons rifer splinting surmisers satisfying undamped sharpers forbearer"
+        },
+        {
+          "id": 626,
+          "title": "plateauing reoccupations embossers cerebrum gloves"
+        },
+        {
+          "id": 1037,
+          "title": "reaccepts gunneries exorcises pirog desexes summable heliocentricity"
+        },
+        {
+          "id": 1931,
+          "title": "nonsurgical skimpiest outpoured dissociated heartier petitionee brill neologic intermuscular"
+        },
+        {
+          "id": 747,
+          "title": "malines cliffhanger entailments reindexed bedstraws thoughtless"
+        }
+      ]
+    },
+    "acm_sigkdds": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "author_deadline_author_notificat": {
+      "row_count": 0,
+      "columns": {
+        "aid": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "did": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "author_paper_students": {
+      "row_count": 227,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 227,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1011",
+            "1266",
+            "1466",
+            "1642",
+            "1807",
+            "1913",
+            "2002",
+            "359",
+            "675",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1011",
+              "count": 1
+            },
+            {
+              "value": "1012",
+              "count": 1
+            },
+            {
+              "value": "1023",
+              "count": 1
+            },
+            {
+              "value": "1032",
+              "count": 1
+            },
+            {
+              "value": "1041",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 30,
+            "max": 2072,
+            "mean": 1329.0528634361233
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1759
+        },
+        {
+          "id": 1249
+        },
+        {
+          "id": 1742
+        },
+        {
+          "id": 1411
+        },
+        {
+          "id": 1076
+        },
+        {
+          "id": 390
+        },
+        {
+          "id": 1853
+        },
+        {
+          "id": 522
+        },
+        {
+          "id": 328
+        },
+        {
+          "id": 1209
+        }
+      ]
+    },
+    "author_papers": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "authors": {
+      "row_count": 564,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 564,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1003",
+            "1252",
+            "1442",
+            "1619",
+            "1780",
+            "1900",
+            "2013",
+            "417",
+            "731",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1003",
+              "count": 1
+            },
+            {
+              "value": "1011",
+              "count": 1
+            },
+            {
+              "value": "1012",
+              "count": 1
+            },
+            {
+              "value": "1023",
+              "count": 1
+            },
+            {
+              "value": "1028",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 8,
+            "max": 2073,
+            "mean": 1301.2925531914893
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1759
+        },
+        {
+          "id": 2038
+        },
+        {
+          "id": 1249
+        },
+        {
+          "id": 1742
+        },
+        {
+          "id": 1690
+        },
+        {
+          "id": 1780
+        },
+        {
+          "id": 1411
+        },
+        {
+          "id": 1076
+        },
+        {
+          "id": 602
+        },
+        {
+          "id": 73
+        }
+      ]
+    },
+    "award_author": {
+      "row_count": 0,
+      "columns": {
+        "author": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "award": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "awards": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "best_applications_paper_as": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "best_paper_awards_committs": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "award": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "best_research_paper_awards": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "best_student_paper_awards": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "best_student_paper_suppors": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "bronze_supporters": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "committees": {
+      "row_count": 7,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1303",
+            "1418",
+            "1651",
+            "1745",
+            "64",
+            "712",
+            "804"
+          ],
+          "top_values": [
+            {
+              "value": "1303",
+              "count": 1
+            },
+            {
+              "value": "1418",
+              "count": 1
+            },
+            {
+              "value": "1651",
+              "count": 1
+            },
+            {
+              "value": "1745",
+              "count": 1
+            },
+            {
+              "value": "64",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 64,
+            "max": 1745,
+            "mean": 1099.5714285714287
+          }
+        },
+        "ref": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1302",
+            "1417",
+            "1650",
+            "1746",
+            "63",
+            "713",
+            "803"
+          ],
+          "top_values": [
+            {
+              "value": "1302",
+              "count": 1
+            },
+            {
+              "value": "1417",
+              "count": 1
+            },
+            {
+              "value": "1650",
+              "count": 1
+            },
+            {
+              "value": "1746",
+              "count": 1
+            },
+            {
+              "value": "63",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 63,
+            "max": 1746,
+            "mean": 1099.142857142857
+          }
+        },
+        "committee": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1302",
+            "1417",
+            "1650",
+            "1746",
+            "63",
+            "713",
+            "803"
+          ],
+          "top_values": [
+            {
+              "value": "1302",
+              "count": 1
+            },
+            {
+              "value": "1417",
+              "count": 1
+            },
+            {
+              "value": "1650",
+              "count": 1
+            },
+            {
+              "value": "1746",
+              "count": 1
+            },
+            {
+              "value": "63",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 63,
+            "max": 1746,
+            "mean": 1099.142857142857
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1651,
+          "ref": 1650,
+          "committee": 1650
+        },
+        {
+          "id": 1418,
+          "ref": 1417,
+          "committee": 1417
+        },
+        {
+          "id": 1303,
+          "ref": 1302,
+          "committee": 1302
+        },
+        {
+          "id": 712,
+          "ref": 713,
+          "committee": 713
+        },
+        {
+          "id": 64,
+          "ref": 63,
+          "committee": 63
+        },
+        {
+          "id": 1745,
+          "ref": 1746,
+          "committee": 1746
+        },
+        {
+          "id": 804,
+          "ref": 803,
+          "committee": 803
+        }
+      ]
+    },
+    "conference_halls": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "conferences": {
+      "row_count": 7,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1302",
+            "1417",
+            "1650",
+            "1746",
+            "63",
+            "713",
+            "803"
+          ],
+          "top_values": [
+            {
+              "value": "1302",
+              "count": 1
+            },
+            {
+              "value": "1417",
+              "count": 1
+            },
+            {
+              "value": "1650",
+              "count": 1
+            },
+            {
+              "value": "1746",
+              "count": 1
+            },
+            {
+              "value": "63",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 63,
+            "max": 1746,
+            "mean": 1099.142857142857
+          }
+        },
+        "holded": {
+          "null_count": 7,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "start_conference": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "2014-05-02",
+            "2014-05-03",
+            "2014-05-04",
+            "2014-05-05",
+            "2015-05-06",
+            "2015-05-07",
+            "2015-05-08"
+          ],
+          "top_values": [
+            {
+              "value": "2014-05-02",
+              "count": 1
+            },
+            {
+              "value": "2014-05-03",
+              "count": 1
+            },
+            {
+              "value": "2014-05-04",
+              "count": 1
+            },
+            {
+              "value": "2014-05-05",
+              "count": 1
+            },
+            {
+              "value": "2015-05-06",
+              "count": 1
+            }
+          ],
+          "temporal": {
+            "min": "2014-05-02",
+            "max": "2015-05-08"
+          }
+        },
+        "city_conference": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Andorra La Vella",
+            "Annaba",
+            "Benguela",
+            "Escaldes",
+            "Mascara",
+            "Pago Pago",
+            "Tirane"
+          ],
+          "top_values": [
+            {
+              "value": "Andorra La Vella",
+              "count": 1
+            },
+            {
+              "value": "Annaba",
+              "count": 1
+            },
+            {
+              "value": "Benguela",
+              "count": 1
+            },
+            {
+              "value": "Escaldes",
+              "count": 1
+            },
+            {
+              "value": "Mascara",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 6,
+            "max_length": 16,
+            "mean_length": 8.571428571428571
+          }
+        },
+        "name_conference": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 4,
+          "distinct_ratio": 0.5714285714285714,
+          "examples": [
+            "SIGXYZ",
+            "XSWC",
+            "YSWC",
+            "ZSWC"
+          ],
+          "top_values": [
+            {
+              "value": "XSWC",
+              "count": 2
+            },
+            {
+              "value": "YSWC",
+              "count": 2
+            },
+            {
+              "value": "ZSWC",
+              "count": 2
+            },
+            {
+              "value": "SIGXYZ",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 6,
+            "mean_length": 4.285714285714286
+          }
+        },
+        "end_conference": {
+          "null_count": 7,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "temporal": {
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 713,
+          "holded": null,
+          "start_conference": "2014-05-03",
+          "city_conference": "Mascara",
+          "name_conference": "YSWC",
+          "end_conference": null
+        },
+        {
+          "id": 1650,
+          "holded": null,
+          "start_conference": "2014-05-02",
+          "city_conference": "Tirane",
+          "name_conference": "XSWC",
+          "end_conference": null
+        },
+        {
+          "id": 1417,
+          "holded": null,
+          "start_conference": "2015-05-07",
+          "city_conference": "Escaldes",
+          "name_conference": "YSWC",
+          "end_conference": null
+        },
+        {
+          "id": 63,
+          "holded": null,
+          "start_conference": "2015-05-08",
+          "city_conference": "Benguela",
+          "name_conference": "ZSWC",
+          "end_conference": null
+        },
+        {
+          "id": 1746,
+          "holded": null,
+          "start_conference": "2014-05-05",
+          "city_conference": "Pago Pago",
+          "name_conference": "SIGXYZ",
+          "end_conference": null
+        },
+        {
+          "id": 803,
+          "holded": null,
+          "start_conference": "2014-05-04",
+          "city_conference": "Annaba",
+          "name_conference": "ZSWC",
+          "end_conference": null
+        },
+        {
+          "id": 1302,
+          "holded": null,
+          "start_conference": "2015-05-06",
+          "city_conference": "Andorra La Vella",
+          "name_conference": "XSWC",
+          "end_conference": null
+        }
+      ]
+    },
+    "deadline_abstract_submiss": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "deadline_author_notificats": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "deadline_document": {
+      "row_count": 0,
+      "columns": {
+        "document": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "deadline": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "deadline_paper_submissions": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "deadlines": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "designed": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "date": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "temporal": {
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "documents": {
+      "row_count": 1468,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1468,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "0",
+            "1185",
+            "1391",
+            "1616",
+            "1874",
+            "262",
+            "430",
+            "615",
+            "806",
+            "997"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 1
+            },
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "1000",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 2074,
+            "mean": 931.0783378746594
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 367
+        },
+        {
+          "id": 754
+        },
+        {
+          "id": 657
+        },
+        {
+          "id": 698
+        },
+        {
+          "id": 1173
+        },
+        {
+          "id": 1213
+        },
+        {
+          "id": 1986
+        },
+        {
+          "id": 1760
+        },
+        {
+          "id": 1272
+        },
+        {
+          "id": 505
+        }
+      ]
+    },
+    "e_mails": {
+      "row_count": 564,
+      "columns": {
+        "person": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 564,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1003",
+            "1252",
+            "1442",
+            "1619",
+            "1780",
+            "1900",
+            "2013",
+            "417",
+            "731",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1003",
+              "count": 1
+            },
+            {
+              "value": "1011",
+              "count": 1
+            },
+            {
+              "value": "1012",
+              "count": 1
+            },
+            {
+              "value": "1023",
+              "count": 1
+            },
+            {
+              "value": "1028",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 8,
+            "max": 2073,
+            "mean": 1301.2925531914893
+          }
+        },
+        "value": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 564,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Aandranee.Sakamaki@secretresearch.tld",
+            "Bia.Klemme@secretresearch.tld",
+            "Demont.Escalet@secretresearch.tld",
+            "Fovro.Chung@secretresearch.tld",
+            "Inez.Meeroff@secretresearch.tld",
+            "Lacrasha.Slavick@secretresearch.tld",
+            "Mikio.Brunston@secretresearch.tld",
+            "Ran.Rubendall@secretresearch.tld",
+            "Tarran.Pointer@secretresearch.tld",
+            "ra.Jansons@secretresearch.tld"
+          ],
+          "top_values": [
+            {
+              "value": "Aandranee.Sakamaki@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "Abdul.Spicer@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "AbdulBaasid.Chilvers@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "AbdulHaadi.Castellan@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "Aberthol.Wilczak@secretresearch.tld",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 25,
+            "max_length": 43,
+            "mean_length": 33.12765957446808
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "person": 1045,
+          "value": "Aedd.Lurye@secretresearch.tld"
+        },
+        {
+          "person": 1902,
+          "value": "Amir.Conkling@secretresearch.tld"
+        },
+        {
+          "person": 1899,
+          "value": "Kakuei.Blanford@secretresearch.tld"
+        },
+        {
+          "person": 1612,
+          "value": "Hedda.Yoshida@secretresearch.tld"
+        },
+        {
+          "person": 2062,
+          "value": "Castalia.Ryser@secretresearch.tld"
+        },
+        {
+          "person": 1989,
+          "value": "Igone.Rader@secretresearch.tld"
+        },
+        {
+          "person": 1552,
+          "value": "Yaineris.Francisco@secretresearch.tld"
+        },
+        {
+          "person": 1073,
+          "value": "Dirthe.Kiewiet@secretresearch.tld"
+        },
+        {
+          "person": 466,
+          "value": "Solymar.Palisbo@secretresearch.tld"
+        },
+        {
+          "person": 1294,
+          "value": "Madaleno.Bercier@secretresearch.tld"
+        }
+      ]
+    },
+    "exhibitors": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "fees": {
+      "row_count": 14,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 14,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1118",
+            "1203",
+            "1221",
+            "1564",
+            "1719",
+            "1826",
+            "1879",
+            "1980",
+            "2045",
+            "743"
+          ],
+          "top_values": [
+            {
+              "value": "1118",
+              "count": 1
+            },
+            {
+              "value": "1203",
+              "count": 1
+            },
+            {
+              "value": "1221",
+              "count": 1
+            },
+            {
+              "value": "134",
+              "count": 1
+            },
+            {
+              "value": "1564",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 134,
+            "max": 2045,
+            "mean": 1397.7142857142858
+          }
+        },
+        "currency": {
+          "null_count": 14,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        },
+        "price": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 14,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "5001",
+            "5002",
+            "5003",
+            "5005",
+            "5006",
+            "751",
+            "752",
+            "754",
+            "755",
+            "757"
+          ],
+          "top_values": [
+            {
+              "value": "5001",
+              "count": 1
+            },
+            {
+              "value": "5002",
+              "count": 1
+            },
+            {
+              "value": "5003",
+              "count": 1
+            },
+            {
+              "value": "5004",
+              "count": 1
+            },
+            {
+              "value": "5005",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 751,
+            "max": 5007,
+            "mean": 2879.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 2045,
+          "currency": null,
+          "price": 5003
+        },
+        {
+          "id": 379,
+          "currency": null,
+          "price": 752
+        },
+        {
+          "id": 1719,
+          "currency": null,
+          "price": 5006
+        },
+        {
+          "id": 1879,
+          "currency": null,
+          "price": 755
+        },
+        {
+          "id": 134,
+          "currency": null,
+          "price": 751
+        },
+        {
+          "id": 743,
+          "currency": null,
+          "price": 5005
+        },
+        {
+          "id": 1118,
+          "currency": null,
+          "price": 754
+        },
+        {
+          "id": 1203,
+          "currency": null,
+          "price": 757
+        },
+        {
+          "id": 1980,
+          "currency": null,
+          "price": 5002
+        },
+        {
+          "id": 1564,
+          "currency": null,
+          "price": 753
+        }
+      ]
+    },
+    "general_chairs": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "gold_supporters": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "hotels": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "invited_speakers": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "listeners": {
+      "row_count": 143,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 143,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1011",
+            "1217",
+            "1416",
+            "1574",
+            "1736",
+            "1867",
+            "1955",
+            "389",
+            "82",
+            "998"
+          ],
+          "top_values": [
+            {
+              "value": "1011",
+              "count": 1
+            },
+            {
+              "value": "1041",
+              "count": 1
+            },
+            {
+              "value": "1073",
+              "count": 1
+            },
+            {
+              "value": "1078",
+              "count": 1
+            },
+            {
+              "value": "1083",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 51,
+            "max": 2071,
+            "mean": 1307.3216783216783
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1249
+        },
+        {
+          "id": 1742
+        },
+        {
+          "id": 1690
+        },
+        {
+          "id": 1853
+        },
+        {
+          "id": 1073
+        },
+        {
+          "id": 1209
+        },
+        {
+          "id": 1832
+        },
+        {
+          "id": 768
+        },
+        {
+          "id": 1930
+        },
+        {
+          "id": 1153
+        }
+      ]
+    },
+    "main_offices": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "organizators": {
+      "row_count": 33,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 33,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "103",
+            "1228",
+            "1452",
+            "1729",
+            "1862",
+            "200",
+            "503",
+            "582",
+            "734",
+            "923"
+          ],
+          "top_values": [
+            {
+              "value": "103",
+              "count": 1
+            },
+            {
+              "value": "1147",
+              "count": 1
+            },
+            {
+              "value": "1178",
+              "count": 1
+            },
+            {
+              "value": "1228",
+              "count": 1
+            },
+            {
+              "value": "1265",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 7,
+            "max": 2036,
+            "mean": 1056.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 7
+        },
+        {
+          "id": 582
+        },
+        {
+          "id": 200
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 1178
+        },
+        {
+          "id": 704
+        },
+        {
+          "id": 1147
+        },
+        {
+          "id": 1449
+        },
+        {
+          "id": 1715
+        },
+        {
+          "id": 1228
+        }
+      ]
+    },
+    "organizing_committee_membs": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "organizing_committees": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "paper_author": {
+      "row_count": 979,
+      "columns": {
+        "aid": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 564,
+          "distinct_ratio": 0.5760980592441267,
+          "examples": [
+            "1003",
+            "1252",
+            "1442",
+            "1619",
+            "1780",
+            "1900",
+            "2013",
+            "417",
+            "731",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1047",
+              "count": 6
+            },
+            {
+              "value": "1223",
+              "count": 6
+            },
+            {
+              "value": "1266",
+              "count": 6
+            },
+            {
+              "value": "1282",
+              "count": 6
+            },
+            {
+              "value": "1812",
+              "count": 6
+            }
+          ],
+          "numeric": {
+            "min": 8,
+            "max": 2073,
+            "mean": 1299.3667007150152
+          }
+        },
+        "pid": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 0.3748723186925434,
+          "examples": [
+            "0",
+            "1242",
+            "181",
+            "270",
+            "364",
+            "460",
+            "569",
+            "673",
+            "81",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "101",
+              "count": 3
+            },
+            {
+              "value": "1013",
+              "count": 3
+            },
+            {
+              "value": "1025",
+              "count": 3
+            },
+            {
+              "value": "104",
+              "count": 3
+            },
+            {
+              "value": "105",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 1639,
+            "mean": 517.1133810010215
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "aid": 1304,
+          "pid": 81
+        },
+        {
+          "aid": 643,
+          "pid": 644
+        },
+        {
+          "aid": 560,
+          "pid": 121
+        },
+        {
+          "aid": 1041,
+          "pid": 569
+        },
+        {
+          "aid": 908,
+          "pid": 652
+        },
+        {
+          "aid": 1971,
+          "pid": 749
+        },
+        {
+          "aid": 1408,
+          "pid": 1201
+        },
+        {
+          "aid": 1123,
+          "pid": 37
+        },
+        {
+          "aid": 587,
+          "pid": 292
+        },
+        {
+          "aid": 1473,
+          "pid": 619
+        }
+      ]
+    },
+    "papers": {
+      "row_count": 367,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "0",
+            "1242",
+            "181",
+            "270",
+            "364",
+            "460",
+            "569",
+            "673",
+            "81",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "101",
+              "count": 1
+            },
+            {
+              "value": "1013",
+              "count": 1
+            },
+            {
+              "value": "1020",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 1639,
+            "mean": 518.8801089918256
+          }
+        },
+        "title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 316,
+          "distinct_ratio": 0.8610354223433242,
+          "examples": [
+            "acridities unrealistic substituting surges preheats loggias",
+            "cerebrum gloves mohairs admiralties bewigged playgoers cheques batting",
+            "evasiveness toto teashop reaccepts gunneries exorcises",
+            "heliocentricity excretions recelebrating dually",
+            "loftily yabber reprovingly blungers dwarflike",
+            "outflanking funnyman commuted lachrymation",
+            "preprocessor despising loftily yabber reprovingly blungers",
+            "sharpers forbearer anesthetization undermentioned",
+            "teashop reaccepts gunneries exorcises pirog desexes",
+            "zanier corkscrewed promiscuousness clewed"
+          ],
+          "top_values": [
+            {
+              "value": "bering evasiveness toto teashop reaccepts",
+              "count": 3
+            },
+            {
+              "value": "embossers cerebrum gloves mohairs admiralties bewigged playgoers cheques batting",
+              "count": 3
+            },
+            {
+              "value": "funnyman commuted lachrymation floweret arcadian",
+              "count": 3
+            },
+            {
+              "value": "grunts venturers valiantly unremorsefully extradites",
+              "count": 3
+            },
+            {
+              "value": "recelebrating dually plateauing reoccupations embossers",
+              "count": 3
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 27,
+            "max_length": 101,
+            "mean_length": 62.997275204359674
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 45,
+          "title": "undamped sharpers forbearer anesthetization undermentioned outflanking funnyman commuted"
+        },
+        {
+          "id": 121,
+          "title": "prs bluejays cuppier nonsurgical skimpiest outpoured dissociated heartier"
+        },
+        {
+          "id": 695,
+          "title": "inserter plights corollaries gaudiness irades inadvisability"
+        },
+        {
+          "id": 647,
+          "title": "sodality outcrop slipcases phenylketonuria grunts venturers valiantly unremorsefully extradites"
+        },
+        {
+          "id": 637,
+          "title": "prat islanded burlily thanklessly swiveled polers oinked"
+        },
+        {
+          "id": 271,
+          "title": "surges preheats loggias reconciliating photocatalyst"
+        },
+        {
+          "id": 212,
+          "title": "paraguayans resonates overbites terminals giros podgy vagus"
+        },
+        {
+          "id": 167,
+          "title": "fobbed transcribed swifters redigesting ostinato recalculation"
+        },
+        {
+          "id": 540,
+          "title": "thanklessly swiveled polers oinked"
+        },
+        {
+          "id": 464,
+          "title": "stilbestrol villainousness miscalling firefanged skeins equalled sandwiching bewitchment cheaters"
+        }
+      ]
+    },
+    "persons": {
+      "row_count": 579,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 579,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1003",
+            "1252",
+            "1443",
+            "1621",
+            "1781",
+            "1904",
+            "2021",
+            "447",
+            "734",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1003",
+              "count": 1
+            },
+            {
+              "value": "1011",
+              "count": 1
+            },
+            {
+              "value": "1012",
+              "count": 1
+            },
+            {
+              "value": "1023",
+              "count": 1
+            },
+            {
+              "value": "1028",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 7,
+            "max": 2073,
+            "mean": 1295.3246977547496
+          }
+        },
+        "nation": {
+          "null_count": 579,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        },
+        "name": {
+          "null_count": 15,
+          "null_ratio": 0.025906735751295335,
+          "distinct_count": 564,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Aandranee Sakamaki",
+            "Bia Klemme",
+            "Demont Escalet",
+            "Fovro Chung",
+            "Inez Meeroff",
+            "Lacrasha Slavick",
+            "Mikio Brunston",
+            "Ran Rubendall",
+            "Tarran Pointer",
+            "ra Jansons"
+          ],
+          "top_values": [
+            {
+              "value": "Aandranee Sakamaki",
+              "count": 1
+            },
+            {
+              "value": "Abdul Spicer",
+              "count": 1
+            },
+            {
+              "value": "AbdulBaasid Chilvers",
+              "count": 1
+            },
+            {
+              "value": "AbdulHaadi Castellan",
+              "count": 1
+            },
+            {
+              "value": "Aberthol Wilczak",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 6,
+            "max_length": 24,
+            "mean_length": 14.127659574468085
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1790,
+          "nation": null,
+          "name": "Loris Elder"
+        },
+        {
+          "id": 1542,
+          "nation": null,
+          "name": "Guido Genier"
+        },
+        {
+          "id": 1499,
+          "nation": null,
+          "name": "Uchdryd Locicero"
+        },
+        {
+          "id": 1939,
+          "nation": null,
+          "name": "Zanthe Felarca"
+        },
+        {
+          "id": 348,
+          "nation": null,
+          "name": "Yukako Klingbeil"
+        },
+        {
+          "id": 1805,
+          "nation": null,
+          "name": "Lone Pavese"
+        },
+        {
+          "id": 1883,
+          "nation": null,
+          "name": "Patrido Sielaff"
+        },
+        {
+          "id": 1613,
+          "nation": null,
+          "name": "Plakida Gothe"
+        },
+        {
+          "id": 1714,
+          "nation": null,
+          "name": "Mikio Brunston"
+        },
+        {
+          "id": 1791,
+          "nation": null,
+          "name": "Okichi Spradlin"
+        }
+      ]
+    },
+    "place_person": {
+      "row_count": 0,
+      "columns": {
+        "person": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "place": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "places": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "lat": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "long": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "street": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        },
+        "postal_code": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "platinum_supporters": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "program_chairs": {
+      "row_count": 6,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 6,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "103",
+            "1265",
+            "140",
+            "1862",
+            "2036",
+            "229"
+          ],
+          "top_values": [
+            {
+              "value": "103",
+              "count": 1
+            },
+            {
+              "value": "1265",
+              "count": 1
+            },
+            {
+              "value": "140",
+              "count": 1
+            },
+            {
+              "value": "1862",
+              "count": 1
+            },
+            {
+              "value": "2036",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 103,
+            "max": 2036,
+            "mean": 939.1666666666666
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 229
+        },
+        {
+          "id": 1265
+        },
+        {
+          "id": 2036
+        },
+        {
+          "id": 140
+        },
+        {
+          "id": 103
+        },
+        {
+          "id": 1862
+        }
+      ]
+    },
+    "program_committee_members": {
+      "row_count": 33,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 33,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "103",
+            "1228",
+            "1452",
+            "1729",
+            "1862",
+            "200",
+            "503",
+            "582",
+            "734",
+            "923"
+          ],
+          "top_values": [
+            {
+              "value": "103",
+              "count": 1
+            },
+            {
+              "value": "1147",
+              "count": 1
+            },
+            {
+              "value": "1178",
+              "count": 1
+            },
+            {
+              "value": "1228",
+              "count": 1
+            },
+            {
+              "value": "1265",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 7,
+            "max": 2036,
+            "mean": 1056.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 7
+        },
+        {
+          "id": 582
+        },
+        {
+          "id": 200
+        },
+        {
+          "id": 229
+        },
+        {
+          "id": 1178
+        },
+        {
+          "id": 704
+        },
+        {
+          "id": 1147
+        },
+        {
+          "id": 1449
+        },
+        {
+          "id": 1715
+        },
+        {
+          "id": 1228
+        }
+      ]
+    },
+    "program_committees": {
+      "row_count": 7,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1303",
+            "1418",
+            "1651",
+            "1745",
+            "64",
+            "712",
+            "804"
+          ],
+          "top_values": [
+            {
+              "value": "1303",
+              "count": 1
+            },
+            {
+              "value": "1418",
+              "count": 1
+            },
+            {
+              "value": "1651",
+              "count": 1
+            },
+            {
+              "value": "1745",
+              "count": 1
+            },
+            {
+              "value": "64",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 64,
+            "max": 1745,
+            "mean": 1099.5714285714287
+          }
+        },
+        "label": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "SIGXYZ 2014 Program Committee",
+            "XSWC 2014 Program Committee",
+            "XSWC 2015 Program Committee",
+            "YSWC 2014 Program Committee",
+            "YSWC 2015 Program Committee",
+            "ZSWC 2014 Program Committee",
+            "ZSWC 2015 Program Committee"
+          ],
+          "top_values": [
+            {
+              "value": "SIGXYZ 2014 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "XSWC 2014 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "XSWC 2015 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "YSWC 2014 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "YSWC 2015 Program Committee",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 27,
+            "max_length": 29,
+            "mean_length": 27.285714285714285
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 64,
+          "label": "ZSWC 2015 Program Committee"
+        },
+        {
+          "id": 1651,
+          "label": "XSWC 2014 Program Committee"
+        },
+        {
+          "id": 1303,
+          "label": "XSWC 2015 Program Committee"
+        },
+        {
+          "id": 1418,
+          "label": "YSWC 2015 Program Committee"
+        },
+        {
+          "id": 712,
+          "label": "YSWC 2014 Program Committee"
+        },
+        {
+          "id": 804,
+          "label": "ZSWC 2014 Program Committee"
+        },
+        {
+          "id": 1745,
+          "label": "SIGXYZ 2014 Program Committee"
+        }
+      ]
+    },
+    "registration_fee_person": {
+      "row_count": 0,
+      "columns": {
+        "pid": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "rid": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "registration_fees": {
+      "row_count": 7,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1118",
+            "1203",
+            "134",
+            "1564",
+            "1879",
+            "1958",
+            "379"
+          ],
+          "top_values": [
+            {
+              "value": "1118",
+              "count": 1
+            },
+            {
+              "value": "1203",
+              "count": 1
+            },
+            {
+              "value": "134",
+              "count": 1
+            },
+            {
+              "value": "1564",
+              "count": 1
+            },
+            {
+              "value": "1879",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 134,
+            "max": 1958,
+            "mean": 1176.4285714285713
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 134
+        },
+        {
+          "id": 1564
+        },
+        {
+          "id": 1879
+        },
+        {
+          "id": 1203
+        },
+        {
+          "id": 379
+        },
+        {
+          "id": 1958
+        },
+        {
+          "id": 1118
+        }
+      ]
+    },
+    "registration_non_members": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "registration_sigkdd_members": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "registration_sigmod_members": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "registration_students": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "reviews": {
+      "row_count": 734,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 734,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "1151",
+            "1320",
+            "1502",
+            "1717",
+            "22",
+            "413",
+            "616",
+            "820",
+            "997"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "1001",
+              "count": 1
+            },
+            {
+              "value": "1002",
+              "count": 1
+            },
+            {
+              "value": "1004",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 2056,
+            "mean": 959.2683923705722
+          }
+        },
+        "ref": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 0.5,
+          "examples": [
+            "0",
+            "1242",
+            "181",
+            "270",
+            "364",
+            "460",
+            "569",
+            "673",
+            "81",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 2
+            },
+            {
+              "value": "10",
+              "count": 2
+            },
+            {
+              "value": "101",
+              "count": 2
+            },
+            {
+              "value": "1013",
+              "count": 2
+            },
+            {
+              "value": "1020",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 1639,
+            "mean": 518.8801089918256
+          }
+        },
+        "review": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 0.5,
+          "examples": [
+            "0",
+            "1242",
+            "181",
+            "270",
+            "364",
+            "460",
+            "569",
+            "673",
+            "81",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 2
+            },
+            {
+              "value": "10",
+              "count": 2
+            },
+            {
+              "value": "101",
+              "count": 2
+            },
+            {
+              "value": "1013",
+              "count": 2
+            },
+            {
+              "value": "1020",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 1639,
+            "mean": 518.8801089918256
+          }
+        },
+        "internal_id": {
+          "null_count": 734,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "text": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 28,
+          "distinct_ratio": 0.03814713896457766,
+          "examples": [
+            "In their paper 'SIGXYZ-2014' the authors discuss SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular",
+            "In their paper 'XSWC-2014' the authors discuss XSWC-2014.\nThough apparently a contribution of remarkable novelty, 'XSWC-2014' also has its weaknesses.",
+            "In their paper 'YSWC-2014' the authors discuss YSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight YSWC-2014 in particular",
+            "In their paper 'YSWC-2015' the authors discuss YSWC-2015.\nThough apparently a contribution of remarkable novelty, 'YSWC-2015' also has its weaknesses.",
+            "In their paper 'ZSWC-2015' the authors discuss ZSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2015 in particular",
+            "The paper \"SIGXYZ-2014\" is mainly about SIGXYZ-2014.\nThough apparently a contribution of remarkable novelty, 'SIGXYZ-2014' also has its weaknesses.",
+            "The paper \"XSWC-2015\" is mainly about XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+            "The paper \"YSWC-2014\" is mainly about YSWC-2014.\nThough apparently a contribution of remarkable novelty, 'YSWC-2014' also has its weaknesses.",
+            "The paper \"ZSWC-2014\" is mainly about ZSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2014 in particular",
+            "The paper \"ZSWC-2015\" is mainly about ZSWC-2015.\nThough apparently a contribution of remarkable novelty, 'ZSWC-2015' also has its weaknesses."
+          ],
+          "top_values": [
+            {
+              "value": "In their paper 'XSWC-2015' the authors discuss XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+              "count": 46
+            },
+            {
+              "value": "The paper \"XSWC-2015\" is mainly about XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+              "count": 44
+            },
+            {
+              "value": "In their paper 'SIGXYZ-2014' the authors discuss SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular",
+              "count": 41
+            },
+            {
+              "value": "The paper \"SIGXYZ-2014\" is mainly about SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular",
+              "count": 41
+            },
+            {
+              "value": "In their paper 'ZSWC-2014' the authors discuss ZSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2014 in particular",
+              "count": 36
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 141,
+            "max_length": 191,
+            "mean_length": 169.8623978201635
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1260,
+          "ref": 188,
+          "review": 188,
+          "internal_id": null,
+          "text": "In their paper 'YSWC-2015' the authors discuss YSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight YSWC-2015 in particular"
+        },
+        {
+          "id": 970,
+          "ref": 313,
+          "review": 313,
+          "internal_id": null,
+          "text": "The paper \"SIGXYZ-2014\" is mainly about SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular"
+        },
+        {
+          "id": 618,
+          "ref": 619,
+          "review": 619,
+          "internal_id": null,
+          "text": "The paper \"YSWC-2015\" is mainly about YSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight YSWC-2015 in particular"
+        },
+        {
+          "id": 1194,
+          "ref": 657,
+          "review": 657,
+          "internal_id": null,
+          "text": "In their paper 'YSWC-2014' the authors discuss YSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight YSWC-2014 in particular"
+        },
+        {
+          "id": 367,
+          "ref": 365,
+          "review": 365,
+          "internal_id": null,
+          "text": "In their paper 'SIGXYZ-2014' the authors discuss SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular"
+        },
+        {
+          "id": 600,
+          "ref": 136,
+          "review": 136,
+          "internal_id": null,
+          "text": "The paper \"ZSWC-2015\" is mainly about ZSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2015 in particular"
+        },
+        {
+          "id": 1004,
+          "ref": 385,
+          "review": 385,
+          "internal_id": null,
+          "text": "In their paper 'XSWC-2015' the authors discuss XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular"
+        },
+        {
+          "id": 377,
+          "ref": 378,
+          "review": 378,
+          "internal_id": null,
+          "text": "In their paper 'ZSWC-2015' the authors discuss ZSWC-2015.\nThough apparently a contribution of remarkable novelty, 'ZSWC-2015' also has its weaknesses."
+        },
+        {
+          "id": 1350,
+          "ref": 141,
+          "review": 141,
+          "internal_id": null,
+          "text": "In their paper 'YSWC-2014' the authors discuss YSWC-2014.\nThough apparently a contribution of remarkable novelty, 'YSWC-2014' also has its weaknesses."
+        },
+        {
+          "id": 627,
+          "ref": 121,
+          "review": 121,
+          "internal_id": null,
+          "text": "The paper \"ZSWC-2014\" is mainly about ZSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2014 in particular"
+        }
+      ]
+    },
+    "silver_supporters": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "speaker_document": {
+      "row_count": 0,
+      "columns": {
+        "sid": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "did": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "speakers": {
+      "row_count": 564,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 564,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1003",
+            "1252",
+            "1442",
+            "1619",
+            "1780",
+            "1900",
+            "2013",
+            "417",
+            "731",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "1003",
+              "count": 1
+            },
+            {
+              "value": "1011",
+              "count": 1
+            },
+            {
+              "value": "1012",
+              "count": 1
+            },
+            {
+              "value": "1023",
+              "count": 1
+            },
+            {
+              "value": "1028",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 8,
+            "max": 2073,
+            "mean": 1301.2925531914893
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1759
+        },
+        {
+          "id": 2038
+        },
+        {
+          "id": 1249
+        },
+        {
+          "id": 1742
+        },
+        {
+          "id": 1690
+        },
+        {
+          "id": 1780
+        },
+        {
+          "id": 1411
+        },
+        {
+          "id": 1076
+        },
+        {
+          "id": 602
+        },
+        {
+          "id": 73
+        }
+      ]
+    },
+    "sponzor_acm_sigkdd": {
+      "row_count": 0,
+      "columns": {
+        "aid": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "sid": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "sponzor_fees": {
+      "row_count": 7,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1221",
+            "1719",
+            "1799",
+            "1826",
+            "1980",
+            "2045",
+            "743"
+          ],
+          "top_values": [
+            {
+              "value": "1221",
+              "count": 1
+            },
+            {
+              "value": "1719",
+              "count": 1
+            },
+            {
+              "value": "1799",
+              "count": 1
+            },
+            {
+              "value": "1826",
+              "count": 1
+            },
+            {
+              "value": "1980",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 743,
+            "max": 2045,
+            "mean": 1619.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "id": 1980
+        },
+        {
+          "id": 1719
+        },
+        {
+          "id": 743
+        },
+        {
+          "id": 1799
+        },
+        {
+          "id": 1826
+        },
+        {
+          "id": 2045
+        },
+        {
+          "id": 1221
+        }
+      ]
+    },
+    "sponzors": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "name_sponsor": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "webmasters": {
+      "row_count": 0,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    }
+  }
+}

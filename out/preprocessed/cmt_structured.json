@@ -1,0 +1,3922 @@
+{
+  "schema_name": "cmt_structured",
+  "schema": {
+    "Acceptance": {
+      "table_name": "Acceptance",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "TYPE",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": []
+    },
+    "Administrator": {
+      "table_name": "Administrator",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "acceptPaper",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ID",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "Administrator_ID_fkey"
+        },
+        {
+          "column_name": "acceptPaper",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKAdministratoracceptPaper"
+        }
+      ]
+    },
+    "Bid": {
+      "table_name": "Bid",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "adjustedBy",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "hasBid_Inv",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "adjustedBy",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "Bid_adjustedBy_fkey"
+        },
+        {
+          "column_name": "hasBid_Inv",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKBidhasBid_Inv"
+        }
+      ]
+    },
+    "Conference": {
+      "table_name": "Conference",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "siteURL",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "acceptsHardcopySubmissions",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "logoURL",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "date",
+          "data_type": "date",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "reviewsPerPaper",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": []
+    },
+    "Document": {
+      "table_name": "Document",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": []
+    },
+    "Paper": {
+      "table_name": "Paper",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "paperID",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "rejectedBy",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "readByMeta-Reviewer",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "hasAuthor",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "title",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "hasDecision",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "acceptedBy",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "TYPE",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ID",
+          "foreign_table": "Document",
+          "foreign_column": "ID",
+          "constraint_name": "FKPaperURI"
+        },
+        {
+          "column_name": "acceptedBy",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKPaperacceptedBy"
+        },
+        {
+          "column_name": "rejectedBy",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKPaperrejectedBy"
+        },
+        {
+          "column_name": "hasAuthor",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "Paper_hasAuthor_fkey"
+        },
+        {
+          "column_name": "hasDecision",
+          "foreign_table": "Acceptance",
+          "foreign_column": "ID",
+          "constraint_name": "Paper_hasDecision_fkey"
+        },
+        {
+          "column_name": "readByMeta-Reviewer",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "Paper_readByMeta-Reviewer_fkey"
+        }
+      ]
+    },
+    "Person": {
+      "table_name": "Person",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "email",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "is_user",
+          "data_type": "boolean",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "assignedByReviewer",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "is_Reviewer",
+          "data_type": "boolean",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "is_Author",
+          "data_type": "boolean",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "is_Co-author",
+          "data_type": "boolean",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "TYPE",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "assignedByReviewer",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "Person_CHILD_DATA_assignedByReviewer_fkey"
+        }
+      ]
+    },
+    "Preference": {
+      "table_name": "Preference",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": []
+    },
+    "ProgramCommittee": {
+      "table_name": "ProgramCommittee",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "label",
+          "data_type": "character varying",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": []
+    },
+    "ProgramCommitteeChair": {
+      "table_name": "ProgramCommitteeChair",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "maxPapers",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "addedBy",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ID",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "ProgramCommitteeChair_ID_fkey"
+        },
+        {
+          "column_name": "addedBy",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "ProgramCommitteeChair_addedBy_fkey"
+        }
+      ]
+    },
+    "ProgramCommitteeMember": {
+      "table_name": "ProgramCommitteeMember",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "maxPapers",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "addedBy",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ID",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "ProgramCommitteeMember_ID_fkey"
+        },
+        {
+          "column_name": "addedBy",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "ProgramCommitteeMember_addedBy_fkey"
+        }
+      ]
+    },
+    "Review": {
+      "table_name": "Review",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "writtenBy",
+          "data_type": "integer",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "comment",
+          "data_type": "character varying",
+          "is_primary_key": false
+        },
+        {
+          "column_name": "TYPE",
+          "data_type": "integer",
+          "is_primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ID",
+          "foreign_table": "Document",
+          "foreign_column": "ID",
+          "constraint_name": "FKReviewURI"
+        },
+        {
+          "column_name": "writtenBy",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "Review_writtenBy_fkey"
+        }
+      ]
+    },
+    "SubjectArea": {
+      "table_name": "SubjectArea",
+      "columns": [
+        {
+          "column_name": "ID",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "ID"
+      ],
+      "foreign_keys": []
+    },
+    "assignReviewer": {
+      "table_name": "assignReviewer",
+      "columns": [
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Reviewer",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Administrator",
+        "Reviewer"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKassignReviewerAdministrator"
+        },
+        {
+          "column_name": "Reviewer",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "assignReviewer_Reviewer_fkey"
+        }
+      ]
+    },
+    "assignedTo": {
+      "table_name": "assignedTo",
+      "columns": [
+        {
+          "column_name": "Paper",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Reviewer",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Paper",
+        "Reviewer"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Paper",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKassignedToPaper"
+        },
+        {
+          "column_name": "Reviewer",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "assignedTo_Reviewer_fkey"
+        }
+      ]
+    },
+    "co-writePaper": {
+      "table_name": "co-writePaper",
+      "columns": [
+        {
+          "column_name": "Co-author",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Paper",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Co-author",
+        "Paper"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Paper",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKco-writePaperPaper"
+        },
+        {
+          "column_name": "Co-author",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "co-writePaper_Co-author_fkey"
+        }
+      ]
+    },
+    "detailsEnteredBy": {
+      "table_name": "detailsEnteredBy",
+      "columns": [
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Conference",
+        "Administrator"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKdetailsEnteredByAdminis"
+        },
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "FKdetailsEnteredByConference"
+        }
+      ]
+    },
+    "enableVirtualMeeting": {
+      "table_name": "enableVirtualMeeting",
+      "columns": [
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Administrator",
+        "Conference"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKenableVirtualMeetingAdm"
+        },
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "FKenableVirtualMeetingCon"
+        }
+      ]
+    },
+    "endReview": {
+      "table_name": "endReview",
+      "columns": [
+        {
+          "column_name": "ProgramCommitteeChair",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Review",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "ProgramCommitteeChair",
+        "Review"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ProgramCommitteeChair",
+          "foreign_table": "ProgramCommitteeChair",
+          "foreign_column": "ID",
+          "constraint_name": "FKendReviewProgramCommitt"
+        },
+        {
+          "column_name": "Review",
+          "foreign_table": "Review",
+          "foreign_column": "ID",
+          "constraint_name": "FKendReviewReview"
+        }
+      ]
+    },
+    "enterReviewCriteria": {
+      "table_name": "enterReviewCriteria",
+      "columns": [
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Administrator",
+        "Conference"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKenterReviewCriteriaAdmi"
+        },
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "FKenterReviewCriteriaConf"
+        }
+      ]
+    },
+    "finalizePaperAssignment": {
+      "table_name": "finalizePaperAssignment",
+      "columns": [
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Administrator",
+        "Conference"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKfinalizePaperAssignment"
+        },
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "finalizePaperAssignmen2FK"
+        }
+      ]
+    },
+    "hardcopyMailingManifestsP": {
+      "table_name": "hardcopyMailingManifestsP",
+      "columns": [
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Conference",
+        "Administrator"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "FKhardcopyMailingManifest"
+        },
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "hardcopyMailingManifes2FK"
+        }
+      ]
+    },
+    "hasConferenceMember": {
+      "table_name": "hasConferenceMember",
+      "columns": [
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "ConferenceMember",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Conference",
+        "ConferenceMember"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "FKhasConferenceMemberConf"
+        },
+        {
+          "column_name": "ConferenceMember",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "FKhasConferenceMemberPers"
+        }
+      ]
+    },
+    "hasConflictOfInterest": {
+      "table_name": "hasConflictOfInterest",
+      "columns": [
+        {
+          "column_name": "Person",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Document",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Person",
+        "Document"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Document",
+          "foreign_table": "Document",
+          "foreign_column": "ID",
+          "constraint_name": "FKhasConflictOfInterestDo"
+        },
+        {
+          "column_name": "Person",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "FKhasConflictOfInterestPerson"
+        }
+      ]
+    },
+    "hasProgramCommitteeMember": {
+      "table_name": "hasProgramCommitteeMember",
+      "columns": [
+        {
+          "column_name": "ProgramCommittee",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "ProgramCommitteeMember",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "ProgramCommittee",
+        "ProgramCommitteeMember"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "ProgramCommittee",
+          "foreign_table": "ProgramCommittee",
+          "foreign_column": "ID",
+          "constraint_name": "FKhasProgramCommitteeMemb"
+        }
+      ]
+    },
+    "hasSubjectArea": {
+      "table_name": "hasSubjectArea",
+      "columns": [
+        {
+          "column_name": "Paper",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "SubjectArea",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Paper",
+        "SubjectArea"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Paper",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKhasSubjectAreaPaper"
+        },
+        {
+          "column_name": "SubjectArea",
+          "foreign_table": "SubjectArea",
+          "foreign_column": "ID",
+          "constraint_name": "FKhasSubjectAreaSubjectArea"
+        }
+      ]
+    },
+    "markConflictOfInterest": {
+      "table_name": "markConflictOfInterest",
+      "columns": [
+        {
+          "column_name": "ConferenceMember",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Paper",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "ConferenceMember",
+        "Paper"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Paper",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKmarkConflictOfInterestPaper"
+        }
+      ]
+    },
+    "paperAssignmentToolsRunBy": {
+      "table_name": "paperAssignmentToolsRunBy",
+      "columns": [
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Conference",
+        "Administrator"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "FKpaperAssignmentToolsRun"
+        },
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "paperAssignmentToolsRu2FK"
+        }
+      ]
+    },
+    "readByReviewer": {
+      "table_name": "readByReviewer",
+      "columns": [
+        {
+          "column_name": "Paper",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Reviewer",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Paper",
+        "Reviewer"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Paper",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKreadByReviewerPaper"
+        },
+        {
+          "column_name": "Reviewer",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "readByReviewer_Reviewer_fkey"
+        }
+      ]
+    },
+    "reviewerBiddingStartedBy": {
+      "table_name": "reviewerBiddingStartedBy",
+      "columns": [
+        {
+          "column_name": "Conference",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Conference",
+        "Administrator"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Conference",
+          "foreign_table": "Conference",
+          "foreign_column": "ID",
+          "constraint_name": "FKreviewerBiddingStartedB"
+        },
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "reviewerBiddingStarted2FK"
+        }
+      ]
+    },
+    "setMaxPapers": {
+      "table_name": "setMaxPapers",
+      "columns": [
+        {
+          "column_name": "Administrator",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "ProgramCommitteeMember",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Administrator",
+        "ProgramCommitteeMember"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Administrator",
+          "foreign_table": "Administrator",
+          "foreign_column": "ID",
+          "constraint_name": "FKsetMaxPapersAdministrator"
+        }
+      ]
+    },
+    "submitPaper": {
+      "table_name": "submitPaper",
+      "columns": [
+        {
+          "column_name": "Author",
+          "data_type": "integer",
+          "is_primary_key": true
+        },
+        {
+          "column_name": "Paper",
+          "data_type": "integer",
+          "is_primary_key": true
+        }
+      ],
+      "primary_keys": [
+        "Author",
+        "Paper"
+      ],
+      "foreign_keys": [
+        {
+          "column_name": "Paper",
+          "foreign_table": "Paper",
+          "foreign_column": "ID",
+          "constraint_name": "FKsubmitPaperPaper"
+        },
+        {
+          "column_name": "Author",
+          "foreign_table": "Person",
+          "foreign_column": "ID",
+          "constraint_name": "submitPaper_Author_fkey"
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "Acceptance": {
+      "row_count": 0,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "TYPE": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "Administrator": {
+      "row_count": 0,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "acceptPaper": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "Bid": {
+      "row_count": 0,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "adjustedBy": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "hasBid_Inv": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "Conference": {
+      "row_count": 7,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "130",
+            "136",
+            "175",
+            "20",
+            "427",
+            "430",
+            "665"
+          ],
+          "top_values": [
+            {
+              "value": "130",
+              "count": 1
+            },
+            {
+              "value": "136",
+              "count": 1
+            },
+            {
+              "value": "175",
+              "count": 1
+            },
+            {
+              "value": "20",
+              "count": 1
+            },
+            {
+              "value": "427",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 20,
+            "max": 665,
+            "mean": 283.2857142857143
+          }
+        },
+        "siteURL": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "http://SIGXYZ-2014.tld",
+            "http://XSWC-2014.tld",
+            "http://XSWC-2015.tld",
+            "http://YSWC-2014.tld",
+            "http://YSWC-2015.tld",
+            "http://ZSWC-2014.tld",
+            "http://ZSWC-2015.tld"
+          ],
+          "top_values": [
+            {
+              "value": "http://SIGXYZ-2014.tld",
+              "count": 1
+            },
+            {
+              "value": "http://XSWC-2014.tld",
+              "count": 1
+            },
+            {
+              "value": "http://XSWC-2015.tld",
+              "count": 1
+            },
+            {
+              "value": "http://YSWC-2014.tld",
+              "count": 1
+            },
+            {
+              "value": "http://YSWC-2015.tld",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 20,
+            "max_length": 22,
+            "mean_length": 20.285714285714285
+          }
+        },
+        "acceptsHardcopySubmissions": {
+          "null_count": 7,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        },
+        "logoURL": {
+          "null_count": 7,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": null,
+            "max_length": null,
+            "mean_length": null
+          }
+        },
+        "date": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "2014-05-02",
+            "2014-05-03",
+            "2014-05-04",
+            "2014-05-05",
+            "2015-05-06",
+            "2015-05-07",
+            "2015-05-08"
+          ],
+          "top_values": [
+            {
+              "value": "2014-05-02",
+              "count": 1
+            },
+            {
+              "value": "2014-05-03",
+              "count": 1
+            },
+            {
+              "value": "2014-05-04",
+              "count": 1
+            },
+            {
+              "value": "2014-05-05",
+              "count": 1
+            },
+            {
+              "value": "2015-05-06",
+              "count": 1
+            }
+          ],
+          "temporal": {
+            "min": "2014-05-02",
+            "max": "2015-05-08"
+          }
+        },
+        "name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 4,
+          "distinct_ratio": 0.5714285714285714,
+          "examples": [
+            "SIGXYZ",
+            "XSWC",
+            "YSWC",
+            "ZSWC"
+          ],
+          "top_values": [
+            {
+              "value": "XSWC",
+              "count": 2
+            },
+            {
+              "value": "YSWC",
+              "count": 2
+            },
+            {
+              "value": "ZSWC",
+              "count": 2
+            },
+            {
+              "value": "SIGXYZ",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 4,
+            "max_length": 6,
+            "mean_length": 4.285714285714286
+          }
+        },
+        "reviewsPerPaper": {
+          "null_count": 7,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 20,
+          "siteURL": "http://SIGXYZ-2014.tld",
+          "acceptsHardcopySubmissions": null,
+          "logoURL": null,
+          "date": "2014-05-05",
+          "name": "SIGXYZ",
+          "reviewsPerPaper": null
+        },
+        {
+          "ID": 430,
+          "siteURL": "http://YSWC-2014.tld",
+          "acceptsHardcopySubmissions": null,
+          "logoURL": null,
+          "date": "2014-05-03",
+          "name": "YSWC",
+          "reviewsPerPaper": null
+        },
+        {
+          "ID": 130,
+          "siteURL": "http://XSWC-2015.tld",
+          "acceptsHardcopySubmissions": null,
+          "logoURL": null,
+          "date": "2015-05-06",
+          "name": "XSWC",
+          "reviewsPerPaper": null
+        },
+        {
+          "ID": 665,
+          "siteURL": "http://ZSWC-2015.tld",
+          "acceptsHardcopySubmissions": null,
+          "logoURL": null,
+          "date": "2015-05-08",
+          "name": "ZSWC",
+          "reviewsPerPaper": null
+        },
+        {
+          "ID": 427,
+          "siteURL": "http://YSWC-2015.tld",
+          "acceptsHardcopySubmissions": null,
+          "logoURL": null,
+          "date": "2015-05-07",
+          "name": "YSWC",
+          "reviewsPerPaper": null
+        },
+        {
+          "ID": 175,
+          "siteURL": "http://ZSWC-2014.tld",
+          "acceptsHardcopySubmissions": null,
+          "logoURL": null,
+          "date": "2014-05-04",
+          "name": "ZSWC",
+          "reviewsPerPaper": null
+        },
+        {
+          "ID": 136,
+          "siteURL": "http://XSWC-2014.tld",
+          "acceptsHardcopySubmissions": null,
+          "logoURL": null,
+          "date": "2014-05-02",
+          "name": "XSWC",
+          "reviewsPerPaper": null
+        }
+      ]
+    },
+    "Document": {
+      "row_count": 1468,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1468,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "0",
+            "123",
+            "1457",
+            "1670",
+            "1877",
+            "2065",
+            "2234",
+            "465",
+            "758",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 1
+            },
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "1001",
+              "count": 1
+            },
+            {
+              "value": "1002",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 2255,
+            "mean": 1245.1968664850135
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 1954
+        },
+        {
+          "ID": 98
+        },
+        {
+          "ID": 1079
+        },
+        {
+          "ID": 2085
+        },
+        {
+          "ID": 1429
+        },
+        {
+          "ID": 1352
+        },
+        {
+          "ID": 844
+        },
+        {
+          "ID": 2169
+        },
+        {
+          "ID": 1173
+        },
+        {
+          "ID": 1306
+        }
+      ]
+    },
+    "Paper": {
+      "row_count": 734,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 734,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "10",
+            "1237",
+            "1483",
+            "1729",
+            "1971",
+            "2162",
+            "270",
+            "465",
+            "763",
+            "999"
+          ],
+          "top_values": [
+            {
+              "value": "10",
+              "count": 1
+            },
+            {
+              "value": "1001",
+              "count": 1
+            },
+            {
+              "value": "1010",
+              "count": 1
+            },
+            {
+              "value": "1013",
+              "count": 1
+            },
+            {
+              "value": "1014",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 6,
+            "max": 2255,
+            "mean": 1196.4019073569482
+          }
+        },
+        "paperID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 0.5,
+          "examples": [
+            "1",
+            "135",
+            "172",
+            "209",
+            "245",
+            "282",
+            "319",
+            "355",
+            "61",
+            "99"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 2
+            },
+            {
+              "value": "10",
+              "count": 2
+            },
+            {
+              "value": "100",
+              "count": 2
+            },
+            {
+              "value": "101",
+              "count": 2
+            },
+            {
+              "value": "102",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 367,
+            "mean": 184.0
+          }
+        },
+        "rejectedBy": {
+          "null_count": 734,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "readByMeta-Reviewer": {
+          "null_count": 734,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "hasAuthor": {
+          "null_count": 367,
+          "null_ratio": 0.5,
+          "distinct_count": 162,
+          "distinct_ratio": 0.44141689373297005,
+          "examples": [
+            "1000",
+            "1189",
+            "14",
+            "1617",
+            "1846",
+            "2124",
+            "372",
+            "537",
+            "790",
+            "992"
+          ],
+          "top_values": [
+            {
+              "value": "1083",
+              "count": 6
+            },
+            {
+              "value": "14",
+              "count": 6
+            },
+            {
+              "value": "416",
+              "count": 6
+            },
+            {
+              "value": "609",
+              "count": 6
+            },
+            {
+              "value": "610",
+              "count": 6
+            }
+          ],
+          "numeric": {
+            "min": 14,
+            "max": 2217,
+            "mean": 902.0054495912807
+          }
+        },
+        "title": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 316,
+          "distinct_ratio": 0.4305177111716621,
+          "examples": [
+            "acridities unrealistic substituting surges preheats loggias",
+            "cerebrum gloves mohairs admiralties bewigged playgoers cheques batting",
+            "evasiveness toto teashop reaccepts gunneries exorcises",
+            "heliocentricity excretions recelebrating dually",
+            "loftily yabber reprovingly blungers dwarflike",
+            "outflanking funnyman commuted lachrymation",
+            "preprocessor despising loftily yabber reprovingly blungers",
+            "sharpers forbearer anesthetization undermentioned",
+            "teashop reaccepts gunneries exorcises pirog desexes",
+            "zanier corkscrewed promiscuousness clewed"
+          ],
+          "top_values": [
+            {
+              "value": "bering evasiveness toto teashop reaccepts",
+              "count": 6
+            },
+            {
+              "value": "embossers cerebrum gloves mohairs admiralties bewigged playgoers cheques batting",
+              "count": 6
+            },
+            {
+              "value": "funnyman commuted lachrymation floweret arcadian",
+              "count": 6
+            },
+            {
+              "value": "grunts venturers valiantly unremorsefully extradites",
+              "count": 6
+            },
+            {
+              "value": "recelebrating dually plateauing reoccupations embossers",
+              "count": 6
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 27,
+            "max_length": 101,
+            "mean_length": 62.997275204359674
+          }
+        },
+        "hasDecision": {
+          "null_count": 734,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "acceptedBy": {
+          "null_count": 734,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "TYPE": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.0027247956403269754,
+          "examples": [
+            "1",
+            "2"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 367
+            },
+            {
+              "value": "2",
+              "count": 367
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 2,
+            "mean": 1.5
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 2123,
+          "paperID": 116,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": null,
+          "title": "conditione loathly cancels debiting parrots paraguayans resonates overbites",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 2
+        },
+        {
+          "ID": 1293,
+          "paperID": 40,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": null,
+          "title": "admiralties bewigged playgoers cheques batting waspishly stilbestrol",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 2
+        },
+        {
+          "ID": 2162,
+          "paperID": 204,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": null,
+          "title": "toto teashop reaccepts gunneries exorcises",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 2
+        },
+        {
+          "ID": 1907,
+          "paperID": 357,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": null,
+          "title": "hops exec junketeers isolators reducing nethermost nonfiction retrogressions eliminates",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 2
+        },
+        {
+          "ID": 1256,
+          "paperID": 198,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": 1277,
+          "title": "alkalin succulently marquise underlaid neurosurgeon innervated",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 1
+        },
+        {
+          "ID": 42,
+          "paperID": 3,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": 2050,
+          "title": "decentralizing hogfishes gantleted richer succories dwelling",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 1
+        },
+        {
+          "ID": 1385,
+          "paperID": 209,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": 1901,
+          "title": "pirog desexes summable heliocentricity",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 1
+        },
+        {
+          "ID": 1622,
+          "paperID": 126,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": null,
+          "title": "hulled preexamination oralogy tibetans slavishly hipless",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 2
+        },
+        {
+          "ID": 1879,
+          "paperID": 8,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": null,
+          "title": "dwelling scrapped prat islanded burlily",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 2
+        },
+        {
+          "ID": 969,
+          "paperID": 347,
+          "rejectedBy": null,
+          "readByMeta-Reviewer": null,
+          "hasAuthor": 2158,
+          "title": "environs hulled preexamination oralogy tibetans",
+          "hasDecision": null,
+          "acceptedBy": null,
+          "TYPE": 1
+        }
+      ]
+    },
+    "Person": {
+      "row_count": 774,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 774,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1",
+            "1194",
+            "1439",
+            "1682",
+            "1992",
+            "290",
+            "475",
+            "635",
+            "80",
+            "997"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 1
+            },
+            {
+              "value": "1000",
+              "count": 1
+            },
+            {
+              "value": "1003",
+              "count": 1
+            },
+            {
+              "value": "1008",
+              "count": 1
+            },
+            {
+              "value": "1009",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 2217,
+            "mean": 913.8100775193799
+          }
+        },
+        "name": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 774,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Aandranee Sakamaki",
+            "Benita Hatzenbuehler",
+            "Delmara Mrazek",
+            "Fovro Chung",
+            "Iravati Pizzolato",
+            "Kywrkh Tomaino",
+            "Mikio Brunston",
+            "Reece Raburn",
+            "Tatsukichi Gerstenberger",
+            "ris Kotter"
+          ],
+          "top_values": [
+            {
+              "value": "Aandranee Sakamaki",
+              "count": 1
+            },
+            {
+              "value": "Abbie Manjarres",
+              "count": 1
+            },
+            {
+              "value": "Abderus Boston",
+              "count": 1
+            },
+            {
+              "value": "Abdul Spicer",
+              "count": 1
+            },
+            {
+              "value": "AbdulBaasid Chilvers",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 6,
+            "max_length": 24,
+            "mean_length": 14.157622739018088
+          }
+        },
+        "email": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 774,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "Aandranee.Sakamaki@secretresearch.tld",
+            "Benita.Hatzenbuehler@secretresearch.tld",
+            "Delmara.Mrazek@secretresearch.tld",
+            "Fovro.Chung@secretresearch.tld",
+            "Iravati.Pizzolato@secretresearch.tld",
+            "Kywrkh.Tomaino@secretresearch.tld",
+            "Mikio.Brunston@secretresearch.tld",
+            "Reece.Raburn@secretresearch.tld",
+            "Tatsukichi.Gerstenberger@secretresearch.tld",
+            "ris.Kotter@secretresearch.tld"
+          ],
+          "top_values": [
+            {
+              "value": "Aandranee.Sakamaki@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "Abbie.Manjarres@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "Abderus.Boston@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "Abdul.Spicer@secretresearch.tld",
+              "count": 1
+            },
+            {
+              "value": "AbdulBaasid.Chilvers@secretresearch.tld",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 25,
+            "max_length": 43,
+            "mean_length": 33.15762273901809
+          }
+        },
+        "is_user": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.0012919896640826874,
+          "examples": [
+            "true"
+          ],
+          "top_values": [
+            {
+              "value": "true",
+              "count": 774
+            }
+          ]
+        },
+        "assignedByReviewer": {
+          "null_count": 774,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "is_Reviewer": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.002583979328165375,
+          "examples": [
+            "false",
+            "true"
+          ],
+          "top_values": [
+            {
+              "value": "true",
+              "count": 477
+            },
+            {
+              "value": "false",
+              "count": 297
+            }
+          ]
+        },
+        "is_Author": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.002583979328165375,
+          "examples": [
+            "false",
+            "true"
+          ],
+          "top_values": [
+            {
+              "value": "true",
+              "count": 564
+            },
+            {
+              "value": "false",
+              "count": 210
+            }
+          ]
+        },
+        "is_Co-author": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 2,
+          "distinct_ratio": 0.002583979328165375,
+          "examples": [
+            "false",
+            "true"
+          ],
+          "top_values": [
+            {
+              "value": "true",
+              "count": 402
+            },
+            {
+              "value": "false",
+              "count": 372
+            }
+          ]
+        },
+        "TYPE": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.0012919896640826874,
+          "examples": [
+            "1"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 774
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 1,
+            "mean": 1.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 548,
+          "name": "Nandin Uribazo",
+          "email": "Nandin.Uribazo@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": true,
+          "is_Author": false,
+          "is_Co-author": false,
+          "TYPE": 1
+        },
+        {
+          "ID": 1424,
+          "name": "Calida Starace",
+          "email": "Calida.Starace@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": true,
+          "is_Author": true,
+          "is_Co-author": true,
+          "TYPE": 1
+        },
+        {
+          "ID": 2129,
+          "name": "Nessa Thomison",
+          "email": "Nessa.Thomison@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": true,
+          "is_Author": true,
+          "is_Co-author": true,
+          "TYPE": 1
+        },
+        {
+          "ID": 205,
+          "name": "Rodell Sonnefeld",
+          "email": "Rodell.Sonnefeld@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": true,
+          "is_Author": false,
+          "is_Co-author": false,
+          "TYPE": 1
+        },
+        {
+          "ID": 24,
+          "name": "Uqbah Oconnell",
+          "email": "Uqbah.Oconnell@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": true,
+          "is_Author": true,
+          "is_Co-author": true,
+          "TYPE": 1
+        },
+        {
+          "ID": 803,
+          "name": "Asami Sellek",
+          "email": "Asami.Sellek@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": true,
+          "is_Author": true,
+          "is_Co-author": true,
+          "TYPE": 1
+        },
+        {
+          "ID": 1543,
+          "name": "Traci Erazmus",
+          "email": "Traci.Erazmus@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": true,
+          "is_Author": false,
+          "is_Co-author": false,
+          "TYPE": 1
+        },
+        {
+          "ID": 1506,
+          "name": "Mirra Tygart",
+          "email": "Mirra.Tygart@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": false,
+          "is_Author": true,
+          "is_Co-author": true,
+          "TYPE": 1
+        },
+        {
+          "ID": 303,
+          "name": "Dukinea Zmijewski",
+          "email": "Dukinea.Zmijewski@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": false,
+          "is_Author": true,
+          "is_Co-author": false,
+          "TYPE": 1
+        },
+        {
+          "ID": 1145,
+          "name": "Gisselle Teigen",
+          "email": "Gisselle.Teigen@secretresearch.tld",
+          "is_user": true,
+          "assignedByReviewer": null,
+          "is_Reviewer": false,
+          "is_Author": true,
+          "is_Co-author": true,
+          "TYPE": 1
+        }
+      ]
+    },
+    "Preference": {
+      "row_count": 0,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "ProgramCommittee": {
+      "row_count": 7,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1005",
+            "1266",
+            "1267",
+            "1330",
+            "318",
+            "565",
+            "668"
+          ],
+          "top_values": [
+            {
+              "value": "1005",
+              "count": 1
+            },
+            {
+              "value": "1266",
+              "count": 1
+            },
+            {
+              "value": "1267",
+              "count": 1
+            },
+            {
+              "value": "1330",
+              "count": 1
+            },
+            {
+              "value": "318",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 318,
+            "max": 1330,
+            "mean": 917.0
+          }
+        },
+        "label": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "SIGXYZ 2014 Program Committee",
+            "XSWC 2014 Program Committee",
+            "XSWC 2015 Program Committee",
+            "YSWC 2014 Program Committee",
+            "YSWC 2015 Program Committee",
+            "ZSWC 2014 Program Committee",
+            "ZSWC 2015 Program Committee"
+          ],
+          "top_values": [
+            {
+              "value": "SIGXYZ 2014 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "XSWC 2014 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "XSWC 2015 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "YSWC 2014 Program Committee",
+              "count": 1
+            },
+            {
+              "value": "YSWC 2015 Program Committee",
+              "count": 1
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 27,
+            "max_length": 29,
+            "mean_length": 27.285714285714285
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 318,
+          "label": "ZSWC 2014 Program Committee"
+        },
+        {
+          "ID": 565,
+          "label": "XSWC 2014 Program Committee"
+        },
+        {
+          "ID": 668,
+          "label": "SIGXYZ 2014 Program Committee"
+        },
+        {
+          "ID": 1266,
+          "label": "YSWC 2015 Program Committee"
+        },
+        {
+          "ID": 1267,
+          "label": "YSWC 2014 Program Committee"
+        },
+        {
+          "ID": 1005,
+          "label": "XSWC 2015 Program Committee"
+        },
+        {
+          "ID": 1330,
+          "label": "ZSWC 2015 Program Committee"
+        }
+      ]
+    },
+    "ProgramCommitteeChair": {
+      "row_count": 6,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 6,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1034",
+            "200",
+            "24",
+            "473",
+            "535",
+            "678"
+          ],
+          "top_values": [
+            {
+              "value": "1034",
+              "count": 1
+            },
+            {
+              "value": "200",
+              "count": 1
+            },
+            {
+              "value": "24",
+              "count": 1
+            },
+            {
+              "value": "473",
+              "count": 1
+            },
+            {
+              "value": "535",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 24,
+            "max": 1034,
+            "mean": 490.6666666666667
+          }
+        },
+        "maxPapers": {
+          "null_count": 6,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "addedBy": {
+          "null_count": 6,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 1034,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 200,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 473,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 678,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 24,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 535,
+          "maxPapers": null,
+          "addedBy": null
+        }
+      ]
+    },
+    "ProgramCommitteeMember": {
+      "row_count": 27,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 27,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "1089",
+            "1328",
+            "1810",
+            "241",
+            "31",
+            "411",
+            "487",
+            "635",
+            "666",
+            "88"
+          ],
+          "top_values": [
+            {
+              "value": "1089",
+              "count": 1
+            },
+            {
+              "value": "1297",
+              "count": 1
+            },
+            {
+              "value": "1328",
+              "count": 1
+            },
+            {
+              "value": "1367",
+              "count": 1
+            },
+            {
+              "value": "1701",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 31,
+            "max": 1810,
+            "mean": 611.2222222222222
+          }
+        },
+        "maxPapers": {
+          "null_count": 27,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "addedBy": {
+          "null_count": 27,
+          "null_ratio": 1.0,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 393,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 84,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 1367,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 1810,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 228,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 411,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 635,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 1297,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 1089,
+          "maxPapers": null,
+          "addedBy": null
+        },
+        {
+          "ID": 31,
+          "maxPapers": null,
+          "addedBy": null
+        }
+      ]
+    },
+    "Review": {
+      "row_count": 734,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 734,
+          "distinct_ratio": 1.0,
+          "examples": [
+            "0",
+            "1224",
+            "144",
+            "1641",
+            "1808",
+            "1969",
+            "2137",
+            "455",
+            "748",
+            "998"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 1
+            },
+            {
+              "value": "100",
+              "count": 1
+            },
+            {
+              "value": "1002",
+              "count": 1
+            },
+            {
+              "value": "1004",
+              "count": 1
+            },
+            {
+              "value": "1006",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 2247,
+            "mean": 1293.991825613079
+          }
+        },
+        "writtenBy": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 477,
+          "distinct_ratio": 0.6498637602179836,
+          "examples": [
+            "1",
+            "1177",
+            "1452",
+            "1701",
+            "233",
+            "378",
+            "528",
+            "647",
+            "793",
+            "997"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 3
+            },
+            {
+              "value": "1093",
+              "count": 3
+            },
+            {
+              "value": "1094",
+              "count": 3
+            },
+            {
+              "value": "1120",
+              "count": 3
+            },
+            {
+              "value": "1167",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 2129,
+            "mean": 697.1403269754768
+          }
+        },
+        "comment": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 28,
+          "distinct_ratio": 0.03814713896457766,
+          "examples": [
+            "In their paper 'SIGXYZ-2014' the authors discuss SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular",
+            "In their paper 'XSWC-2014' the authors discuss XSWC-2014.\nThough apparently a contribution of remarkable novelty, 'XSWC-2014' also has its weaknesses.",
+            "In their paper 'YSWC-2014' the authors discuss YSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight YSWC-2014 in particular",
+            "In their paper 'YSWC-2015' the authors discuss YSWC-2015.\nThough apparently a contribution of remarkable novelty, 'YSWC-2015' also has its weaknesses.",
+            "In their paper 'ZSWC-2015' the authors discuss ZSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2015 in particular",
+            "The paper \"SIGXYZ-2014\" is mainly about SIGXYZ-2014.\nThough apparently a contribution of remarkable novelty, 'SIGXYZ-2014' also has its weaknesses.",
+            "The paper \"XSWC-2015\" is mainly about XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+            "The paper \"YSWC-2014\" is mainly about YSWC-2014.\nThough apparently a contribution of remarkable novelty, 'YSWC-2014' also has its weaknesses.",
+            "The paper \"ZSWC-2014\" is mainly about ZSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2014 in particular",
+            "The paper \"ZSWC-2015\" is mainly about ZSWC-2015.\nThough apparently a contribution of remarkable novelty, 'ZSWC-2015' also has its weaknesses."
+          ],
+          "top_values": [
+            {
+              "value": "In their paper 'XSWC-2015' the authors discuss XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+              "count": 46
+            },
+            {
+              "value": "The paper \"XSWC-2015\" is mainly about XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+              "count": 44
+            },
+            {
+              "value": "In their paper 'SIGXYZ-2014' the authors discuss SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular",
+              "count": 41
+            },
+            {
+              "value": "The paper \"SIGXYZ-2014\" is mainly about SIGXYZ-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight SIGXYZ-2014 in particular",
+              "count": 41
+            },
+            {
+              "value": "In their paper 'ZSWC-2014' the authors discuss ZSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2014 in particular",
+              "count": 36
+            }
+          ],
+          "text": {
+            "empty_count": 0,
+            "whitespace_count": 0,
+            "min_length": 141,
+            "max_length": 191,
+            "mean_length": 169.8623978201635
+          }
+        },
+        "TYPE": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 1,
+          "distinct_ratio": 0.0013623978201634877,
+          "examples": [
+            "0"
+          ],
+          "top_values": [
+            {
+              "value": "0",
+              "count": 734
+            }
+          ],
+          "numeric": {
+            "min": 0,
+            "max": 0,
+            "mean": 0.0
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ID": 764,
+          "writtenBy": 378,
+          "comment": "In their paper 'XSWC-2015' the authors discuss XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+          "TYPE": 0
+        },
+        {
+          "ID": 1718,
+          "writtenBy": 687,
+          "comment": "In their paper 'ZSWC-2014' the authors discuss ZSWC-2014.\nThough apparently a contribution of remarkable novelty, 'ZSWC-2014' also has its weaknesses.",
+          "TYPE": 0
+        },
+        {
+          "ID": 144,
+          "writtenBy": 145,
+          "comment": "The paper \"ZSWC-2015\" is mainly about ZSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2015 in particular",
+          "TYPE": 0
+        },
+        {
+          "ID": 1434,
+          "writtenBy": 1433,
+          "comment": "The paper \"ZSWC-2014\" is mainly about ZSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2014 in particular",
+          "TYPE": 0
+        },
+        {
+          "ID": 770,
+          "writtenBy": 769,
+          "comment": "The paper \"YSWC-2015\" is mainly about YSWC-2015.\nThough apparently a contribution of remarkable novelty, 'YSWC-2015' also has its weaknesses.",
+          "TYPE": 0
+        },
+        {
+          "ID": 2004,
+          "writtenBy": 24,
+          "comment": "The paper \"XSWC-2015\" is mainly about XSWC-2015.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight XSWC-2015 in particular",
+          "TYPE": 0
+        },
+        {
+          "ID": 823,
+          "writtenBy": 393,
+          "comment": "The paper \"YSWC-2014\" is mainly about YSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight YSWC-2014 in particular",
+          "TYPE": 0
+        },
+        {
+          "ID": 1639,
+          "writtenBy": 245,
+          "comment": "In their paper 'SIGXYZ-2014' the authors discuss SIGXYZ-2014.\nThough apparently a contribution of remarkable novelty, 'SIGXYZ-2014' also has its weaknesses.",
+          "TYPE": 0
+        },
+        {
+          "ID": 1685,
+          "writtenBy": 766,
+          "comment": "In their paper 'YSWC-2014' the authors discuss YSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight YSWC-2014 in particular",
+          "TYPE": 0
+        },
+        {
+          "ID": 2125,
+          "writtenBy": 540,
+          "comment": "The paper \"ZSWC-2014\" is mainly about ZSWC-2014.\nThis says about all about both its strong and weak suits.\nHowever, the reviewer would like to highlight ZSWC-2014 in particular",
+          "TYPE": 0
+        }
+      ]
+    },
+    "SubjectArea": {
+      "row_count": 0,
+      "columns": {
+        "ID": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "assignReviewer": {
+      "row_count": 0,
+      "columns": {
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Reviewer": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "assignedTo": {
+      "row_count": 734,
+      "columns": {
+        "Paper": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 0.5,
+          "examples": [
+            "10",
+            "1161",
+            "132",
+            "1540",
+            "192",
+            "341",
+            "440",
+            "596",
+            "81",
+            "991"
+          ],
+          "top_values": [
+            {
+              "value": "10",
+              "count": 2
+            },
+            {
+              "value": "1010",
+              "count": 2
+            },
+            {
+              "value": "1013",
+              "count": 2
+            },
+            {
+              "value": "1015",
+              "count": 2
+            },
+            {
+              "value": "1021",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 10,
+            "max": 2102,
+            "mean": 790.2125340599455
+          }
+        },
+        "Reviewer": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 477,
+          "distinct_ratio": 0.6498637602179836,
+          "examples": [
+            "1",
+            "1177",
+            "1452",
+            "1701",
+            "233",
+            "378",
+            "528",
+            "647",
+            "793",
+            "997"
+          ],
+          "top_values": [
+            {
+              "value": "1",
+              "count": 3
+            },
+            {
+              "value": "1093",
+              "count": 3
+            },
+            {
+              "value": "1094",
+              "count": 3
+            },
+            {
+              "value": "1120",
+              "count": 3
+            },
+            {
+              "value": "1167",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 2129,
+            "mean": 697.1403269754768
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "Paper": 1021,
+          "Reviewer": 1295
+        },
+        {
+          "Paper": 264,
+          "Reviewer": 626
+        },
+        {
+          "Paper": 1160,
+          "Reviewer": 473
+        },
+        {
+          "Paper": 299,
+          "Reviewer": 302
+        },
+        {
+          "Paper": 847,
+          "Reviewer": 1328
+        },
+        {
+          "Paper": 81,
+          "Reviewer": 83
+        },
+        {
+          "Paper": 559,
+          "Reviewer": 539
+        },
+        {
+          "Paper": 569,
+          "Reviewer": 188
+        },
+        {
+          "Paper": 256,
+          "Reviewer": 312
+        },
+        {
+          "Paper": 1366,
+          "Reviewer": 613
+        }
+      ]
+    },
+    "co-writePaper": {
+      "row_count": 612,
+      "columns": {
+        "Co-author": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 402,
+          "distinct_ratio": 0.6568627450980392,
+          "examples": [
+            "1",
+            "1247",
+            "1479",
+            "1763",
+            "2069",
+            "301",
+            "477",
+            "636",
+            "795",
+            "995"
+          ],
+          "top_values": [
+            {
+              "value": "1008",
+              "count": 3
+            },
+            {
+              "value": "1123",
+              "count": 3
+            },
+            {
+              "value": "1137",
+              "count": 3
+            },
+            {
+              "value": "116",
+              "count": 3
+            },
+            {
+              "value": "1199",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 2210,
+            "mean": 765.2107843137255
+          }
+        },
+        "Paper": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 367,
+          "distinct_ratio": 0.5996732026143791,
+          "examples": [
+            "10",
+            "1161",
+            "132",
+            "1540",
+            "192",
+            "341",
+            "440",
+            "596",
+            "81",
+            "991"
+          ],
+          "top_values": [
+            {
+              "value": "1010",
+              "count": 2
+            },
+            {
+              "value": "1013",
+              "count": 2
+            },
+            {
+              "value": "1015",
+              "count": 2
+            },
+            {
+              "value": "1021",
+              "count": 2
+            },
+            {
+              "value": "1029",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 10,
+            "max": 2102,
+            "mean": 776.5114379084968
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "Co-author": 1376,
+          "Paper": 618
+        },
+        {
+          "Co-author": 750,
+          "Paper": 1210
+        },
+        {
+          "Co-author": 209,
+          "Paper": 212
+        },
+        {
+          "Co-author": 244,
+          "Paper": 923
+        },
+        {
+          "Co-author": 183,
+          "Paper": 436
+        },
+        {
+          "Co-author": 352,
+          "Paper": 356
+        },
+        {
+          "Co-author": 957,
+          "Paper": 350
+        },
+        {
+          "Co-author": 993,
+          "Paper": 914
+        },
+        {
+          "Co-author": 2173,
+          "Paper": 575
+        },
+        {
+          "Co-author": 447,
+          "Paper": 493
+        }
+      ]
+    },
+    "detailsEnteredBy": {
+      "row_count": 0,
+      "columns": {
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "enableVirtualMeeting": {
+      "row_count": 0,
+      "columns": {
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "endReview": {
+      "row_count": 0,
+      "columns": {
+        "ProgramCommitteeChair": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Review": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "enterReviewCriteria": {
+      "row_count": 0,
+      "columns": {
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "finalizePaperAssignment": {
+      "row_count": 0,
+      "columns": {
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "hardcopyMailingManifestsP": {
+      "row_count": 0,
+      "columns": {
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "hasConferenceMember": {
+      "row_count": 245,
+      "columns": {
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 0.02857142857142857,
+          "examples": [
+            "130",
+            "136",
+            "175",
+            "20",
+            "427",
+            "430",
+            "665"
+          ],
+          "top_values": [
+            {
+              "value": "130",
+              "count": 45
+            },
+            {
+              "value": "20",
+              "count": 41
+            },
+            {
+              "value": "175",
+              "count": 36
+            },
+            {
+              "value": "665",
+              "count": 35
+            },
+            {
+              "value": "430",
+              "count": 31
+            }
+          ],
+          "numeric": {
+            "min": 20,
+            "max": 665,
+            "mean": 269.6204081632653
+          }
+        },
+        "ConferenceMember": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 191,
+          "distinct_ratio": 0.7795918367346939,
+          "examples": [
+            "1",
+            "1205",
+            "1489",
+            "172",
+            "237",
+            "306",
+            "50",
+            "635",
+            "742",
+            "997"
+          ],
+          "top_values": [
+            {
+              "value": "128",
+              "count": 2
+            },
+            {
+              "value": "163",
+              "count": 2
+            },
+            {
+              "value": "187",
+              "count": 2
+            },
+            {
+              "value": "201",
+              "count": 2
+            },
+            {
+              "value": "203",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 1,
+            "max": 1959,
+            "mean": 623.4448979591837
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "Conference": 430,
+          "ConferenceMember": 639
+        },
+        {
+          "Conference": 20,
+          "ConferenceMember": 1340
+        },
+        {
+          "Conference": 665,
+          "ConferenceMember": 927
+        },
+        {
+          "Conference": 665,
+          "ConferenceMember": 766
+        },
+        {
+          "Conference": 20,
+          "ConferenceMember": 1133
+        },
+        {
+          "Conference": 665,
+          "ConferenceMember": 1393
+        },
+        {
+          "Conference": 136,
+          "ConferenceMember": 235
+        },
+        {
+          "Conference": 427,
+          "ConferenceMember": 46
+        },
+        {
+          "Conference": 130,
+          "ConferenceMember": 248
+        },
+        {
+          "Conference": 665,
+          "ConferenceMember": 1328
+        }
+      ]
+    },
+    "hasConflictOfInterest": {
+      "row_count": 0,
+      "columns": {
+        "Person": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Document": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "hasProgramCommitteeMember": {
+      "row_count": 38,
+      "columns": {
+        "ProgramCommittee": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 7,
+          "distinct_ratio": 0.18421052631578946,
+          "examples": [
+            "1005",
+            "1266",
+            "1267",
+            "1330",
+            "318",
+            "565",
+            "668"
+          ],
+          "top_values": [
+            {
+              "value": "1005",
+              "count": 7
+            },
+            {
+              "value": "668",
+              "count": 7
+            },
+            {
+              "value": "1266",
+              "count": 5
+            },
+            {
+              "value": "1267",
+              "count": 5
+            },
+            {
+              "value": "1330",
+              "count": 5
+            }
+          ],
+          "numeric": {
+            "min": 318,
+            "max": 1330,
+            "mean": 917.7894736842105
+          }
+        },
+        "ProgramCommitteeMember": {
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "distinct_count": 33,
+          "distinct_ratio": 0.868421052631579,
+          "examples": [
+            "1034",
+            "1328",
+            "200",
+            "24",
+            "31",
+            "411",
+            "487",
+            "541",
+            "666",
+            "88"
+          ],
+          "top_values": [
+            {
+              "value": "219",
+              "count": 2
+            },
+            {
+              "value": "45",
+              "count": 2
+            },
+            {
+              "value": "473",
+              "count": 2
+            },
+            {
+              "value": "635",
+              "count": 2
+            },
+            {
+              "value": "644",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "min": 24,
+            "max": 1810,
+            "mean": 564.8157894736842
+          }
+        }
+      },
+      "sample_rows": [
+        {
+          "ProgramCommittee": 1267,
+          "ProgramCommitteeMember": 473
+        },
+        {
+          "ProgramCommittee": 668,
+          "ProgramCommitteeMember": 1701
+        },
+        {
+          "ProgramCommittee": 668,
+          "ProgramCommitteeMember": 200
+        },
+        {
+          "ProgramCommittee": 1266,
+          "ProgramCommitteeMember": 635
+        },
+        {
+          "ProgramCommittee": 565,
+          "ProgramCommitteeMember": 24
+        },
+        {
+          "ProgramCommittee": 1005,
+          "ProgramCommitteeMember": 247
+        },
+        {
+          "ProgramCommittee": 1267,
+          "ProgramCommitteeMember": 45
+        },
+        {
+          "ProgramCommittee": 1266,
+          "ProgramCommitteeMember": 219
+        },
+        {
+          "ProgramCommittee": 318,
+          "ProgramCommitteeMember": 1367
+        },
+        {
+          "ProgramCommittee": 318,
+          "ProgramCommitteeMember": 1810
+        }
+      ]
+    },
+    "hasSubjectArea": {
+      "row_count": 0,
+      "columns": {
+        "Paper": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "SubjectArea": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "markConflictOfInterest": {
+      "row_count": 0,
+      "columns": {
+        "ConferenceMember": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Paper": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "paperAssignmentToolsRunBy": {
+      "row_count": 0,
+      "columns": {
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "readByReviewer": {
+      "row_count": 0,
+      "columns": {
+        "Paper": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Reviewer": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "reviewerBiddingStartedBy": {
+      "row_count": 0,
+      "columns": {
+        "Conference": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "setMaxPapers": {
+      "row_count": 0,
+      "columns": {
+        "Administrator": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "ProgramCommitteeMember": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    },
+    "submitPaper": {
+      "row_count": 0,
+      "columns": {
+        "Author": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        },
+        "Paper": {
+          "null_count": 0,
+          "null_ratio": null,
+          "distinct_count": 0,
+          "distinct_ratio": null,
+          "examples": [],
+          "top_values": [],
+          "numeric": {
+            "min": null,
+            "max": null,
+            "mean": null
+          }
+        }
+      },
+      "sample_rows": []
+    }
+  }
+}
