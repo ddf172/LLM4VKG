@@ -1,0 +1,28 @@
+[project]
+name = "llm4vkg"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Paweł Charkiewicz", email = "p.charkiewicz@proton.me" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel==6.29.5",
+    "matplotlib==3.9.2",
+    "mistune==3.0.2",
+    "nbclient==0.10.2",
+    "nbconvert==7.16.4",
+    "nbformat==5.10.4",
+    "pandas==2.2.3",
+    "psycopg[binary]==3.2.3",
+    "rdflib==7.1.1",
+    "sqlparse==0.5.3",
+]
+
+[project.scripts]
+llm4vkg = "llm4vkg:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
