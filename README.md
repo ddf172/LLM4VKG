@@ -76,7 +76,9 @@ bash scripts/setup_eda.sh
 
 Setup installs [requirements-eda.txt](requirements-eda.txt) into `.eda_runtime/venv`,
 creates a separate PostgreSQL cluster, and starts it on `127.0.0.1:55439`, with user
-`eda` and no password (local testing only). PostgreSQL binaries are located using
+`eda` and no password (local testing only). The EDA runtime is separate from the
+project's `uv` environment (`.venv`, created by `uv sync`); it pins the notebook
+dependencies itself. PostgreSQL binaries are located using
 `pg_config` or `pg_ctl`; set `PG_BINDIR` if they are installed elsewhere:
 
 ```bash
@@ -126,14 +128,21 @@ Run from the repository root with PostgreSQL running and `psql` on `PATH`
 or in `PG_BINDIR`. Set `PGHOST`, `PGPORT`, and `PGUSER` if they differ
 from `127.0.0.1`, `55439`, and `eda`. The user needs permission to create databases.
 
+The project environment is managed with [uv](https://docs.astral.sh/uv/):
+`pyproject.toml` and `uv.lock` pin the dependencies, and `.python-version` pins
+Python 3.12, which `uv sync` provisions automatically. Install uv once, then sync
+and run the exporter from the repository root:
+
 ```bash
-python -m venv .venv
-./.venv/bin/python -m pip install -r requirements.txt
-./.venv/bin/python scripts/preprocess.py
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv sync
+uv run scripts/preprocess.py
 ```
 
-On Windows, install dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
-Run `.\scripts\preprocess.ps1` to start the local PostgreSQL cluster if needed and export the data.
+This replaces the old `python -m venv` / `pip install` flow on every platform.
+On Windows, run `uv sync` first (it creates `.venv`), then run the
+`preprocess.ps1` script to start the local PostgreSQL cluster if needed and
+export the data.
 
 Pass a dataset name such as `chinook` to export one dump. Each JSON file in
 `out/preprocessed/` includes `schema_name` (the PostgreSQL namespace), `schema`
