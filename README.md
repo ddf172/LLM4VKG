@@ -147,7 +147,8 @@ export the data.
 Pass a dataset name such as `chinook` to export one dump. Each JSON file in
 `out/preprocessed/` includes `schema_name` (the PostgreSQL namespace), `schema`
 (tables, column types, and PK/FK in LLM4VKG's `table_info` format), and
-`profiles` (statistics and sample rows, keyed by table).
+`profiles` (row counts and column statistics) alongside `data` (all rows).
+Both `profiles` and `data` are keyed by table name.
 
 ```json
 {
@@ -188,14 +189,16 @@ Pass a dataset name such as `chinook` to export one dump. Each JSON file in
             "min_length": 7, "max_length": 8, "mean_length": 7.5
           }
         }
-      },
-      "sample_rows": [
-        {"region_id": 3, "region_description": "Northern"},
-        {"region_id": 4, "region_description": "Southern"},
-        {"region_id": 2, "region_description": "Western"},
-        {"region_id": 1, "region_description": "Eastern"}
-      ]
+      }
     }
+  },
+  "data": {
+    "region": [
+      {"region_id": 1, "region_description": "Eastern"},
+      {"region_id": 2, "region_description": "Western"},
+      {"region_id": 3, "region_description": "Northern"},
+      {"region_id": 4, "region_description": "Southern"}
+    ]
   }
 }
 ```
@@ -207,15 +210,16 @@ Pass a dataset name such as `chinook` to export one dump. Each JSON file in
 - Numeric columns add min, max, and mean. Date and timestamp columns add
   min and max. Text columns add length statistics and counts of empty and
   whitespace-only values. Binary columns have empty example and frequency lists.
-- `sample_rows` contains up to 10 complete rows per table, selected in a
-  repeatable order by row fingerprint. SQL NULL becomes JSON `null`.
+- `data` contains a list of complete rows for each table, ordered by primary key
+  where one exists. Empty tables have `[]`. SQL NULL becomes JSON `null`.
   Exact decimals and dates are strings, and binary values use PostgreSQL hex.
 
-The exporter computes statistics and samples in a temporary PostgreSQL database.
-A matcher can look up a profile as
-`data["profiles"]["region"]["columns"]["region_description"]`. LLM4VKG's
-`TableDataset` and `DBSchemaGraph` accept `data["schema"]`. The original
-pipeline reads the schema and full records directly from PostgreSQL.
+The exporter computes statistics and reads rows from a temporary PostgreSQL
+database. In the loaded `payload`, `payload["data"]["region"]` contains the rows,
+and `payload["profiles"]["region"]["columns"]["region_description"]` contains a
+column profile. LLM4VKG's `TableDataset` and `DBSchemaGraph` accept
+`payload["schema"]`. The original pipeline reads the schema and full records
+directly from PostgreSQL.
 
 ## License and attribution
 
