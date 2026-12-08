@@ -1,0 +1,144 @@
+dataset,kind,table,column,queries,gold,method,hints,label,prediction,correct,top5
+cmt_structured,class,Person,,Q01,http://cmt#Person,trigram,,top1,http://cmt#Person,1,1
+cmt_structured,class,Person,,Q01,http://cmt#Person,name,,top1,http://cmt#Person,1,1
+cmt_structured,class,Person,,Q01,http://cmt#Person,local_matcher,,highly matching,http://cmt#Person,1,1
+cmt_structured,class,Conference,,Q04,http://cmt#Conference,trigram,,top1,http://cmt#Conference,1,1
+cmt_structured,class,Conference,,Q04,http://cmt#Conference,name,,top1,http://cmt#Conference,1,1
+cmt_structured,class,Conference,,Q04,http://cmt#Conference,local_matcher,,highly matching,http://cmt#Conference,1,1
+cmt_structured,class,Document,,Q07,http://cmt#Document,trigram,,top1,http://cmt#Document,1,1
+cmt_structured,class,Document,,Q07,http://cmt#Document,name,,top1,http://cmt#Document,1,1
+cmt_structured,class,Document,,Q07,http://cmt#Document,local_matcher,,highly matching,http://cmt#Document,1,1
+cmt_structured,class,Review,,Q10,http://cmt#Review,trigram,,top1,http://cmt#Review,1,1
+cmt_structured,class,Review,,Q10,http://cmt#Review,name,,top1,http://cmt#Review,1,1
+cmt_structured,class,Review,,Q10,http://cmt#Review,local_matcher,,highly matching,http://cmt#Review,1,1
+cmt_structured,class,ProgramCommittee,,Q11,http://cmt#ProgramCommittee,trigram,,top1,http://cmt#ProgramCommittee,1,1
+cmt_structured,class,ProgramCommittee,,Q11,http://cmt#ProgramCommittee,name,,top1,http://cmt#ProgramCommittee,1,1
+cmt_structured,class,ProgramCommittee,,Q11,http://cmt#ProgramCommittee,local_matcher,,highly matching,http://cmt#ProgramCommittee,1,1
+cmt_structured,class,ProgramCommitteeMember,,Q12,http://cmt#ProgramCommitteeMember,trigram,,top1,http://cmt#ProgramCommitteeMember,1,1
+cmt_structured,class,ProgramCommitteeMember,,Q12,http://cmt#ProgramCommitteeMember,name,,top1,http://cmt#ProgramCommitteeMember,1,1
+cmt_structured,class,ProgramCommitteeMember,,Q12,http://cmt#ProgramCommitteeMember,local_matcher,,highly matching,http://cmt#ProgramCommitteeMember,1,1
+cmt_structured,class,ProgramCommitteeChair,,Q14,http://cmt#ProgramCommitteeChair,trigram,,top1,http://cmt#ProgramCommitteeChair,1,1
+cmt_structured,class,ProgramCommitteeChair,,Q14,http://cmt#ProgramCommitteeChair,name,,top1,http://cmt#ProgramCommitteeChair,1,1
+cmt_structured,class,ProgramCommitteeChair,,Q14,http://cmt#ProgramCommitteeChair,local_matcher,,highly matching,http://cmt#ProgramCommitteeChair,1,1
+cmt_structured,property,Person,name,Q20,http://cmt#name,trigram,,top1,http://cmt#name,1,1
+cmt_structured,property,Person,name,Q20,http://cmt#name,name,,top1,http://cmt#name,1,1
+cmt_structured,property,Person,name,Q20,http://cmt#name,examples,,top1,http://cmt#name,1,1
+cmt_structured,property,Person,name,Q20,http://cmt#name,profiles,string,top1,http://cmt#name,1,1
+cmt_structured,property,Person,name,Q20,http://cmt#name,both,string,top1,http://cmt#name,1,1
+cmt_structured,property,Person,email,Q23,http://cmt#email,trigram,,top1,http://cmt#email,1,1
+cmt_structured,property,Person,email,Q23,http://cmt#email,name,,top1,http://cmt#email,1,1
+cmt_structured,property,Person,email,Q23,http://cmt#email,examples,email,top1,http://cmt#email,1,1
+cmt_structured,property,Person,email,Q23,http://cmt#email,profiles,string,top1,http://cmt#email,1,1
+cmt_structured,property,Person,email,Q23,http://cmt#email,both,email|string,top1,http://cmt#email,1,1
+cmt_structured,property,Conference,name,Q25,http://cmt#name,trigram,,top1,http://cmt#name,1,1
+cmt_structured,property,Conference,name,Q25,http://cmt#name,name,,top1,http://cmt#name,1,1
+cmt_structured,property,Conference,name,Q25,http://cmt#name,examples,,top1,http://cmt#name,1,1
+cmt_structured,property,Conference,name,Q25,http://cmt#name,profiles,string,top1,http://cmt#name,1,1
+cmt_structured,property,Conference,name,Q25,http://cmt#name,both,string,top1,http://cmt#name,1,1
+cmt_structured,property,Conference,date,Q26,http://cmt#date,trigram,,top1,http://cmt#date,1,1
+cmt_structured,property,Conference,date,Q26,http://cmt#date,name,,top1,http://cmt#date,1,1
+cmt_structured,property,Conference,date,Q26,http://cmt#date,examples,date,top1,http://cmt#date,1,1
+cmt_structured,property,Conference,date,Q26,http://cmt#date,profiles,date,top1,http://cmt#date,1,1
+cmt_structured,property,Conference,date,Q26,http://cmt#date,both,date,top1,http://cmt#date,1,1
+cmt_structured,property,ProgramCommittee,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,trigram,,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+cmt_structured,property,ProgramCommittee,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,name,,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+cmt_structured,property,ProgramCommittee,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,examples,,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+cmt_structured,property,ProgramCommittee,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,profiles,string,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+cmt_structured,property,ProgramCommittee,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,both,string,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+cmt_structured,property,Review,comment,Q38,http://www.w3.org/2000/01/rdf-schema#comment,trigram,,top1,http://www.w3.org/2000/01/rdf-schema#comment,1,1
+cmt_structured,property,Review,comment,Q38,http://www.w3.org/2000/01/rdf-schema#comment,name,,top1,http://www.w3.org/2000/01/rdf-schema#comment,1,1
+cmt_structured,property,Review,comment,Q38,http://www.w3.org/2000/01/rdf-schema#comment,examples,,top1,http://www.w3.org/2000/01/rdf-schema#comment,1,1
+cmt_structured,property,Review,comment,Q38,http://www.w3.org/2000/01/rdf-schema#comment,profiles,string,top1,http://www.w3.org/2000/01/rdf-schema#comment,1,1
+cmt_structured,property,Review,comment,Q38,http://www.w3.org/2000/01/rdf-schema#comment,both,string,top1,http://www.w3.org/2000/01/rdf-schema#comment,1,1
+cmt_structured,property,Conference,siteURL,Q40,http://cmt#siteURL,trigram,,top1,http://cmt#siteURL,1,1
+cmt_structured,property,Conference,siteURL,Q40,http://cmt#siteURL,name,,top1,http://cmt#siteURL,1,1
+cmt_structured,property,Conference,siteURL,Q40,http://cmt#siteURL,examples,url,top1,http://cmt#siteURL,1,1
+cmt_structured,property,Conference,siteURL,Q40,http://cmt#siteURL,profiles,string,top1,http://cmt#siteURL,1,1
+cmt_structured,property,Conference,siteURL,Q40,http://cmt#siteURL,both,string|url,top1,http://cmt#siteURL,1,1
+sigkdd_renamed,class,persons,,Q01,http://sigkdd#Person,trigram,,top1,http://sigkdd#Person,1,1
+sigkdd_renamed,class,persons,,Q01,http://sigkdd#Person,name,,top1,http://sigkdd#Person,1,1
+sigkdd_renamed,class,persons,,Q01,http://sigkdd#Person,local_matcher,,highly matching,http://sigkdd#Person,1,1
+sigkdd_renamed,class,authors,,Q02|Q03,http://sigkdd#Author,trigram,,top1,http://sigkdd#Author,1,1
+sigkdd_renamed,class,authors,,Q02|Q03,http://sigkdd#Author,name,,top1,http://sigkdd#Author,1,1
+sigkdd_renamed,class,authors,,Q02|Q03,http://sigkdd#Author,local_matcher,,highly matching,http://sigkdd#Author,1,1
+sigkdd_renamed,class,conferences,,Q04,http://sigkdd#Conference,trigram,,top1,http://sigkdd#Conference,1,1
+sigkdd_renamed,class,conferences,,Q04,http://sigkdd#Conference,name,,top1,http://sigkdd#Conference,1,1
+sigkdd_renamed,class,conferences,,Q04,http://sigkdd#Conference,local_matcher,,highly matching,http://sigkdd#Conference,1,1
+sigkdd_renamed,class,documents,,Q07,http://sigkdd#Document,trigram,,top1,http://sigkdd#Document,1,1
+sigkdd_renamed,class,documents,,Q07,http://sigkdd#Document,name,,top1,http://sigkdd#Document,1,1
+sigkdd_renamed,class,documents,,Q07,http://sigkdd#Document,local_matcher,,highly matching,http://sigkdd#Document,1,1
+sigkdd_renamed,class,papers,,Q08,http://sigkdd#Paper,trigram,,top1,http://sigkdd#Paper,1,1
+sigkdd_renamed,class,papers,,Q08,http://sigkdd#Paper,name,,top1,http://sigkdd#Paper,1,1
+sigkdd_renamed,class,papers,,Q08,http://sigkdd#Paper,local_matcher,,highly matching,http://sigkdd#Paper,1,1
+sigkdd_renamed,class,abstracts,,Q09,http://sigkdd#Abstract,trigram,,top1,http://sigkdd#Abstract,1,1
+sigkdd_renamed,class,abstracts,,Q09,http://sigkdd#Abstract,name,,top1,http://sigkdd#Abstract,1,1
+sigkdd_renamed,class,abstracts,,Q09,http://sigkdd#Abstract,local_matcher,,highly matching,http://sigkdd#Abstract,1,1
+sigkdd_renamed,class,reviews,,Q10,http://sigkdd#Review,trigram,,top1,http://sigkdd#Review,1,1
+sigkdd_renamed,class,reviews,,Q10,http://sigkdd#Review,name,,top1,http://sigkdd#Review,1,1
+sigkdd_renamed,class,reviews,,Q10,http://sigkdd#Review,local_matcher,,highly matching,http://sigkdd#Review,1,1
+sigkdd_renamed,class,program_committees,,Q11,http://sigkdd#Program_Committee,trigram,,top1,http://sigkdd#Program_Committee,1,1
+sigkdd_renamed,class,program_committees,,Q11,http://sigkdd#Program_Committee,name,,top1,http://sigkdd#Program_Committee,1,1
+sigkdd_renamed,class,program_committees,,Q11,http://sigkdd#Program_Committee,local_matcher,,highly matching,http://sigkdd#Program_Committee,1,1
+sigkdd_renamed,class,program_committee_members,,Q12,http://sigkdd#Program_Committee_member,trigram,,top1,http://sigkdd#Program_Committee_member,1,1
+sigkdd_renamed,class,program_committee_members,,Q12,http://sigkdd#Program_Committee_member,name,,top1,http://sigkdd#Program_Committee_member,1,1
+sigkdd_renamed,class,program_committee_members,,Q12,http://sigkdd#Program_Committee_member,local_matcher,,highly matching,http://sigkdd#Program_Committee_member,1,1
+sigkdd_renamed,class,author_paper_students,,Q13,http://sigkdd#Author_of_paper_student,trigram,,top1,http://sigkdd#Author_of_paper_student,1,1
+sigkdd_renamed,class,author_paper_students,,Q13,http://sigkdd#Author_of_paper_student,name,,top1,http://sigkdd#Author_of_paper_student,1,1
+sigkdd_renamed,class,author_paper_students,,Q13,http://sigkdd#Author_of_paper_student,local_matcher,,moderately matching,,0,1
+sigkdd_renamed,class,program_chairs,,Q14,http://sigkdd#Program_Chair,trigram,,top1,http://sigkdd#Program_Chair,1,1
+sigkdd_renamed,class,program_chairs,,Q14,http://sigkdd#Program_Chair,name,,top1,http://sigkdd#Program_Chair,1,1
+sigkdd_renamed,class,program_chairs,,Q14,http://sigkdd#Program_Chair,local_matcher,,highly matching,http://sigkdd#Program_Chair,1,1
+sigkdd_renamed,class,listeners,,Q15,http://sigkdd#Listener,trigram,,top1,http://sigkdd#Listener,1,1
+sigkdd_renamed,class,listeners,,Q15,http://sigkdd#Listener,name,,top1,http://sigkdd#Listener,1,1
+sigkdd_renamed,class,listeners,,Q15,http://sigkdd#Listener,local_matcher,,highly matching,http://sigkdd#Listener,1,1
+sigkdd_renamed,class,registration_fees,,Q17,http://sigkdd#Registration_fee,trigram,,top1,http://sigkdd#Registration_fee,1,1
+sigkdd_renamed,class,registration_fees,,Q17,http://sigkdd#Registration_fee,name,,top1,http://sigkdd#Registration_fee,1,1
+sigkdd_renamed,class,registration_fees,,Q17,http://sigkdd#Registration_fee,local_matcher,,highly matching,http://sigkdd#Registration_fee,1,1
+sigkdd_renamed,class,sponzor_fees,,Q18,http://sigkdd#Sponzor_fee,trigram,,top1,http://sigkdd#Sponzor_fee,1,1
+sigkdd_renamed,class,sponzor_fees,,Q18,http://sigkdd#Sponzor_fee,name,,top1,http://sigkdd#Sponzor_fee,1,1
+sigkdd_renamed,class,sponzor_fees,,Q18,http://sigkdd#Sponzor_fee,local_matcher,,highly matching,http://sigkdd#Sponzor_fee,1,1
+sigkdd_renamed,property,persons,name,Q20,http://sigkdd#Name,trigram,,top1,http://sigkdd#Name,1,1
+sigkdd_renamed,property,persons,name,Q20,http://sigkdd#Name,name,,top1,http://sigkdd#Name,1,1
+sigkdd_renamed,property,persons,name,Q20,http://sigkdd#Name,examples,,top1,http://sigkdd#Name,1,1
+sigkdd_renamed,property,persons,name,Q20,http://sigkdd#Name,profiles,string,top1,http://sigkdd#Name,1,1
+sigkdd_renamed,property,persons,name,Q20,http://sigkdd#Name,both,string,top1,http://sigkdd#Name,1,1
+sigkdd_renamed,property,e_mails,value,Q23,http://sigkdd#E-mail,trigram,,top1,http://sigkdd#City_of_conference,0,1
+sigkdd_renamed,property,e_mails,value,Q23,http://sigkdd#E-mail,name,,top1,http://sigkdd#City_of_conference,0,1
+sigkdd_renamed,property,e_mails,value,Q23,http://sigkdd#E-mail,examples,email,top1,http://sigkdd#E-mail,1,1
+sigkdd_renamed,property,e_mails,value,Q23,http://sigkdd#E-mail,profiles,string,top1,http://sigkdd#City_of_conference,0,1
+sigkdd_renamed,property,e_mails,value,Q23,http://sigkdd#E-mail,both,email|string,top1,http://sigkdd#E-mail,1,1
+sigkdd_renamed,property,conferences,name_conference,Q25,http://sigkdd#Name_of_conference,trigram,,top1,http://sigkdd#Name_of_conference,1,1
+sigkdd_renamed,property,conferences,name_conference,Q25,http://sigkdd#Name_of_conference,name,,top1,http://sigkdd#Name_of_conference,1,1
+sigkdd_renamed,property,conferences,name_conference,Q25,http://sigkdd#Name_of_conference,examples,,top1,http://sigkdd#Name_of_conference,1,1
+sigkdd_renamed,property,conferences,name_conference,Q25,http://sigkdd#Name_of_conference,profiles,string,top1,http://sigkdd#Name_of_conference,1,1
+sigkdd_renamed,property,conferences,name_conference,Q25,http://sigkdd#Name_of_conference,both,string,top1,http://sigkdd#Name_of_conference,1,1
+sigkdd_renamed,property,conferences,start_conference,Q26,http://sigkdd#Start_of_conference,trigram,,top1,http://sigkdd#Start_of_conference,1,1
+sigkdd_renamed,property,conferences,start_conference,Q26,http://sigkdd#Start_of_conference,name,,top1,http://sigkdd#Start_of_conference,1,1
+sigkdd_renamed,property,conferences,start_conference,Q26,http://sigkdd#Start_of_conference,examples,date,top1,http://sigkdd#Start_of_conference,1,1
+sigkdd_renamed,property,conferences,start_conference,Q26,http://sigkdd#Start_of_conference,profiles,date,top1,http://sigkdd#Start_of_conference,1,1
+sigkdd_renamed,property,conferences,start_conference,Q26,http://sigkdd#Start_of_conference,both,date,top1,http://sigkdd#Start_of_conference,1,1
+sigkdd_renamed,property,conferences,city_conference,Q27,http://sigkdd#City_of_conference,trigram,,top1,http://sigkdd#City_of_conference,1,1
+sigkdd_renamed,property,conferences,city_conference,Q27,http://sigkdd#City_of_conference,name,,top1,http://sigkdd#City_of_conference,1,1
+sigkdd_renamed,property,conferences,city_conference,Q27,http://sigkdd#City_of_conference,examples,,top1,http://sigkdd#City_of_conference,1,1
+sigkdd_renamed,property,conferences,city_conference,Q27,http://sigkdd#City_of_conference,profiles,string,top1,http://sigkdd#City_of_conference,1,1
+sigkdd_renamed,property,conferences,city_conference,Q27,http://sigkdd#City_of_conference,both,string,top1,http://sigkdd#City_of_conference,1,1
+sigkdd_renamed,property,program_committees,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,trigram,,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+sigkdd_renamed,property,program_committees,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,name,,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+sigkdd_renamed,property,program_committees,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,examples,,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+sigkdd_renamed,property,program_committees,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,profiles,string,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+sigkdd_renamed,property,program_committees,label,Q28,http://www.w3.org/2000/01/rdf-schema#label,both,string,top1,http://www.w3.org/2000/01/rdf-schema#label,1,1
+sigkdd_renamed,property,papers,title,Q34,http://sigkdd#hasTitle,trigram,,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,papers,title,Q34,http://sigkdd#hasTitle,name,,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,papers,title,Q34,http://sigkdd#hasTitle,examples,,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,papers,title,Q34,http://sigkdd#hasTitle,profiles,string,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,papers,title,Q34,http://sigkdd#hasTitle,both,string,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,abstracts,title,Q36,http://sigkdd#hasTitle,trigram,,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,abstracts,title,Q36,http://sigkdd#hasTitle,name,,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,abstracts,title,Q36,http://sigkdd#hasTitle,examples,,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,abstracts,title,Q36,http://sigkdd#hasTitle,profiles,string,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,abstracts,title,Q36,http://sigkdd#hasTitle,both,string,top1,http://sigkdd#hasTitle,1,1
+sigkdd_renamed,property,reviews,text,Q38,http://sigkdd#hasText,trigram,,top1,http://sigkdd#hasText,1,1
+sigkdd_renamed,property,reviews,text,Q38,http://sigkdd#hasText,name,,top1,http://sigkdd#hasText,1,1
+sigkdd_renamed,property,reviews,text,Q38,http://sigkdd#hasText,examples,,top1,http://sigkdd#hasText,1,1
+sigkdd_renamed,property,reviews,text,Q38,http://sigkdd#hasText,profiles,string,top1,http://sigkdd#hasText,1,1
+sigkdd_renamed,property,reviews,text,Q38,http://sigkdd#hasText,both,string,top1,http://sigkdd#hasText,1,1

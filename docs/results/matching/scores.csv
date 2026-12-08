@@ -1,0 +1,17 @@
+dataset,kind,method,cases,correct,gold_in_top5
+cmt_structured,class,local_matcher,7,7,7
+cmt_structured,class,name,7,7,7
+cmt_structured,class,trigram,7,7,7
+cmt_structured,property,both,7,7,7
+cmt_structured,property,examples,7,7,7
+cmt_structured,property,name,7,7,7
+cmt_structured,property,profiles,7,7,7
+cmt_structured,property,trigram,7,7,7
+sigkdd_renamed,class,local_matcher,14,13,14
+sigkdd_renamed,class,name,14,14,14
+sigkdd_renamed,class,trigram,14,14,14
+sigkdd_renamed,property,both,9,9,9
+sigkdd_renamed,property,examples,9,9,9
+sigkdd_renamed,property,name,9,8,9
+sigkdd_renamed,property,profiles,9,8,9
+sigkdd_renamed,property,trigram,9,8,9
