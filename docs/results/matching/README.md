@@ -1,52 +1,70 @@
-# Offline matcher experiments
+﻿# Matcher experiments
 
-## Summary
+## 1. Do value examples and profiles improve schema matching?
 
-- **Value examples improved one of 16 column matches.** Across CMT and SIGKDD, column names alone ranked the correct ontology property first in 15/16 cases. Adding the coarse type from the column profile gave the same score. Adding example values raised it to 16/16 because the email addresses in SIGKDD’s `e_mails.value` identified the property `E-mail`.
-- **Names were enough to retrieve all 21 reference classes.** Both the trigram baseline and the name retriever ranked the correct class first for every evaluated table. The deterministic matcher chose direct reuse for 20/21 and proposed a subclass for `author_paper_students`.
-- **Starting from an empty ontology produced a readable Turtle graph for all four databases.** Generated class labels exactly matched 4/7 reference names in CMT and 8/14 in SIGKDD. For Northwind and Chinook, only structural checks were possible because the project has no reference ontology for either database.
+We ranked properties for the same 16 RODI column correspondences in CMT and SIGKDD. The schema baseline uses column and table names, ontology domains, and a SQL date-type signal. The other arms add value-format hints, coarse types from column profiles, or both. The candidate pool and tie-breaking are shared.
 
-These results cover simple, positive RODI correspondences and local deterministic methods. The Jev versus LLM comparison remains open.
+| Variant | CMT | SIGKDD | Total correct at rank 1 |
+| --- | ---: | ---: | ---: |
+| Column name only | 7/7 | 8/9 | 15/16 |
+| Schema baseline | 7/7 | 9/9 | 16/16 |
+| Schema + examples | 7/7 | 9/9 | 16/16 |
+| Schema + profile type | 7/7 | 9/9 | 16/16 |
+| Schema + both | 7/7 | 9/9 | 16/16 |
 
-## Reproducing the run
+**Conclusion.** The schema baseline already recovered SIGKDD's e_mails.value → E-mail. The additions yielded zero additional correct matches on this subset. The sample contains only simple positive matches and the profile arm tests coarse types, leaving the effect of richer statistics and harder cases open.
 
-Run `uv run python scripts/evaluate_matching.py` from the repository root with the four exports in `out/preprocessed/`. The script writes the predictions, score counts, empty-start statistics and four Turtle ontologies into this directory. The recorded run used RDFLib 7.6.0.
+## 2. Which schema signal accounts for the gain?
 
-## Reference cases and metrics
+We added table-name context, ontology domain similarity and the SQL date-type signal separately to column-name similarity. Table context alone scored **16/16**. Domain similarity and the date-type signal each scored **15/16**.
 
-The evaluation extracts unconditional single-table counts paired with a single RDF type, and single-column projections paired with a single literal predicate, from the two RODI scenarios. It deduplicates identical source–target pairs and retains query IDs in `predictions.csv`. The reference covers 21 tables and 16 columns. It excludes joins and filtered queries and contains only positive correspondences. Scores measure accuracy on this subset. They do not measure false positives on unmatched elements or end-to-end SPARQL answer equivalence.
+**Conclusion.** Table context accounts for the baseline gain on this set. It recovered SIGKDD's `e_mails.value → E-mail` using schema metadata. [Scores](scores.csv)
 
-## Matching against the supplied ontology
+## 3. How sensitive is the ranking to the number of examples?
 
-| Correct first choice | CMT | SIGKDD |
+We drew up to 1, 3 or 10 values per column from the existing exports, without replacement, using ten fixed seeds and nested samples. Every size scored **160/160** across the 16 columns and ten draws per column. The schema-only baseline also ranked all 16 correctly.
+
+**Conclusion.** Changing sample size or selection produced no rank-one changes in this run. The repeated draws cover the same columns and draw from the exported values, so they give no estimate of the benefit on harder columns or with fresh database samples. [Scores](scores.csv) · [Per-seed predictions](predictions.csv)
+
+## 4. Can a score margin prevent incorrect matches?
+
+We scored each column with the full candidate list and again with its reference property withheld. The ranker abstained when the gap between its first and second scores fell below a fixed threshold. Withholding one candidate is a synthetic stress test of candidate availability.
+
+| Input and minimum gap | Correct matches accepted with target available | Cases rejected with target withheld |
 | --- | ---: | ---: |
-| Class, name retriever | 7/7 | 14/14 |
-| Class, deterministic matcher accepting highly matching decisions | 7/7 | 13/14 |
-| Property, trigram baseline | 7/7 | 8/9 |
-| Property, name retriever | 7/7 | 8/9 |
-| Property, name + value examples | 7/7 | 9/9 |
-| Property, name + profile type | 7/7 | 8/9 |
-| Property, name + both | 7/7 | 9/9 |
+| Schema, 0.00 | 16/16 | 0/16 |
+| Schema, 0.05 | 16/16 | 9/16 |
+| Schema, 0.10 | 15/16 | 10/16 |
+| Schema + examples, 0.10 | 16/16 | 10/16 |
+| Schema + profile type, 0.10 | 15/16 | 10/16 |
+| Schema + both, 0.10 | 16/16 | 10/16 |
 
-The trigram baseline adapts the character n-gram comparison investigated by Parciak et al. to a top-one ranking using Jaccard similarity between sets of lowercase character trigrams. The local matcher uses the project's deterministic adaptation of Xiao et al.'s retrieve-then-match pipeline. Its score counts only direct reuse of the reference class. For SIGKDD's `author_paper_students` it selected the moderate-match branch. [Parciak et al.](https://www.vldb.org/workshops/2024/proceedings/TaDA/TaDA.8.pdf) · [Xiao et al.](https://doi.org/10.24963/ijcai.2025/525)
+**What happened.** The schema-only variant ranked `E-mail` first for `e_mails.value`. It abstained because the lead over the second candidate was 0.082 and acceptance required at least 0.10. Adding example email addresses widened the lead enough to accept the same correct property.
 
-The property experiment ranks all named datatype properties plus the standard label and comment properties. The baseline uses only the column name. The examples variant detects consistent email, URL, date or number formats across the available nonempty examples. The profile variant reads the type-specific statistics block for columns with observed values and infers text, number or date. Each matching hint adds 0.25 to the lexical similarity score. Candidate hints come from property names and RDF ranges. The combined variant uses the union of hints. Ties are resolved by ascending IRI. Profile tags are a coarse summary of type information. The experiment does not test the independent value of cardinalities, frequency distributions or adding SQL types to the baseline.
+**Conclusion.** Examples helped accept one correct match. In the separate test where we removed the correct property, the schema-only and examples variants each accepted a wrong substitute in 6 of 16 cases at the same threshold. The examples therefore left the error count unchanged in that simulated missing-target test. [Per-case decisions at all three thresholds](rejection.csv)
 
-One column explains the entire difference. For SIGKDD Q23, the name `value` in `e_mails` was ranked against the candidate properties without using the table name. Its examples identify email addresses and move `E-mail` to first place. A string profile alone leaves `City_of_conference` first. The format rules are hand-coded and the sample is small, so this is a demonstration of the mechanism, not a held-out estimate of improvement.
+## 5. What can we generate from an empty ontology?
 
-## Empty ontology
+The deterministic namer and PK/FK-based construction produced four Turtle graphs. All passed round-trip parsing and FK target checks. Exact generated class labels matched 4/7 CMT references and 8/14 SIGKDD references.
 
-The script starts each graph empty, asks the deterministic namer for one class label per table, creates a datatype property for each non-FK column and creates an object property pointing to the referenced table for each FK column. Source-based IRIs keep entities distinct. The graph is serialized and parsed back, and the script checks triple equality and FK targets. This is a structural baseline for ontology bootstrapping. Join tables become classes. There is no instance mapping or semantic consistency reasoning.
+| Database and SQL table | Generated output | Semantic observation |
+| --- | --- | --- |
+| CMT · `Paper` | `Paper` with `title` and a `hasAuthor` link to `Person` | The title and author link fit the meaning of a paper. |
+| SIGKDD · `author_papers` | `AuthorPaper` with an `id` link to `Author` | The label suggests an author–paper association. The generated class only links to an author. |
+| Northwind · `order_details` | `OrderDetail` links to `Order` and `Product` and carries quantity, unit price, and discount | The attributes support modeling an order line as its own class. |
+| Chinook · `playlist_track` | `PlaylistTrack` links to `Playlist` and `Track` and has no literal attributes | A direct playlist-to-track relationship could express the same membership. |
 
-| Dataset | Classes | Object properties | Datatype properties | Duplicate class labels | Exact reference class labels |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| CMT | 32 | 52 | 33 | 0 | 4/7 |
-| SIGKDD | 58 | 64 | 29 | 0 | 8/14 |
-| Northwind | 14 | 13 | 79 | 0 | — |
-| Chinook | 11 | 11 | 53 | 0 | — |
+**Conclusion.** The generator creates structurally readable graphs. These examples show where the table-to-class rule fits the domain and where a generated label or modeling choice needs review. [Full review for all four databases](empty_review.md)
 
-Exact-label agreement compares generated labels with the local names of the RODI reference classes only after generation. It is sensitive to capitalization and underscores. Northwind and Chinook have no reference ontology in the checkout.
+## 6. Do the additions improve the original LLM4VKG query F1?
 
-## Scope of the run
+**Status: pending original pipeline runs.** Xiao et al. align generated vocabularies with LogMap and compare SQL answer sets against SPARQL answers from Ontop. The local experiments above measure component behavior. [LLM4VKG, Sections 5–6](https://ijcai.org/proceedings/2025/0525.pdf)
 
-All predictions are deterministic local results. No Jev or hosted LLM was invoked. Comparing those models requires an accessible model endpoint and a fixed model version for each arm. The published models and their full evaluation protocols were not reproduced.
+Run the original implementation on CMT and SIGKDD with four arms: unchanged baseline, examples only, profiles only, and both. Keep the upstream revision, model versions, retriever, prompt instructions, mapping patterns, dataset, and LogMap/Ontop settings fixed. Record them with the outputs. Change only the context supplied to the matcher and carry its decisions through mapping generation. Run the same full query suite against each aligned VKG. Compare paired per-query F1 and scenario mean F1 against the rerun baseline. Compare to the published values only after checking scenario and scoring parity.
+
+The checkout has local stand-ins and preprocessed inputs. The upstream baseline and modified Ontop runs still require the original runtime, model access and generated mappings. No query-F1 improvement has been measured.
+
+### Reproduce
+
+- Local results can be regenerated with `uv run python scripts/evaluate_matching.py`. See [scores](scores.csv), [predictions](predictions.csv), [rejection decisions](rejection.csv), and [empty-start checks](empty.csv).
+- Query scoring: run `uv run python scripts/score_rodi.py cmt_structured <answer-dir>` and repeat for `sigkdd_renamed`. Supply full dumps of query answers in `sql.json`, `baseline.json`, `examples.json`, `profiles.json`, and `both.json`. Each object maps every qpair stem to projected rows in query order, e.g. `{"Q01":[["774"]]}`. Normalize equivalent SQL/SPARQL literals consistently before export. An empty array means a successful query with zero rows. Resolve execution failures before scoring. The scorer removes duplicate rows, assigns F1 = 1 to two empty answer sets, and writes per-query F1 and paired deltas. Verify these conventions against the original evaluator before comparing absolute values to the publication.

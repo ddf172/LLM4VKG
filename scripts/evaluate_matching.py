@@ -4,11 +4,12 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from random import Random
 from urllib.parse import quote
 
 from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
 
-from run_components import Matcher, Namer, Retriever
+from run_components import Namer, Retriever
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/results/matching"
@@ -52,16 +53,8 @@ def references(scenario, namespace):
     return cases
 
 
-def trigram(left, right):
-    def grams(value):
-        value = value.casefold()
-        return {value[i:i + 3] for i in range(len(value) - 2)}
-    a, b = grams(left), grams(right)
-    return len(a & b) / len(a | b) if a or b else float(left.casefold() == right.casefold())
-
-
-def value_hints(profile):
-    values = [str(x).strip() for x in profile["examples"] if str(x).strip()]
+def value_hints(examples):
+    values = [str(x).strip() for x in examples if str(x).strip()]
     if not values:
         return set()
     rules = {"email": r"\S+@\S+\.\S+", "url": r"https?://\S+",
@@ -95,7 +88,7 @@ def target_hints(graph, uri):
     return tags
 
 
-def evaluate(dataset, data):
+def evaluate(dataset, data, rejection):
     scenario = DATA / dataset
     graph = Graph().parse(scenario / "ontology.ttl")
     namespace = Namespace(dict(graph.namespaces())[""])
@@ -104,38 +97,74 @@ def evaluate(dataset, data):
         "property": set(graph.subjects(RDF.type, OWL.DatatypeProperty)) | {RDFS.label, RDFS.comment},
     }
     rows = []
-    matcher = Matcher()
     for (kind, table, column, gold), queries in references(scenario, namespace).items():
         pool = sorted(str(x) for x in candidates[kind] if isinstance(x, URIRef))
         source = column or table
         profile = data["profiles"][table]["columns"][column] if column else None
-        variants = ["trigram", "name"]
+        sql_type = next((c["data_type"] for c in data["schema"][table]["columns"]
+                         if c["column_name"] == column), "") if column else ""
+        variants = ["name"]
         if profile:
-            variants += ["examples", "profiles", "both"]
-        for variant in variants:
+            variants += ["table_context", "ontology_domain", "sql_date_type",
+                         "schema", "examples", "profiles", "both"]
+        examples = profile["examples"] if profile else []
+        runs = [(variant, None, examples) for variant in variants]
+        if profile:
+            for seed in range(10):
+                samples = list(examples)
+                Random(seed).shuffle(samples)
+                for size in (1, 3, 10):
+                    runs.append((f"sample_{size}", seed, samples[:size]))
+        for variant, seed, samples in runs:
             hints = set()
-            if variant in ("examples", "both"):
-                hints |= value_hints(profile)
+            if variant in ("examples", "both") or seed is not None:
+                hints |= value_hints(samples)
             if variant in ("profiles", "both"):
                 hints |= profile_hints(profile)
             def score(uri):
-                if variant == "trigram":
-                    return trigram(source, local(uri))
-                return (RETRIEVER.similarity(source, local(uri))
-                        + 0.25 * len(hints & target_hints(graph, URIRef(uri))))
-            ranking = sorted(pool, key=lambda uri: (-score(uri), uri))
-            def record(method, decision, prediction):
-                rows.append(dict(dataset=dataset, kind=kind, table=table, column=column,
-                                 queries="|".join(queries), gold=gold, method=method,
-                                 hints="|".join(sorted(hints)), label=decision, prediction=prediction,
-                                 correct=int(prediction == gold), top5=int(gold in ranking[:5])))
-            record(variant, "top1", ranking[0])
-            if variant == "name" and kind == "class":
-                match = matcher.invoke(dict(source_concept=source,
-                                            target_concepts=[local(x) for x in ranking[:5]]))
-                accepted = next((x for x in ranking[:5] if local(x) == match["target_concept"]
-                                 and match["label"] == "highly matching"), "")
-                record("local_matcher", match["label"], accepted)
+                lexical = RETRIEVER.similarity(source, local(uri))
+                if variant == "name":
+                    return lexical
+                term = URIRef(uri)
+                context = RETRIEVER.similarity(f"{table} {source}", local(uri))
+                domain = max((RETRIEVER.similarity(table, local(x))
+                              for x in graph.objects(term, RDFS.domain)
+                              if isinstance(x, URIRef)), default=0)
+                hints_for_target = target_hints(graph, term)
+                type_match = ("date" in hints_for_target and
+                              sql_type.startswith(("date", "timestamp")))
+                if variant == "table_context":
+                    return lexical + 0.25 * context
+                if variant == "ontology_domain":
+                    return lexical + 0.25 * domain
+                if variant == "sql_date_type":
+                    return lexical + 0.25 * type_match
+                return (lexical + 0.25 * context + 0.25 * domain
+                        + 0.25 * type_match + 0.25 * len(hints & hints_for_target))
+            scores = {uri: score(uri) for uri in pool}
+            ranking = sorted(pool, key=lambda uri: (-scores[uri], uri))
+            if variant in ("schema", "examples", "profiles", "both"):
+                if gold not in scores:
+                    raise ValueError(f"{dataset}/{table}.{column}: target outside candidate pool")
+                for condition, options in (
+                    ("intact", ranking),
+                    ("target_withheld", [uri for uri in ranking if uri != gold]),
+                ):
+                    margin = scores[options[0]] - scores[options[1]]
+                    for threshold in (0.0, 0.05, 0.10):
+                        prediction = options[0] if margin >= threshold else ""
+                        rejection.append(dict(
+                            dataset=dataset, table=table, column=column, method=variant,
+                            condition=condition, threshold=threshold, margin=round(margin, 6),
+                            prediction=prediction, accepted=int(bool(prediction)),
+                            correct=int(prediction == (gold if condition == "intact" else "")),
+                        ))
+            rows.append(dict(
+                dataset=dataset, kind=kind, table=table, column=column,
+                queries="|".join(queries), gold=gold, method=variant, seed=seed,
+                hints="|".join(sorted(hints)), prediction=ranking[0],
+                correct=int(ranking[0] == gold), top5=int(gold in ranking[:5]),
+            ))
     return rows
 
 
@@ -174,14 +203,33 @@ def empty_ontology(dataset, data):
                        triples=len(graph))
 
 
+def describe_empty(dataset, data, names):
+    lines = [
+        f"## {dataset}", "",
+        f"[Generated Turtle](empty_{dataset}.ttl)", "",
+        "| SQL table | Generated class label | Literal properties | Object properties and target class |",
+        "| --- | --- | --- | --- |",
+    ]
+    for table, info in sorted(data["schema"].items()):
+        foreign = {fk["column_name"]: fk["foreign_table"] for fk in info["foreign_keys"]}
+        literals = [f"`{col['column_name']}`" for col in info["columns"]
+                    if col["column_name"] not in foreign]
+        links = [f"`{column}` → **{names[target]}** (`{target}`)"
+                 for column, target in foreign.items()]
+        lines.append(f"| `{table}` | **{names[table]}** | "
+                     f"{', '.join(literals) or '—'} | {', '.join(links) or '—'} |")
+    return "\n".join(lines)
+
+
 def main():
     OUT.mkdir(exist_ok=True, parents=True)
-    records, empty = [], []
+    records, empty, rejection, descriptions = [], [], [], []
     for dataset in ("cmt_structured", "sigkdd_renamed", "northwind", "chinook"):
         data = json.loads((ROOT / "out/preprocessed" / f"{dataset}.json").read_text(encoding="utf-8"))
         names, stats = empty_ontology(dataset, data)
+        descriptions.append(describe_empty(dataset, data, names))
         if (DATA / dataset).is_dir():
-            results = evaluate(dataset, data)
+            results = evaluate(dataset, data, rejection)
             records.extend(results)
             cases = [r for r in results if r["kind"] == "class" and r["method"] == "name"]
             stats["reference_classes"] = len(cases)
@@ -198,6 +246,20 @@ def main():
                for (d, k, m), rows in sorted(groups.items())]
     write_csv("scores.csv", summary)
     write_csv("empty.csv", empty)
+    write_csv("rejection.csv", rejection)
+    review_intro = (
+        "# Empty ontology semantic review\n\n"
+        "Each row shows the class created for a SQL table, including the class label, "
+        "literal properties and FK-derived relationships. Target tables appear in parentheses.\n\n"
+        "For each row, check whether the label describes the entity, whether a linking table "
+        "should be represented as a class or a relationship, and whether the property names "
+        "and relationship directions express the intended meaning. Review identifier columns "
+        "separately from descriptive attributes. The tables expose the generated decisions "
+        "for human review. They record no semantic verdict.\n\n"
+    )
+    (OUT / "empty_review.md").write_text(
+        review_intro + "\n\n".join(descriptions) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":
