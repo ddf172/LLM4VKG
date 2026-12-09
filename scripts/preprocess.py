@@ -1,4 +1,4 @@
-"""Restore a project dump and export its schema, statistics, and sample rows."""
+"""Restore a project dump and export its schema, statistics, and all rows."""
 
 import argparse
 from datetime import date
@@ -17,7 +17,7 @@ else:
     from postgres_data import CONNECTION, ROOT, SOURCES, restored_dataset, schema_name
 
 
-SAMPLE_SIZE = 10
+EXAMPLE_SIZE = 10
 TOP_VALUES = 5
 NUMERIC_TYPES = {'smallint', 'integer', 'bigint', 'numeric', 'real', 'double precision'}
 TEMPORAL_TYPES = {'date', 'timestamp without time zone', 'timestamp with time zone'}
@@ -64,9 +64,9 @@ def read_column_profile(connection, table, name, data_type, row_count):
         ''').format(column=column, table=table)
         frequencies = connection.execute(distribution).fetchall()
     examples = [value for value, _ in frequencies]
-    if len(examples) > SAMPLE_SIZE:
+    if len(examples) > EXAMPLE_SIZE:
         last = len(examples) - 1
-        examples = [examples[i * last // (SAMPLE_SIZE - 1)] for i in range(SAMPLE_SIZE)]
+        examples = [examples[i * last // (EXAMPLE_SIZE - 1)] for i in range(EXAMPLE_SIZE)]
     ranked = sorted(frequencies, key=lambda item: (-item[1], item[0]))[:TOP_VALUES]
 
     profile = {
@@ -136,14 +136,6 @@ def read_profiles(connection, namespace, table_info):
     for name, schema in table_info.items():
         table = sql.Identifier(namespace, name)
         row_count = connection.execute(sql.SQL('SELECT count(*) FROM {}').format(table)).fetchone()[0]
-        # Order by a row fingerprint for a repeatable sample spread through the table.
-        sample_query = sql.SQL('''
-            SELECT t.* FROM {} AS t
-            ORDER BY md5(to_jsonb(t)::text), to_jsonb(t)::text COLLATE "C"
-            LIMIT %s
-        ''').format(table)
-        with connection.cursor(row_factory=dict_row) as cursor:
-            sample_rows = cursor.execute(sample_query, (SAMPLE_SIZE,)).fetchall()
         profiles[name] = {
             'row_count': row_count,
             'columns': {
@@ -152,9 +144,20 @@ def read_profiles(connection, namespace, table_info):
                 )
                 for column in schema['columns']
             },
-            'sample_rows': sample_rows,
         }
     return profiles
+
+
+def read_data(connection, namespace, table_info):
+    data = {}
+    with connection.cursor(row_factory=dict_row) as cursor:
+        for name, schema in table_info.items():
+            query = sql.SQL('SELECT * FROM {}').format(sql.Identifier(namespace, name))
+            if schema['primary_keys']:
+                keys = sql.SQL(', ').join(map(sql.Identifier, schema['primary_keys']))
+                query += sql.SQL(' ORDER BY {}').format(keys)
+            data[name] = cursor.execute(query).fetchall()
+    return data
 
 
 def encode_value(value):
@@ -174,8 +177,9 @@ def export_dataset(admin, dataset, output_dir):
         if not table_info:
             raise RuntimeError(f'{dataset}: no tables found')
         profiles = read_profiles(connection, namespace, table_info)
+        data = read_data(connection, namespace, table_info)
 
-    payload = {'schema_name': namespace, 'schema': table_info, 'profiles': profiles}
+    payload = {'schema_name': namespace, 'schema': table_info, 'profiles': profiles, 'data': data}
     output_dir.mkdir(parents=True, exist_ok=True)
     output = output_dir / f'{dataset}.json'
     with TemporaryDirectory(dir=output_dir) as staging:
