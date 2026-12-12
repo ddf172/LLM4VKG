@@ -115,3 +115,7 @@ Po dodaniu statystyk liczba trafień wzrosła **z 66 do 90** w pierwotnej kolejn
 W CMT i Northwind statystyki pomogły w obu kolejnościach. W Chinook po przetasowaniu GPT wskazał brak dopasowania dla wszystkich 53 kolumn, nawet ze statystykami. Każdy wariant wykonaliśmy raz, więc trudno oddzielić wpływ kolejności od zmienności odpowiedzi modelu.
 
 [Wyniki sześciu wariantów](masked_metrics.csv) · [Odpowiedzi dla każdej kolumny](masked_predictions.csv) · [Uruchomienie](../README.md)
+
+## Wniosek ogólny
+
+**Przy oryginalnych nazwach tabel i kolumn dopasowanie badanych baz do ontologii wzorcowych było zbyt proste, żeby ocenić, czy nasze zmiany poprawiają skuteczność matchera LLM4VKG.** Baseline poprawnie rozwiązał wszystkie 140 przypadków, w których retriever zwrócił właściwą odpowiedź. Do porównania metod potrzebujemy trudniejszych przykładów, w których kilka pojęć z ontologii pasuje z nazwy, a dopiero dane lub powiązania między tabelami pozwalają wybrać właściwe.
