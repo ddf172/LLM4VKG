@@ -28,11 +28,10 @@ For each RODI scenario, retain the complete folder, including:
 | `ontology.owl` | Ontology in OWL/XML, preserved as a source. |
 | `queries/*.qpair` | Reference SQL-SPARQL query pairs. |
 
-The earlier CMT-only README identified its three source files with the
-[LLM4VKG `cmt_structured` scenario at commit f107bd9](https://github.com/HomuraT/LLM4VKG/tree/f107bd9b737aa37c69ad55c4b9f3435137122b32/datasets/rodi/cmt_structured).
-For the current collection, the [SHA-256 manifest](docs/results/files.csv) identifies local file versions;
-the download commit was not recorded. Additional scenarios are available in the
-[LLM4VKG datasets](https://github.com/HomuraT/LLM4VKG/tree/main/datasets/rodi).
+The SQL and SPARQL query pairs used in the [RODI benchmark](https://github.com/chrpin/rodi) are stored in two directories, each containing 29 `.qpair` files.
+
+- [`datasets/rodi/cmt_structured/queries/`](datasets/rodi/cmt_structured/queries/)
+- [`datasets/rodi/sigkdd_renamed/queries/`](datasets/rodi/sigkdd_renamed/queries/)
 
 ## Exploratory data analysis (EDA)
 
