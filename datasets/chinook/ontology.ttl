@@ -1,0 +1,489 @@
+@prefix : <http://example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/ontology> a owl:Ontology .
+
+:Album_AlbumId a owl:DatatypeProperty ;
+    rdfs:label "Album Id"@en,
+        "album identifier"@en ;
+    rdfs:comment "Primary key identifier for an album in the music catalogue."@en ;
+    rdfs:domain :Album ;
+    rdfs:range xsd:integer .
+
+:Album_Title a owl:DatatypeProperty ;
+    rdfs:label "Title"@en,
+        "album title"@en ;
+    rdfs:comment "The name of the music album."@en ;
+    rdfs:domain :Album ;
+    rdfs:range xsd:string .
+
+:Album_hasArtist a owl:ObjectProperty ;
+    rdfs:label "Album has Artist"@en,
+        "has artist"@en ;
+    rdfs:comment "Links an album to its performing or creating artist."@en ;
+    rdfs:domain :Album ;
+    rdfs:range :Artist .
+
+:Artist_ArtistId a owl:DatatypeProperty ;
+    rdfs:label "Artist ID"@en,
+        "Artist Id"@en ;
+    rdfs:domain :Artist ;
+    rdfs:range xsd:integer .
+
+:Artist_Name a owl:DatatypeProperty ;
+    rdfs:label "Artist Name"@en,
+        "Name"@en ;
+    rdfs:comment "Name of the artist or performer. Stores the human-readable artist name."@en ;
+    rdfs:domain :Artist ;
+    rdfs:range xsd:string .
+
+:Customer_Address a owl:DatatypeProperty ;
+    rdfs:label "Address"@en ;
+    rdfs:comment "Street address of the customer."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_City a owl:DatatypeProperty ;
+    rdfs:label "City"@en ;
+    rdfs:comment "City of the customer address."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_Company a owl:DatatypeProperty ;
+    rdfs:label "Company"@en ;
+    rdfs:comment "Company or organization associated with the customer. This field may be empty."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_Country a owl:DatatypeProperty ;
+    rdfs:label "Country"@en ;
+    rdfs:comment "Country of the customer address."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_CustomerId a owl:DatatypeProperty ;
+    rdfs:label "Customer ID"@en,
+        "Customer Id"@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:integer .
+
+:Customer_Email a owl:DatatypeProperty ;
+    rdfs:label "Email"@en ;
+    rdfs:comment "Customer email address. This is a required field."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_Fax a owl:DatatypeProperty ;
+    rdfs:label "Fax"@en ;
+    rdfs:comment "Customer fax number."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_FirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en ;
+    rdfs:comment "Customer’s first name. This is a required text field."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_LastName a owl:DatatypeProperty ;
+    rdfs:label "Last Name"@en ;
+    rdfs:comment "Customer’s last name. This is a required text field."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_Phone a owl:DatatypeProperty ;
+    rdfs:label "Phone"@en ;
+    rdfs:comment "Customer phone number."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_PostalCode a owl:DatatypeProperty ;
+    rdfs:label "Postal Code"@en ;
+    rdfs:comment "Postal or ZIP code of the customer address."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_State a owl:DatatypeProperty ;
+    rdfs:label "State"@en ;
+    rdfs:comment "State, province, or regional subdivision of the customer address."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:Customer_hasSupportRep a owl:ObjectProperty ;
+    rdfs:label "Customer has Support Rep"@en,
+        "Has Support Representative"@en ;
+    rdfs:comment "Indicates that a customer may be assigned to an employee who acts as their support representative."@en ;
+    rdfs:domain :Customer ;
+    rdfs:range :Employee .
+
+:Employee_Address a owl:DatatypeProperty ;
+    rdfs:label "Address"@en,
+        "street address"@en ;
+    rdfs:comment "The physical street address of the employee."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_BirthDate a owl:DatatypeProperty ;
+    rdfs:label "Birth Date"@en,
+        "birth date"@en ;
+    rdfs:comment "The date of birth of the employee."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:dateTime .
+
+:Employee_City a owl:DatatypeProperty ;
+    rdfs:label "City"@en,
+        "city"@en ;
+    rdfs:comment "The city component of the employee's address."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_Country a owl:DatatypeProperty ;
+    rdfs:label "Country"@en,
+        "country"@en ;
+    rdfs:comment "The country component of the employee's address."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_Email a owl:DatatypeProperty ;
+    rdfs:label "Email"@en,
+        "email address"@en ;
+    rdfs:comment "The electronic mail address for the employee."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_EmployeeId a owl:DatatypeProperty ;
+    rdfs:label "Employee Id"@en,
+        "employee identifier"@en ;
+    rdfs:comment "The unique numeric identifier for an employee record, serving as primary key."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:integer .
+
+:Employee_Fax a owl:DatatypeProperty ;
+    rdfs:label "Fax"@en,
+        "fax number"@en ;
+    rdfs:comment "The contact fax number for the employee."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_FirstName a owl:DatatypeProperty ;
+    rdfs:label "First Name"@en,
+        "first name"@en ;
+    rdfs:comment "The given name of the employee (required field)."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_HireDate a owl:DatatypeProperty ;
+    rdfs:label "Hire Date"@en,
+        "hire date"@en ;
+    rdfs:comment "The date when the employee was hired by the organization."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:dateTime .
+
+:Employee_LastName a owl:DatatypeProperty ;
+    rdfs:label "Last Name"@en,
+        "last name"@en ;
+    rdfs:comment "The family name or surname of the employee (required field)."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_Phone a owl:DatatypeProperty ;
+    rdfs:label "Phone"@en,
+        "phone number"@en ;
+    rdfs:comment "The contact telephone number for the employee."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_PostalCode a owl:DatatypeProperty ;
+    rdfs:label "Postal Code"@en,
+        "postal code"@en ;
+    rdfs:comment "The postal or ZIP code component of the employee's address."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_ReportsTo a owl:ObjectProperty ;
+    rdfs:label "Employee Reports To"@en,
+        "reports to"@en ;
+    rdfs:comment "The managerial relationship where an employee reports to another employee (self-referential)."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range :Employee .
+
+:Employee_State a owl:DatatypeProperty ;
+    rdfs:label "State"@en,
+        "state/province"@en ;
+    rdfs:comment "The state or provincial component of the employee's address."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Employee_Title a owl:DatatypeProperty ;
+    rdfs:label "Title"@en,
+        "job title"@en ;
+    rdfs:comment "The official designation or role of the employee within the organization."@en ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:Genre_GenreId a owl:DatatypeProperty ;
+    rdfs:label "Genre Id"@en,
+        "Genre Identifier"@en ;
+    rdfs:comment "A unique identifier for a music genre."@en ;
+    rdfs:domain :Genre ;
+    rdfs:range xsd:integer .
+
+:Genre_Name a owl:DatatypeProperty ;
+    rdfs:label "Genre Name"@en,
+        "Name"@en ;
+    rdfs:comment "The name or title of a music genre."@en ;
+    rdfs:domain :Genre ;
+    rdfs:range xsd:string .
+
+:InvoiceLine_InvoiceLineId a owl:DatatypeProperty ;
+    rdfs:label "Invoice Line Id"@en,
+        "Invoice line identifier"@en ;
+    rdfs:comment "Primary key uniquely identifying an invoice line item."@en ;
+    rdfs:domain :InvoiceLine ;
+    rdfs:range xsd:integer .
+
+:InvoiceLine_Quantity a owl:DatatypeProperty ;
+    rdfs:label "Quantity"@en,
+        "quantity"@en ;
+    rdfs:comment "The number of units purchased in this line item."@en ;
+    rdfs:domain :InvoiceLine ;
+    rdfs:range xsd:integer .
+
+:InvoiceLine_UnitPrice a owl:DatatypeProperty ;
+    rdfs:label "Unit Price"@en,
+        "unit price"@en ;
+    rdfs:comment "The price per unit of the track at the time of purchase."@en ;
+    rdfs:domain :InvoiceLine ;
+    rdfs:range xsd:decimal .
+
+:InvoiceLine_hasInvoice a owl:ObjectProperty ;
+    rdfs:label "Invoice Line has Invoice"@en,
+        "has invoice"@en ;
+    rdfs:comment "Links an invoice line item to its containing invoice."@en ;
+    rdfs:domain :InvoiceLine ;
+    rdfs:range :Invoice .
+
+:InvoiceLine_hasTrack a owl:ObjectProperty ;
+    rdfs:label "Invoice Line has Track"@en,
+        "has track"@en ;
+    rdfs:comment "Links an invoice line item to the purchased track."@en ;
+    rdfs:domain :InvoiceLine ;
+    rdfs:range :Track .
+
+:Invoice_BillingAddress a owl:DatatypeProperty ;
+    rdfs:label "Billing Address"@en,
+        "billing address"@en ;
+    rdfs:comment "The street address used for billing purposes."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:string .
+
+:Invoice_BillingCity a owl:DatatypeProperty ;
+    rdfs:label "Billing City"@en,
+        "billing city"@en ;
+    rdfs:comment "The city used for billing purposes."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:string .
+
+:Invoice_BillingCountry a owl:DatatypeProperty ;
+    rdfs:label "Billing Country"@en,
+        "billing country"@en ;
+    rdfs:comment "The country used for billing purposes."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:string .
+
+:Invoice_BillingPostalCode a owl:DatatypeProperty ;
+    rdfs:label "Billing Postal Code"@en,
+        "billing postal code"@en ;
+    rdfs:comment "The postal or ZIP code used for billing purposes."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:string .
+
+:Invoice_BillingState a owl:DatatypeProperty ;
+    rdfs:label "Billing State"@en,
+        "billing state"@en ;
+    rdfs:comment "The state or province used for billing purposes."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:string .
+
+:Invoice_InvoiceDate a owl:DatatypeProperty ;
+    rdfs:label "Invoice Date"@en,
+        "invoice date"@en ;
+    rdfs:comment "The date and time when the invoice was created."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:dateTime .
+
+:Invoice_InvoiceId a owl:DatatypeProperty ;
+    rdfs:label "Invoice Id"@en,
+        "invoice identifier"@en ;
+    rdfs:comment "The unique numeric identifier for an invoice."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:integer .
+
+:Invoice_Total a owl:DatatypeProperty ;
+    rdfs:label "Total"@en,
+        "total amount"@en ;
+    rdfs:comment "The total monetary amount of the invoice."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:decimal .
+
+:Invoice_hasCustomer a owl:ObjectProperty ;
+    rdfs:label "Invoice has Customer"@en,
+        "has customer"@en ;
+    rdfs:comment "Links an invoice to the customer who made the purchase."@en ;
+    rdfs:domain :Invoice ;
+    rdfs:range :Customer .
+
+:MediaType_MediaTypeId a owl:DatatypeProperty ;
+    rdfs:label "Media Type ID"@en,
+        "Media Type Id"@en ;
+    rdfs:domain :MediaType ;
+    rdfs:range xsd:integer .
+
+:MediaType_Name a owl:DatatypeProperty ;
+    rdfs:label "Media Type Name"@en,
+        "Name"@en ;
+    rdfs:comment "Name or description of the media type, describing the audio format, encoding type, or protected media format."@en ;
+    rdfs:domain :MediaType ;
+    rdfs:range xsd:string .
+
+:PlaylistTrack_hasPlaylist a owl:ObjectProperty ;
+    rdfs:label "Playlist Track has Playlist"@en,
+        "has Playlist"@en ;
+    rdfs:comment "Indicates the playlist associated with this playlist-track relationship."@en ;
+    rdfs:domain :PlaylistTrack ;
+    rdfs:range :Playlist .
+
+:PlaylistTrack_hasTrack a owl:ObjectProperty ;
+    rdfs:label "Playlist Track has Track"@en,
+        "has Track"@en ;
+    rdfs:comment "Indicates the track associated with this playlist-track relationship."@en ;
+    rdfs:domain :PlaylistTrack ;
+    rdfs:range :Track .
+
+:Playlist_Name a owl:DatatypeProperty ;
+    rdfs:label "Name"@en,
+        "playlist name"@en ;
+    rdfs:comment "The name given to identify the playlist."@en ;
+    rdfs:domain :Playlist ;
+    rdfs:range xsd:string .
+
+:Playlist_PlaylistId a owl:DatatypeProperty ;
+    rdfs:label "Playlist Id"@en,
+        "playlist identifier"@en ;
+    rdfs:comment "The unique numeric identifier for a playlist."@en ;
+    rdfs:domain :Playlist ;
+    rdfs:range xsd:integer .
+
+:Track_Bytes a owl:DatatypeProperty ;
+    rdfs:label "Bytes"@en,
+        "file size"@en ;
+    rdfs:comment "The size of the track's media file in bytes, when available."@en ;
+    rdfs:domain :Track ;
+    rdfs:range xsd:integer .
+
+:Track_Composer a owl:DatatypeProperty ;
+    rdfs:label "Composer"@en,
+        "composer"@en ;
+    rdfs:comment "The composer(s) of the music track, when known."@en ;
+    rdfs:domain :Track ;
+    rdfs:range xsd:string .
+
+:Track_Milliseconds a owl:DatatypeProperty ;
+    rdfs:label "Milliseconds"@en,
+        "duration (ms)"@en ;
+    rdfs:comment "The duration of the track in milliseconds."@en ;
+    rdfs:domain :Track ;
+    rdfs:range xsd:integer .
+
+:Track_Name a owl:DatatypeProperty ;
+    rdfs:label "Name"@en,
+        "track name"@en ;
+    rdfs:comment "The title or name of the music track."@en ;
+    rdfs:domain :Track ;
+    rdfs:range xsd:string .
+
+:Track_TrackId a owl:DatatypeProperty ;
+    rdfs:label "Track Id"@en,
+        "track identifier"@en ;
+    rdfs:comment "The primary key identifier for a music track."@en ;
+    rdfs:domain :Track ;
+    rdfs:range xsd:integer .
+
+:Track_UnitPrice a owl:DatatypeProperty ;
+    rdfs:label "Unit Price"@en,
+        "unit price"@en ;
+    rdfs:comment "The retail price of the track as a monetary amount."@en ;
+    rdfs:domain :Track ;
+    rdfs:range xsd:decimal .
+
+:Track_hasAlbum a owl:ObjectProperty ;
+    rdfs:label "Track has Album"@en,
+        "has album"@en ;
+    rdfs:comment "Links a track to its containing album, when available."@en ;
+    rdfs:domain :Track ;
+    rdfs:range :Album .
+
+:Track_hasGenre a owl:ObjectProperty ;
+    rdfs:label "Track has Genre"@en,
+        "has genre"@en ;
+    rdfs:comment "Links a track to its musical genre classification, when specified."@en ;
+    rdfs:domain :Track ;
+    rdfs:range :Genre .
+
+:Track_hasMediaType a owl:ObjectProperty ;
+    rdfs:label "Track has Media Type"@en,
+        "has media type"@en ;
+    rdfs:comment "Links a track to its technical media format (e.g. MP3, AAC)."@en ;
+    rdfs:domain :Track ;
+    rdfs:range :MediaType .
+
+:PlaylistTrack a owl:Class ;
+    rdfs:label "Playlist Track"@en ;
+    rdfs:comment "Represents the association between a playlist and a track in a music catalog."@en .
+
+:Artist a owl:Class ;
+    rdfs:label "Artist"@en ;
+    rdfs:comment "Represents a musical artist or performer entity in the music catalogue."@en .
+
+:Genre a owl:Class ;
+    rdfs:label "Genre"@en,
+        "Music Genre"@en ;
+    rdfs:comment "A category or classification of music based on style, form, or content."@en .
+
+:MediaType a owl:Class ;
+    rdfs:label "Media Type"@en ;
+    rdfs:comment "Represents the media format or encoding types for tracks in the catalogue."@en .
+
+:Playlist a owl:Class ;
+    rdfs:label "Playlist"@en ;
+    rdfs:comment "A collection of tracks grouped together under a name."@en .
+
+:Album a owl:Class ;
+    rdfs:label "Album"@en,
+        "Music album"@en ;
+    rdfs:comment "A collection of musical tracks released as a single work."@en .
+
+:InvoiceLine a owl:Class ;
+    rdfs:label "Invoice Line"@en,
+        "Invoice line item"@en ;
+    rdfs:comment "An individual purchased item within an invoice, connecting an invoice to a track with quantity and price information."@en .
+
+:Invoice a owl:Class ;
+    rdfs:label "Invoice"@en ;
+    rdfs:comment "A document issued by a seller to a buyer indicating the products, quantities, and agreed prices for products or services provided."@en .
+
+:Track a owl:Class ;
+    rdfs:label "Music track"@en,
+        "Track"@en ;
+    rdfs:comment "An individual music recording in the catalog, with metadata about its content, format, and pricing."@en .
+
+:Customer a owl:Class ;
+    rdfs:label "Customer"@en ;
+    rdfs:comment "Represents a customer of the digital media store, storing personal, contact, and support information."@en .
+
+:Employee a owl:Class ;
+    rdfs:label "Employee"@en ;
+    rdfs:comment "A person employed by the organization, with personal details, job information, and organizational relationships."@en .
+

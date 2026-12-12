@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "41a161a13046a2c1ab010b8a8775a0fe076e0179dee035a2eee35dd5cde38ebf",
+  "usage": {
+    "input_tokens": 10817,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 77,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "pair1": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair2": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair3": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair4": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair5": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair6": {
+      "answer": "no",
+      "confidence": 9
+    }
+  }
+}

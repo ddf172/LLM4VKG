@@ -1,0 +1,226 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "107d150e934e0a1c688281ffcc1a15b7819d64234587eda4c2fae2a09f2938e2",
+  "usage": {
+    "input_tokens": 24680,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 594,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "pair1": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair2": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair3": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair4": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair5": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair6": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair7": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair8": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair9": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair10": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair11": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair12": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair13": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair14": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair15": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair16": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair17": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair18": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair19": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair20": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair21": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair22": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair23": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair24": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair25": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair26": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair27": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair28": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair29": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair30": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair31": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair32": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair33": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair34": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair35": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair36": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair37": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair38": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair39": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair40": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair41": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair42": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair43": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair44": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair45": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair46": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair47": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair48": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair49": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair50": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair51": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair52": {
+      "answer": "yes",
+      "confidence": 10
+    },
+    "pair53": {
+      "answer": "yes",
+      "confidence": 10
+    }
+  }
+}

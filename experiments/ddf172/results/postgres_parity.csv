@@ -1,0 +1,5 @@
+dataset,rows,tables,columns,identical_matcher_inputs,SE,SR,SRm,SH
+cmt_structured,5386,32,85,117,51,32,12,5
+sigkdd_renamed,6677,58,93,151,67,16,7,40
+chinook,15607,11,64,75,12,2,9,0
+northwind,3362,14,92,106,17,6,7,0

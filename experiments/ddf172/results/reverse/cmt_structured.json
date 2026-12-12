@@ -1,0 +1,121 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "352afab04b21681fcd5ec1f2d10bb7db1432e5796f4dfedb79b4f6b4a15d6ad6",
+  "usage": {
+    "input_tokens": 13515,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 443,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "Acceptance": [],
+    "Administrator": [],
+    "AssociatedChair": [],
+    "Author": [],
+    "AuthorNotReviewer": [],
+    "Bid": [],
+    "Chairman": [],
+    "Co-author": [],
+    "Conference": [
+      "s1"
+    ],
+    "ConferenceChair": [],
+    "ConferenceMember": [],
+    "Decision": [],
+    "Document": [
+      "s2"
+    ],
+    "ExternalReviewer": [],
+    "Meta-Review": [],
+    "Meta-Reviewer": [],
+    "Paper": [],
+    "PaperAbstract": [],
+    "PaperFullVersion": [],
+    "Person": [
+      "s3"
+    ],
+    "Preference": [],
+    "ProgramCommittee": [
+      "s4"
+    ],
+    "ProgramCommitteeChair": [
+      "s5"
+    ],
+    "ProgramCommitteeMember": [
+      "s6"
+    ],
+    "Rejection": [],
+    "Review": [
+      "s7"
+    ],
+    "Reviewer": [],
+    "SubjectArea": [],
+    "Thing": [],
+    "User": [],
+    "acceptPaper": [],
+    "acceptedBy": [],
+    "acceptsHardcopySubmissions": [],
+    "addProgramCommitteeMember": [],
+    "adjustBid": [],
+    "adjustedBy": [],
+    "assignExternalReviewer": [],
+    "assignReviewer": [],
+    "assignedByAdministrator": [],
+    "assignedByReviewer": [],
+    "assignedTo": [],
+    "co-writePaper": [],
+    "date": [
+      "s9"
+    ],
+    "detailsEnteredBy": [],
+    "email": [
+      "s12"
+    ],
+    "enableVirtualMeeting": [],
+    "endReview": [],
+    "enterConferenceDetails": [],
+    "enterReviewCriteria": [],
+    "finalizePaperAssignment": [],
+    "hardcopyMailingManifestsPrintedBy": [],
+    "hasAuthor": [],
+    "hasBeenAssigned": [],
+    "hasBid": [],
+    "hasCo-author": [],
+    "hasConferenceMember": [],
+    "hasConflictOfInterest": [],
+    "hasDecision": [],
+    "hasProgramCommitteeMember": [],
+    "hasSubjectArea": [],
+    "logoURL": [],
+    "markConflictOfInterest": [],
+    "maxPapers": [],
+    "memberOfConference": [],
+    "memberOfProgramCommittee": [],
+    "name": [],
+    "paperAssignmentFinalizedBy": [],
+    "paperAssignmentToolsRunBy": [],
+    "paperID": [],
+    "printHardcopyMailingManifests": [],
+    "readByMeta-Reviewer": [],
+    "readByReviewer": [],
+    "readPaper": [],
+    "rejectPaper": [],
+    "review": [],
+    "reviewCriteriaEnteredBy": [],
+    "reviewerBiddingStartedBy": [],
+    "reviewsPerPaper": [],
+    "runPaperAssignmentTools": [],
+    "siteURL": [
+      "s8"
+    ],
+    "startReviewerBidding": [],
+    "submitPaper": [],
+    "title": [],
+    "virtualMeetingEnabledBy": [],
+    "writePaper": [],
+    "writeReview": [],
+    "writtenBy": []
+  }
+}

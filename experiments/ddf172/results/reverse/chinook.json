@@ -1,0 +1,239 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "0dfb0364c51736e7a5f27a5e81344b3550814870777d7c514d8dab6d7dd9cd1f",
+  "usage": {
+    "input_tokens": 24092,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 616,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "Album": [
+      "s1"
+    ],
+    "Album_AlbumId": [
+      "s12"
+    ],
+    "Album_Title": [
+      "s13"
+    ],
+    "Album_hasArtist": [
+      "s2"
+    ],
+    "Artist": [
+      "s2"
+    ],
+    "Artist_ArtistId": [
+      "s14"
+    ],
+    "Artist_Name": [
+      "s15"
+    ],
+    "Customer": [
+      "s3"
+    ],
+    "Customer_Address": [
+      "s20"
+    ],
+    "Customer_City": [
+      "s21"
+    ],
+    "Customer_Company": [
+      "s19"
+    ],
+    "Customer_Country": [
+      "s23"
+    ],
+    "Customer_CustomerId": [
+      "s16"
+    ],
+    "Customer_Email": [
+      "s27"
+    ],
+    "Customer_Fax": [
+      "s26"
+    ],
+    "Customer_FirstName": [
+      "s17"
+    ],
+    "Customer_LastName": [
+      "s18"
+    ],
+    "Customer_Phone": [
+      "s25"
+    ],
+    "Customer_PostalCode": [
+      "s24"
+    ],
+    "Customer_State": [
+      "s22"
+    ],
+    "Customer_hasSupportRep": [
+      "s4"
+    ],
+    "Employee": [
+      "s4"
+    ],
+    "Employee_Address": [
+      "s34"
+    ],
+    "Employee_BirthDate": [
+      "s32"
+    ],
+    "Employee_City": [
+      "s35"
+    ],
+    "Employee_Country": [
+      "s37"
+    ],
+    "Employee_Email": [
+      "s41"
+    ],
+    "Employee_EmployeeId": [
+      "s28"
+    ],
+    "Employee_Fax": [
+      "s40"
+    ],
+    "Employee_FirstName": [
+      "s30"
+    ],
+    "Employee_HireDate": [
+      "s33"
+    ],
+    "Employee_LastName": [
+      "s29"
+    ],
+    "Employee_Phone": [
+      "s39"
+    ],
+    "Employee_PostalCode": [
+      "s38"
+    ],
+    "Employee_ReportsTo": [
+      "s4"
+    ],
+    "Employee_State": [
+      "s36"
+    ],
+    "Employee_Title": [
+      "s31"
+    ],
+    "Genre": [
+      "s5"
+    ],
+    "Genre_GenreId": [
+      "s42"
+    ],
+    "Genre_Name": [
+      "s43"
+    ],
+    "Invoice": [
+      "s6"
+    ],
+    "InvoiceLine": [
+      "s7"
+    ],
+    "InvoiceLine_InvoiceLineId": [
+      "s52"
+    ],
+    "InvoiceLine_Quantity": [
+      "s54"
+    ],
+    "InvoiceLine_UnitPrice": [
+      "s53"
+    ],
+    "InvoiceLine_hasInvoice": [
+      "s6"
+    ],
+    "InvoiceLine_hasTrack": [
+      "s11"
+    ],
+    "Invoice_BillingAddress": [
+      "s46"
+    ],
+    "Invoice_BillingCity": [
+      "s47"
+    ],
+    "Invoice_BillingCountry": [
+      "s49"
+    ],
+    "Invoice_BillingPostalCode": [
+      "s50"
+    ],
+    "Invoice_BillingState": [
+      "s48"
+    ],
+    "Invoice_InvoiceDate": [
+      "s45"
+    ],
+    "Invoice_InvoiceId": [
+      "s44"
+    ],
+    "Invoice_Total": [
+      "s51"
+    ],
+    "Invoice_hasCustomer": [
+      "s3"
+    ],
+    "MediaType": [
+      "s8"
+    ],
+    "MediaType_MediaTypeId": [
+      "s55"
+    ],
+    "MediaType_Name": [
+      "s56"
+    ],
+    "Playlist": [
+      "s9"
+    ],
+    "PlaylistTrack": [
+      "s10"
+    ],
+    "PlaylistTrack_hasPlaylist": [
+      "s9"
+    ],
+    "PlaylistTrack_hasTrack": [
+      "s11"
+    ],
+    "Playlist_Name": [
+      "s58"
+    ],
+    "Playlist_PlaylistId": [
+      "s57"
+    ],
+    "Track": [
+      "s11"
+    ],
+    "Track_Bytes": [
+      "s63"
+    ],
+    "Track_Composer": [
+      "s61"
+    ],
+    "Track_Milliseconds": [
+      "s62"
+    ],
+    "Track_Name": [
+      "s60"
+    ],
+    "Track_TrackId": [
+      "s59"
+    ],
+    "Track_UnitPrice": [
+      "s64"
+    ],
+    "Track_hasAlbum": [
+      "s1"
+    ],
+    "Track_hasGenre": [
+      "s5"
+    ],
+    "Track_hasMediaType": [
+      "s8"
+    ]
+  }
+}

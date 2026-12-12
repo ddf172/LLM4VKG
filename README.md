@@ -2,9 +2,9 @@
 
 This project explores improvements to matching relational database schemas with ontology concepts using LLM4VKG.
 
-We investigate value examples and column profiles for database-to-ontology matching.
-Planned experiments include Jev vs LLMs, adapting methods from the literature, and
-starting from an empty ontology. EDA prepares the data; it does not measure model quality yet.
+## Experiment results
+
+[CodeSencor](experiments/CodeSencor/results/README.md) · [ddf172](experiments/ddf172/results/README.md) · [PiotrFoltyniewicz](experiments/PiotrFoltyniewicz/results/README.md)
 
 ## Data acquisition
 
@@ -33,6 +33,9 @@ The SQL and SPARQL query pairs used in the [RODI benchmark](https://github.com/c
 - [`datasets/rodi/cmt_structured/queries/`](datasets/rodi/cmt_structured/queries/)
 - [`datasets/rodi/sigkdd_renamed/queries/`](datasets/rodi/sigkdd_renamed/queries/)
 
+- [Northwind](datasets/northwind/ontology.ttl) — [Ontop](https://github.com/ontop/ontop/blob/efeac43a26e834727a23d771a77f304c5a8d08db/test/docker-tests/src/test/resources/mysql/northwind/northwind.owl), converted to Turtle. [Apache 2.0](datasets/northwind/ONTOP-LICENSE.txt).
+- [Chinook](datasets/chinook/ontology.ttl) — subset of [RIGOR](https://github.com/NadeenAhmad/RIGOR/blob/88c582081e882b206297413c921d0f886dff6cec/output/generated_ontologies/rigor_chinook_deepseek_ontology.owl). [MIT](datasets/chinook/RIGOR-LICENSE.txt).
+
 ## Exploratory data analysis (EDA)
 
 - [Notebook](docs/EDA.ipynb): code, results, and findings in English.
@@ -54,7 +57,7 @@ EDA runs on a CPU without GPU or LLM API calls. Missing values and empty tables 
 The ontology graph statistics do not describe a materialized VKG. Reproducing the
 paper's evaluation additionally requires scenario configuration and mappings, and
 executing SPARQL through a VKG to compare its answers with the reference SQL results.
-Chinook and Northwind have no reference ontology or SQL-SPARQL pairs in this project.
+Chinook and Northwind have no reference SQL-SPARQL query pairs in this project.
 
 ### Setup (Linux / WSL)
 

@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "0dac652aaa75fc54c7803c43005d3b01f9c3367cfeb22d9057801f3e4c2fa048",
+  "usage": {
+    "input_tokens": 19982,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 554,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q2": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q3": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q4": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q5": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q6": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q7": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q8": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q9": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q10": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q11": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q12": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q13": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q14": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q15": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q16": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q17": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q18": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q19": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q20": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q21": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q22": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q23": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q24": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q25": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q26": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q27": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q28": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q29": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q30": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q31": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q32": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q33": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q34": {
+      "target_concept": null,
+      "label": "mismatched"
+    }
+  }
+}

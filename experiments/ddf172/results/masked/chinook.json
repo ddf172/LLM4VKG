@@ -1,0 +1,226 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "ddc580ed91f4211082278facdf46a0be48b064950c0bafb59b4e2c0461b32a38",
+  "usage": {
+    "input_tokens": 29410,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 981,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": "Album_AlbumId",
+      "label": "moderately matching"
+    },
+    "q2": {
+      "target_concept": "Album_Title",
+      "label": "moderately matching"
+    },
+    "q3": {
+      "target_concept": "Artist_ArtistId",
+      "label": "moderately matching"
+    },
+    "q4": {
+      "target_concept": "Artist_Name",
+      "label": "moderately matching"
+    },
+    "q5": {
+      "target_concept": "Customer_CustomerId",
+      "label": "moderately matching"
+    },
+    "q6": {
+      "target_concept": "Customer_FirstName",
+      "label": "moderately matching"
+    },
+    "q7": {
+      "target_concept": "Customer_LastName",
+      "label": "moderately matching"
+    },
+    "q8": {
+      "target_concept": "Customer_Address",
+      "label": "moderately matching"
+    },
+    "q9": {
+      "target_concept": "Customer_City",
+      "label": "moderately matching"
+    },
+    "q10": {
+      "target_concept": "Customer_State",
+      "label": "moderately matching"
+    },
+    "q11": {
+      "target_concept": "Customer_Country",
+      "label": "moderately matching"
+    },
+    "q12": {
+      "target_concept": "Customer_PostalCode",
+      "label": "moderately matching"
+    },
+    "q13": {
+      "target_concept": "Customer_Phone",
+      "label": "moderately matching"
+    },
+    "q14": {
+      "target_concept": "Customer_Fax",
+      "label": "moderately matching"
+    },
+    "q15": {
+      "target_concept": "Customer_Email",
+      "label": "moderately matching"
+    },
+    "q16": {
+      "target_concept": "Customer_Company",
+      "label": "moderately matching"
+    },
+    "q17": {
+      "target_concept": "Employee_EmployeeId",
+      "label": "moderately matching"
+    },
+    "q18": {
+      "target_concept": "Employee_LastName",
+      "label": "moderately matching"
+    },
+    "q19": {
+      "target_concept": "Employee_FirstName",
+      "label": "moderately matching"
+    },
+    "q20": {
+      "target_concept": "Employee_Title",
+      "label": "moderately matching"
+    },
+    "q21": {
+      "target_concept": "Employee_BirthDate",
+      "label": "moderately matching"
+    },
+    "q22": {
+      "target_concept": "Employee_HireDate",
+      "label": "moderately matching"
+    },
+    "q23": {
+      "target_concept": "Employee_Address",
+      "label": "moderately matching"
+    },
+    "q24": {
+      "target_concept": "Employee_City",
+      "label": "moderately matching"
+    },
+    "q25": {
+      "target_concept": "Employee_State",
+      "label": "moderately matching"
+    },
+    "q26": {
+      "target_concept": "Employee_Country",
+      "label": "moderately matching"
+    },
+    "q27": {
+      "target_concept": "Employee_PostalCode",
+      "label": "moderately matching"
+    },
+    "q28": {
+      "target_concept": "Employee_Phone",
+      "label": "moderately matching"
+    },
+    "q29": {
+      "target_concept": "Employee_Fax",
+      "label": "moderately matching"
+    },
+    "q30": {
+      "target_concept": "Employee_Email",
+      "label": "moderately matching"
+    },
+    "q31": {
+      "target_concept": "Genre_GenreId",
+      "label": "moderately matching"
+    },
+    "q32": {
+      "target_concept": "Genre_Name",
+      "label": "moderately matching"
+    },
+    "q33": {
+      "target_concept": "Invoice_InvoiceId",
+      "label": "moderately matching"
+    },
+    "q34": {
+      "target_concept": "Invoice_InvoiceDate",
+      "label": "moderately matching"
+    },
+    "q35": {
+      "target_concept": "Invoice_BillingAddress",
+      "label": "moderately matching"
+    },
+    "q36": {
+      "target_concept": "Invoice_BillingCity",
+      "label": "moderately matching"
+    },
+    "q37": {
+      "target_concept": "Invoice_BillingState",
+      "label": "moderately matching"
+    },
+    "q38": {
+      "target_concept": "Invoice_BillingCountry",
+      "label": "moderately matching"
+    },
+    "q39": {
+      "target_concept": "Invoice_BillingPostalCode",
+      "label": "moderately matching"
+    },
+    "q40": {
+      "target_concept": "Invoice_Total",
+      "label": "moderately matching"
+    },
+    "q41": {
+      "target_concept": "InvoiceLine_InvoiceLineId",
+      "label": "moderately matching"
+    },
+    "q42": {
+      "target_concept": "InvoiceLine_UnitPrice",
+      "label": "moderately matching"
+    },
+    "q43": {
+      "target_concept": "InvoiceLine_Quantity",
+      "label": "moderately matching"
+    },
+    "q44": {
+      "target_concept": "MediaType_MediaTypeId",
+      "label": "moderately matching"
+    },
+    "q45": {
+      "target_concept": "MediaType_Name",
+      "label": "moderately matching"
+    },
+    "q46": {
+      "target_concept": "Playlist_PlaylistId",
+      "label": "moderately matching"
+    },
+    "q47": {
+      "target_concept": "Playlist_Name",
+      "label": "moderately matching"
+    },
+    "q48": {
+      "target_concept": "Track_TrackId",
+      "label": "moderately matching"
+    },
+    "q49": {
+      "target_concept": "Track_Name",
+      "label": "moderately matching"
+    },
+    "q50": {
+      "target_concept": "Track_Composer",
+      "label": "moderately matching"
+    },
+    "q51": {
+      "target_concept": "Track_Bytes",
+      "label": "moderately matching"
+    },
+    "q52": {
+      "target_concept": "Track_Milliseconds",
+      "label": "moderately matching"
+    },
+    "q53": {
+      "target_concept": "Track_UnitPrice",
+      "label": "moderately matching"
+    }
+  }
+}

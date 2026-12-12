@@ -1,0 +1,153 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "34ca3a36bb3cd255620789b9250842dd9f87e612c52c36b0545c2aa4afb7eef7",
+  "usage": {
+    "input_tokens": 15416,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 507,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "Abstract": [
+      "s1"
+    ],
+    "Author": [
+      "s3"
+    ],
+    "Author_of_paper": [
+      "s3",
+      "s7"
+    ],
+    "Author_of_paper_student": [
+      "s2"
+    ],
+    "Award": [],
+    "Best_Applications_Paper_Award": [],
+    "Best_Paper_Awards_Committee": [],
+    "Best_Research_Paper_Award": [],
+    "Best_Student_Paper_Award": [],
+    "Best_Student_Paper_Supporter": [],
+    "Bronze_Supporter": [],
+    "City_of_conference": [
+      "s17"
+    ],
+    "Committee": [
+      "s11"
+    ],
+    "Conference": [
+      "s4"
+    ],
+    "Conference_hall": [],
+    "Currency": [],
+    "Date": [],
+    "Deadline": [],
+    "Deadline_Abstract_Submission": [],
+    "Deadline_Author_notification": [],
+    "Deadline_Paper_Submission": [],
+    "Document": [
+      "s5"
+    ],
+    "E-mail": [
+      "s19"
+    ],
+    "End_of_conference": [],
+    "Fee": [
+      "s12"
+    ],
+    "General_Chair": [],
+    "Gold_Supporter": [],
+    "Hotel": [],
+    "Invited_Speaker": [],
+    "Listener": [
+      "s6"
+    ],
+    "Main_office": [],
+    "Name": [
+      "s21"
+    ],
+    "Name_of_conference": [
+      "s18"
+    ],
+    "Name_of_sponsor": [],
+    "Nation": [],
+    "Organizator": [],
+    "Organizing_Committee": [
+      "s11"
+    ],
+    "Organizing_Committee_member": [],
+    "Paper": [
+      "s7"
+    ],
+    "Person": [
+      "s8"
+    ],
+    "Place": [],
+    "Platinum_Supporter": [],
+    "Price": [],
+    "Program_Chair": [
+      "s9"
+    ],
+    "Program_Committee": [
+      "s11"
+    ],
+    "Program_Committee_member": [
+      "s10"
+    ],
+    "Registration_Non-Member": [],
+    "Registration_SIGKDD_Member": [],
+    "Registration_SIGMOD_Member": [],
+    "Registration_Student": [],
+    "Registration_fee": [
+      "s12"
+    ],
+    "Review": [
+      "s13"
+    ],
+    "Silver_Supporter": [],
+    "Speaker": [],
+    "Sponzor": [],
+    "Sponzor_fee": [
+      "s14"
+    ],
+    "Start_of_conference": [
+      "s16"
+    ],
+    "Thing": [],
+    "Webmaster": [],
+    "award": [],
+    "awarded_by": [],
+    "can_stay_in": [],
+    "design": [],
+    "designed_by": [],
+    "hasCommittee": [],
+    "hasID": [],
+    "hasPostalCode": [],
+    "hasReview": [],
+    "hasStreet": [],
+    "hasText": [
+      "s23"
+    ],
+    "hasTitle": [
+      "s15",
+      "s20"
+    ],
+    "hold": [],
+    "holded_by": [],
+    "isCommitteeOf": [],
+    "isReviewOf": [],
+    "lat": [],
+    "long": [],
+    "notification_until": [],
+    "obtain": [],
+    "pay": [],
+    "payed_by": [],
+    "presentation": [],
+    "presentationed_by": [],
+    "search": [],
+    "searched_by": [],
+    "submit": [],
+    "submit_until": []
+  }
+}

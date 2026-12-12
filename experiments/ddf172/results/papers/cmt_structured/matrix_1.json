@@ -1,0 +1,105 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "51be55849fe7c31b3888993d1c811e50d9b751548efbc9c186f1d282c9a80208",
+  "usage": {
+    "input_tokens": 11687,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 432,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "Conference.siteURL": {
+      "acceptsHardcopySubmissions": "no",
+      "date": "no",
+      "email": "no",
+      "logoURL": "no",
+      "maxPapers": "no",
+      "name": "no",
+      "paperID": "no",
+      "review": "no",
+      "reviewsPerPaper": "no",
+      "siteURL": "yes",
+      "title": "no"
+    },
+    "Conference.date": {
+      "acceptsHardcopySubmissions": "no",
+      "date": "yes",
+      "email": "no",
+      "logoURL": "no",
+      "maxPapers": "no",
+      "name": "no",
+      "paperID": "no",
+      "review": "no",
+      "reviewsPerPaper": "no",
+      "siteURL": "no",
+      "title": "no"
+    },
+    "Conference.name": {
+      "acceptsHardcopySubmissions": "no",
+      "date": "no",
+      "email": "no",
+      "logoURL": "no",
+      "maxPapers": "no",
+      "name": "yes",
+      "paperID": "no",
+      "review": "no",
+      "reviewsPerPaper": "no",
+      "siteURL": "no",
+      "title": "no"
+    },
+    "Person.name": {
+      "acceptsHardcopySubmissions": "no",
+      "date": "no",
+      "email": "no",
+      "logoURL": "no",
+      "maxPapers": "no",
+      "name": "yes",
+      "paperID": "no",
+      "review": "no",
+      "reviewsPerPaper": "no",
+      "siteURL": "no",
+      "title": "no"
+    },
+    "Person.email": {
+      "acceptsHardcopySubmissions": "no",
+      "date": "no",
+      "email": "yes",
+      "logoURL": "no",
+      "maxPapers": "no",
+      "name": "no",
+      "paperID": "no",
+      "review": "no",
+      "reviewsPerPaper": "no",
+      "siteURL": "no",
+      "title": "no"
+    },
+    "ProgramCommittee.label": {
+      "acceptsHardcopySubmissions": "no",
+      "date": "no",
+      "email": "no",
+      "logoURL": "no",
+      "maxPapers": "no",
+      "name": "no",
+      "paperID": "no",
+      "review": "no",
+      "reviewsPerPaper": "no",
+      "siteURL": "no",
+      "title": "no"
+    },
+    "Review.comment": {
+      "acceptsHardcopySubmissions": "no",
+      "date": "no",
+      "email": "no",
+      "logoURL": "no",
+      "maxPapers": "no",
+      "name": "no",
+      "paperID": "no",
+      "review": "yes",
+      "reviewsPerPaper": "no",
+      "siteURL": "no",
+      "title": "no"
+    }
+  }
+}

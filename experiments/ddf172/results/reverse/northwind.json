@@ -1,0 +1,171 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "89837d25adaed88471ffed99040685e22bf60a19c2e1684ec2badc114b05747d",
+  "usage": {
+    "input_tokens": 18786,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 471,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "Category": [
+      "s1"
+    ],
+    "Company": [
+      "s2",
+      "s7",
+      "s8"
+    ],
+    "ContactInfo": [],
+    "ContactPerson": [],
+    "Customer": [
+      "s2"
+    ],
+    "Employee": [
+      "s3"
+    ],
+    "Location": [],
+    "Order": [
+      "s5"
+    ],
+    "OrderDetail": [
+      "s4"
+    ],
+    "Person": [],
+    "Product": [
+      "s6"
+    ],
+    "Shipper": [
+      "s7"
+    ],
+    "Supplier": [
+      "s8"
+    ],
+    "categoryDescription": [
+      "s11"
+    ],
+    "categoryID": [
+      "s9"
+    ],
+    "categoryName": [
+      "s10"
+    ],
+    "companyContactInfo": [],
+    "companyContactPerson": [],
+    "companyLocation": [],
+    "companyName": [
+      "s13",
+      "s40",
+      "s42"
+    ],
+    "contactInfoFax": [],
+    "contactInfoHomePage": [],
+    "contactInfoHomePhone": [],
+    "contactInfoPhone": [],
+    "customerID": [
+      "s12"
+    ],
+    "employeeHireDate": [
+      "s20"
+    ],
+    "employeeID": [
+      "s14"
+    ],
+    "employeeNotes": [
+      "s21"
+    ],
+    "employeeReportsTo": [],
+    "employeeSalary": [],
+    "locationAddress": [],
+    "locationCity": [],
+    "locationContainsCompany": [],
+    "locationCountry": [],
+    "locationPostalCode": [],
+    "locationRegion": [],
+    "orderByEmployee": [],
+    "orderDetailDiscount": [
+      "s24"
+    ],
+    "orderDetailQuantity": [
+      "s23"
+    ],
+    "orderDetailUnitPrice": [
+      "s22"
+    ],
+    "orderFreight": [
+      "s29"
+    ],
+    "orderHasOrderDetail": [],
+    "orderID": [
+      "s25"
+    ],
+    "orderOrderDate": [
+      "s26"
+    ],
+    "orderRequiredDate": [
+      "s27"
+    ],
+    "orderShipName": [
+      "s30"
+    ],
+    "orderShipToLocation": [],
+    "orderShippedBy": [],
+    "orderShippedDate": [
+      "s28"
+    ],
+    "orderToCustomer": [],
+    "orderedProduct": [],
+    "personBirthDate": [
+      "s19"
+    ],
+    "personContactInfo": [],
+    "personFirstName": [
+      "s16"
+    ],
+    "personLastName": [
+      "s15"
+    ],
+    "personLocation": [],
+    "personName": [],
+    "personTitleOfCourtesy": [
+      "s18"
+    ],
+    "personWorkTitle": [
+      "s17"
+    ],
+    "productCategory": [],
+    "productDiscontinued": [
+      "s38"
+    ],
+    "productID": [
+      "s31"
+    ],
+    "productName": [
+      "s32"
+    ],
+    "productQuantityPerUnit": [
+      "s33"
+    ],
+    "productReorderLevel": [
+      "s37"
+    ],
+    "productSuppliedBy": [],
+    "productUnitPrice": [
+      "s34"
+    ],
+    "productUnitsInStock": [
+      "s35"
+    ],
+    "productUnitsOnOrder": [
+      "s36"
+    ],
+    "shipperID": [
+      "s39"
+    ],
+    "supplierID": [
+      "s41"
+    ]
+  }
+}

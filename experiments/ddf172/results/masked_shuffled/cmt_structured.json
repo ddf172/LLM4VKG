@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "6b0e02701894eeacafb69a79212079b06cfe9c8387718427ae63c9b5d1bf0792",
+  "usage": {
+    "input_tokens": 11102,
+    "cached_input_tokens": 8576,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 123,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": "date",
+      "label": "highly matching"
+    },
+    "q2": {
+      "target_concept": "email",
+      "label": "highly matching"
+    },
+    "q3": {
+      "target_concept": "name",
+      "label": "highly matching"
+    },
+    "q4": {
+      "target_concept": "title",
+      "label": "highly matching"
+    },
+    "q5": {
+      "target_concept": "comment",
+      "label": "highly matching"
+    },
+    "q6": {
+      "target_concept": "siteURL",
+      "label": "highly matching"
+    },
+    "q7": {
+      "target_concept": "name",
+      "label": "moderately matching"
+    }
+  }
+}
