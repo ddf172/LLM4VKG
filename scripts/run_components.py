@@ -604,8 +604,12 @@ def _llm_json(text: str) -> dict:
     raise _LLMResponseError(f"LLM response is not JSON: {text[:200]!r}")
 
 
-def make_llm(api_base: str, api_key: str, model: str):
-    """OpenAI-compatible chat completions -> JSON dict (urllib only)."""
+def make_llm(api_base: str, api_key: str, model: str, usage_out=None):
+    """OpenAI-compatible chat completions -> JSON dict (urllib only).
+
+    usage_out: optional list; every parsed response's "usage" dict is
+    appended for token accounting (used by scripts/jev_benchmark.py).
+    """
 
     def llm(prompt: str) -> dict:
         last_err = None
@@ -631,6 +635,8 @@ def make_llm(api_base: str, api_key: str, model: str):
             try:
                 with urllib.request.urlopen(req, timeout=120) as resp:
                     data = json.loads(resp.read().decode())
+                if usage_out is not None:
+                    usage_out.append(data.get("usage") or {})
                 content = data["choices"][0]["message"].get("content")
                 return _llm_json((content or "").strip())
             except urllib.error.HTTPError as e:

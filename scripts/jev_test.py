@@ -3,15 +3,23 @@
 
 Issue #13 deliverable ("wykonac kilka testow"):
 
-  Part 1  golden smoke test. The authors' three example pairs from
+  Part 1  wiring check (offline). The both-flags composition (--jev
+          --llm): the matcher is Jev - the LLM never reaches it - and
+          the namer is LLM-driven. No network involved.
+
+  Part 2  golden smoke test. The authors' three example pairs from
           prompt::pair_prediction are the spec, plus hand-picked pairs
           across the repo's schemas and a fallback-path check. Each case
           asserts the exact expected label/target.
 
-  Part 2  comparative run. The sigkdd_renamed pipeline tables matched by
+  Part 3  comparative run. The sigkdd_renamed pipeline tables matched by
           both backends (deterministic heuristic vs Jev); agreement,
           latency and token usage go to
           docs/results/issue13-jev-comparison.csv.
+
+For the full LLM-pipeline vs Jev-pipeline benchmark (accuracy + speed,
+LLM-driven namer in both arms, real bge-m3 retriever) see
+scripts/jev_benchmark.py.
 
 Usage:
     # export TYPESAFE_API_KEY in your environment, then:
@@ -45,8 +53,41 @@ GOLDEN_CASES = [
 ]
 
 
+def part0_wiring() -> int:
+    """Offline check of the both-flags composition (--jev --llm):
+    matcher on Jev, namer LLM-driven. No network involved."""
+    print("[1/3] WIRING - both-flags composition (offline)")
+    print("-" * 70)
+    failures = 0
+    seen = []
+
+    def fake_llm(prompt):
+        seen.append(prompt)
+        return {"name": "LLM_NAMER_OK"}
+
+    # exactly how main() wires --jev --llm:
+    matcher = rc.JevMatcher(retriever=rc.Retriever())
+    namer = rc.Namer(llm=fake_llm)
+
+    ok = isinstance(matcher, rc.JevMatcher) and matcher._llm is None
+    failures += 0 if ok else 1
+    print(f"  {'PASS' if ok else 'FAIL'}  matcher is Jev; no LLM wired into it")
+
+    r = namer.invoke({"source_DB_concept": "student"})
+    ok = r == {"name": "LLM_NAMER_OK"} and len(seen) == 1
+    failures += 0 if ok else 1
+    print(f"  {'PASS' if ok else 'FAIL'}  namer is LLM-driven (got {r['name']!r})")
+
+    # and the --llm-only wiring still gives an LLM matcher:
+    m2 = rc.Matcher(retriever=rc.Retriever(), llm=fake_llm)
+    ok = m2._llm is fake_llm
+    failures += 0 if ok else 1
+    print(f"  {'PASS' if ok else 'FAIL'}  --llm-only wiring keeps LLM matcher")
+    return failures
+
+
 def part1_golden(jev: rc.JevMatcher) -> int:
-    print("[1/2] GOLDEN SMOKE TEST (authors' examples + hand-picked)")
+    print("[2/3] GOLDEN SMOKE TEST (authors' examples + hand-picked)")
     print("-" * 70)
     failures = 0
     for source, targets, exp_label, exp_target in GOLDEN_CASES:
@@ -76,7 +117,7 @@ def part1_golden(jev: rc.JevMatcher) -> int:
 
 def part2_compare(retriever: rc.Retriever, jev: rc.JevMatcher,
                   det: rc.Matcher, out_csv: str) -> None:
-    print("\n[2/2] COMPARATIVE RUN - deterministic heuristic vs Jev")
+    print("\n[3/3] COMPARATIVE RUN - deterministic heuristic vs Jev")
     print("-" * 70)
     rows = []
     latencies = []
@@ -137,7 +178,7 @@ def main() -> int:
     retriever = rc.Retriever()
     jev = rc.JevMatcher(retriever=retriever)
     det = rc.Matcher(retriever=retriever)
-    failures = part1_golden(jev)
+    failures = part0_wiring() + part1_golden(jev)
     out_csv = os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "docs", "results",
         "issue13-jev-comparison.csv")

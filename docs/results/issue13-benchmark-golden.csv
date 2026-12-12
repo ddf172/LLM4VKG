@@ -1,0 +1,8 @@
+source,candidates,expected_label,expected_target,llm_label,llm_target,llm_ms,llm_ok,jev_label,jev_target,jev_ms,jev_ok
+Person,Student|Teacher,mismatched,,moderately matching,Student,1429.6,False,mismatched,,361.5,True
+Student,Person|Teacher,moderately matching,Person,moderately matching,Person,2393.9,True,moderately matching,Person,276.5,True
+People,Person|Employee,highly matching,Person,highly matching,Person,1483.4,True,highly matching,Person,339.3,True
+table_person,Person|Document,highly matching,Person,highly matching,Person,1363.1,True,highly matching,Person,300.4,True
+e_mails,Person|Conference,mismatched,,mismatched,,993.0,True,mismatched,,355.4,True
+invoice_line,Artist|Genre,mismatched,,mismatched,,1448.9,True,mismatched,,274.9,True
+album,Album|Artist,highly matching,Album,highly matching,Album,956.7,True,highly matching,Album,486.5,True
