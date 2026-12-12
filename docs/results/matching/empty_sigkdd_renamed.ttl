@@ -1,0 +1,613 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:llm4vkg:sigkdd_renamed:property/abstracts/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/abstracts> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/abstracts/title> a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/abstracts> .
+
+<urn:llm4vkg:sigkdd_renamed:property/acm_sigkdds/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/acm_sigkdds> .
+
+<urn:llm4vkg:sigkdd_renamed:property/author_deadline_author_notificat/aid> a owl:ObjectProperty ;
+    rdfs:label "aid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/author_deadline_author_notificat> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/authors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/author_deadline_author_notificat/did> a owl:ObjectProperty ;
+    rdfs:label "did" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/author_deadline_author_notificat> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/deadline_author_notificats> .
+
+<urn:llm4vkg:sigkdd_renamed:property/author_paper_students/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/author_paper_students> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/authors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/author_papers/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/author_papers> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/authors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/authors/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/authors> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/speakers> .
+
+<urn:llm4vkg:sigkdd_renamed:property/award_author/author> a owl:ObjectProperty ;
+    rdfs:label "author" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/award_author> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/authors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/award_author/award> a owl:ObjectProperty ;
+    rdfs:label "award" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/award_author> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/awards> .
+
+<urn:llm4vkg:sigkdd_renamed:property/awards/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/awards> .
+
+<urn:llm4vkg:sigkdd_renamed:property/best_applications_paper_as/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/best_applications_paper_as> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/awards> .
+
+<urn:llm4vkg:sigkdd_renamed:property/best_paper_awards_committs/award> a owl:ObjectProperty ;
+    rdfs:label "award" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/best_paper_awards_committs> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/awards> .
+
+<urn:llm4vkg:sigkdd_renamed:property/best_paper_awards_committs/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/best_paper_awards_committs> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/committees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/best_research_paper_awards/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/best_research_paper_awards> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/awards> .
+
+<urn:llm4vkg:sigkdd_renamed:property/best_student_paper_awards/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/best_student_paper_awards> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/awards> .
+
+<urn:llm4vkg:sigkdd_renamed:property/best_student_paper_suppors/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/best_student_paper_suppors> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/bronze_supporters/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/bronze_supporters> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/committees/committee> a owl:ObjectProperty ;
+    rdfs:label "committee" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/committees> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/conferences> .
+
+<urn:llm4vkg:sigkdd_renamed:property/committees/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/committees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/committees/ref> a owl:ObjectProperty ;
+    rdfs:label "ref" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/committees> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/conferences> .
+
+<urn:llm4vkg:sigkdd_renamed:property/conference_halls/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/conference_halls> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/conferences/city_conference> a owl:DatatypeProperty ;
+    rdfs:label "city_conference" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/conferences> .
+
+<urn:llm4vkg:sigkdd_renamed:property/conferences/end_conference> a owl:DatatypeProperty ;
+    rdfs:label "end_conference" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/conferences> .
+
+<urn:llm4vkg:sigkdd_renamed:property/conferences/holded> a owl:ObjectProperty ;
+    rdfs:label "holded" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/conferences> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/acm_sigkdds> .
+
+<urn:llm4vkg:sigkdd_renamed:property/conferences/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/conferences> .
+
+<urn:llm4vkg:sigkdd_renamed:property/conferences/name_conference> a owl:DatatypeProperty ;
+    rdfs:label "name_conference" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/conferences> .
+
+<urn:llm4vkg:sigkdd_renamed:property/conferences/start_conference> a owl:DatatypeProperty ;
+    rdfs:label "start_conference" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/conferences> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadline_abstract_submiss/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadline_abstract_submiss> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/deadlines> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadline_author_notificats/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadline_author_notificats> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/deadlines> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadline_document/deadline> a owl:ObjectProperty ;
+    rdfs:label "deadline" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadline_document> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/deadlines> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadline_document/document> a owl:ObjectProperty ;
+    rdfs:label "document" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadline_document> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadline_paper_submissions/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadline_paper_submissions> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/deadlines> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadlines/date> a owl:DatatypeProperty ;
+    rdfs:label "date" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadlines> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadlines/designed> a owl:ObjectProperty ;
+    rdfs:label "designed" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadlines> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/acm_sigkdds> .
+
+<urn:llm4vkg:sigkdd_renamed:property/deadlines/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/deadlines> .
+
+<urn:llm4vkg:sigkdd_renamed:property/documents/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/e_mails/person> a owl:ObjectProperty ;
+    rdfs:label "person" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/e_mails> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/e_mails/value> a owl:DatatypeProperty ;
+    rdfs:label "value" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/e_mails> .
+
+<urn:llm4vkg:sigkdd_renamed:property/exhibitors/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/exhibitors> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/fees/currency> a owl:DatatypeProperty ;
+    rdfs:label "currency" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/fees/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/fees/price> a owl:DatatypeProperty ;
+    rdfs:label "price" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/general_chairs/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/general_chairs> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/organizators> .
+
+<urn:llm4vkg:sigkdd_renamed:property/gold_supporters/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/gold_supporters> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/hotels/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/hotels> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/invited_speakers/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/invited_speakers> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/speakers> .
+
+<urn:llm4vkg:sigkdd_renamed:property/listeners/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/listeners> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/main_offices/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/main_offices> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/organizators/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/organizators> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/organizing_committee_membs/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/organizing_committee_membs> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/organizators> .
+
+<urn:llm4vkg:sigkdd_renamed:property/organizing_committees/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/organizing_committees> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/committees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/paper_author/aid> a owl:ObjectProperty ;
+    rdfs:label "aid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/paper_author> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/authors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/paper_author/pid> a owl:ObjectProperty ;
+    rdfs:label "pid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/paper_author> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/papers> .
+
+<urn:llm4vkg:sigkdd_renamed:property/papers/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/papers> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/papers/title> a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/papers> .
+
+<urn:llm4vkg:sigkdd_renamed:property/persons/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/persons/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/persons/nation> a owl:DatatypeProperty ;
+    rdfs:label "nation" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/place_person/person> a owl:ObjectProperty ;
+    rdfs:label "person" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/place_person> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/place_person/place> a owl:ObjectProperty ;
+    rdfs:label "place" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/place_person> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/places/id> a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/places/lat> a owl:DatatypeProperty ;
+    rdfs:label "lat" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/places/long> a owl:DatatypeProperty ;
+    rdfs:label "long" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/places/postal_code> a owl:DatatypeProperty ;
+    rdfs:label "postal_code" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/places/street> a owl:DatatypeProperty ;
+    rdfs:label "street" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/places> .
+
+<urn:llm4vkg:sigkdd_renamed:property/platinum_supporters/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/platinum_supporters> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/program_chairs/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/program_chairs> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/organizators> .
+
+<urn:llm4vkg:sigkdd_renamed:property/program_committee_members/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/program_committee_members> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/organizators> .
+
+<urn:llm4vkg:sigkdd_renamed:property/program_committees/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/program_committees> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/committees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/program_committees/label> a owl:DatatypeProperty ;
+    rdfs:label "label" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/program_committees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/registration_fee_person/pid> a owl:ObjectProperty ;
+    rdfs:label "pid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/registration_fee_person> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/registration_fee_person/rid> a owl:ObjectProperty ;
+    rdfs:label "rid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/registration_fee_person> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/registration_fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/registration_fees/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/registration_fees> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/registration_non_members/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/registration_non_members> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/registration_fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/registration_sigkdd_members/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/registration_sigkdd_members> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/registration_fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/registration_sigmod_members/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/registration_sigmod_members> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/registration_fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/registration_students/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/registration_students> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/registration_fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/reviews/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/reviews> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/reviews/internal_id> a owl:DatatypeProperty ;
+    rdfs:label "internal_id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/reviews> .
+
+<urn:llm4vkg:sigkdd_renamed:property/reviews/ref> a owl:ObjectProperty ;
+    rdfs:label "ref" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/reviews> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/reviews/review> a owl:ObjectProperty ;
+    rdfs:label "review" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/reviews> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/reviews/text> a owl:DatatypeProperty ;
+    rdfs:label "text" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/reviews> .
+
+<urn:llm4vkg:sigkdd_renamed:property/silver_supporters/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/silver_supporters> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/speaker_document/did> a owl:ObjectProperty ;
+    rdfs:label "did" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/speaker_document> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/documents> .
+
+<urn:llm4vkg:sigkdd_renamed:property/speaker_document/sid> a owl:ObjectProperty ;
+    rdfs:label "sid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/speaker_document> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/speakers> .
+
+<urn:llm4vkg:sigkdd_renamed:property/speakers/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/speakers> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/sponzor_acm_sigkdd/aid> a owl:ObjectProperty ;
+    rdfs:label "aid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/sponzor_acm_sigkdd> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/acm_sigkdds> .
+
+<urn:llm4vkg:sigkdd_renamed:property/sponzor_acm_sigkdd/sid> a owl:ObjectProperty ;
+    rdfs:label "sid" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/sponzor_acm_sigkdd> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/sponzor_fees/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/sponzor_fees> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/fees> .
+
+<urn:llm4vkg:sigkdd_renamed:property/sponzors/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/sponzors> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/persons> .
+
+<urn:llm4vkg:sigkdd_renamed:property/sponzors/name_sponsor> a owl:DatatypeProperty ;
+    rdfs:label "name_sponsor" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/sponzors> .
+
+<urn:llm4vkg:sigkdd_renamed:property/webmasters/id> a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:domain <urn:llm4vkg:sigkdd_renamed:class/webmasters> ;
+    rdfs:range <urn:llm4vkg:sigkdd_renamed:class/organizators> .
+
+<urn:llm4vkg:sigkdd_renamed:class/author_paper_students> a owl:Class ;
+    rdfs:label "AuthorPaperStudent" .
+
+<urn:llm4vkg:sigkdd_renamed:class/author_papers> a owl:Class ;
+    rdfs:label "AuthorPaper" .
+
+<urn:llm4vkg:sigkdd_renamed:class/best_applications_paper_as> a owl:Class ;
+    rdfs:label "BestApplicationsPaperA" .
+
+<urn:llm4vkg:sigkdd_renamed:class/best_research_paper_awards> a owl:Class ;
+    rdfs:label "BestResearchPaperAward" .
+
+<urn:llm4vkg:sigkdd_renamed:class/best_student_paper_awards> a owl:Class ;
+    rdfs:label "BestStudentPaperAward" .
+
+<urn:llm4vkg:sigkdd_renamed:class/best_student_paper_suppors> a owl:Class ;
+    rdfs:label "BestStudentPaperSuppor" .
+
+<urn:llm4vkg:sigkdd_renamed:class/bronze_supporters> a owl:Class ;
+    rdfs:label "BronzeSupporter" .
+
+<urn:llm4vkg:sigkdd_renamed:class/conference_halls> a owl:Class ;
+    rdfs:label "ConferenceHall" .
+
+<urn:llm4vkg:sigkdd_renamed:class/deadline_abstract_submiss> a owl:Class ;
+    rdfs:label "DeadlineAbstractSubmiss" .
+
+<urn:llm4vkg:sigkdd_renamed:class/deadline_paper_submissions> a owl:Class ;
+    rdfs:label "DeadlinePaperSubmission" .
+
+<urn:llm4vkg:sigkdd_renamed:class/exhibitors> a owl:Class ;
+    rdfs:label "Exhibitor" .
+
+<urn:llm4vkg:sigkdd_renamed:class/general_chairs> a owl:Class ;
+    rdfs:label "GeneralChair" .
+
+<urn:llm4vkg:sigkdd_renamed:class/gold_supporters> a owl:Class ;
+    rdfs:label "GoldSupporter" .
+
+<urn:llm4vkg:sigkdd_renamed:class/hotels> a owl:Class ;
+    rdfs:label "Hotel" .
+
+<urn:llm4vkg:sigkdd_renamed:class/invited_speakers> a owl:Class ;
+    rdfs:label "InvitedSpeaker" .
+
+<urn:llm4vkg:sigkdd_renamed:class/listeners> a owl:Class ;
+    rdfs:label "Listener" .
+
+<urn:llm4vkg:sigkdd_renamed:class/main_offices> a owl:Class ;
+    rdfs:label "MainOffice" .
+
+<urn:llm4vkg:sigkdd_renamed:class/organizing_committee_membs> a owl:Class ;
+    rdfs:label "OrganizingCommitteeMemb" .
+
+<urn:llm4vkg:sigkdd_renamed:class/organizing_committees> a owl:Class ;
+    rdfs:label "OrganizingCommittee" .
+
+<urn:llm4vkg:sigkdd_renamed:class/platinum_supporters> a owl:Class ;
+    rdfs:label "PlatinumSupporter" .
+
+<urn:llm4vkg:sigkdd_renamed:class/program_chairs> a owl:Class ;
+    rdfs:label "ProgramChair" .
+
+<urn:llm4vkg:sigkdd_renamed:class/program_committee_members> a owl:Class ;
+    rdfs:label "ProgramCommitteeMember" .
+
+<urn:llm4vkg:sigkdd_renamed:class/registration_non_members> a owl:Class ;
+    rdfs:label "RegistrationNonMember" .
+
+<urn:llm4vkg:sigkdd_renamed:class/registration_sigkdd_members> a owl:Class ;
+    rdfs:label "RegistrationSigkddMember" .
+
+<urn:llm4vkg:sigkdd_renamed:class/registration_sigmod_members> a owl:Class ;
+    rdfs:label "RegistrationSigmodMember" .
+
+<urn:llm4vkg:sigkdd_renamed:class/registration_students> a owl:Class ;
+    rdfs:label "RegistrationStudent" .
+
+<urn:llm4vkg:sigkdd_renamed:class/silver_supporters> a owl:Class ;
+    rdfs:label "SilverSupporter" .
+
+<urn:llm4vkg:sigkdd_renamed:class/sponzor_fees> a owl:Class ;
+    rdfs:label "SponzorFee" .
+
+<urn:llm4vkg:sigkdd_renamed:class/webmasters> a owl:Class ;
+    rdfs:label "Webmaster" .
+
+<urn:llm4vkg:sigkdd_renamed:class/abstracts> a owl:Class ;
+    rdfs:label "Abstract" .
+
+<urn:llm4vkg:sigkdd_renamed:class/author_deadline_author_notificat> a owl:Class ;
+    rdfs:label "AuthorDeadlineAuthorNotificat" .
+
+<urn:llm4vkg:sigkdd_renamed:class/award_author> a owl:Class ;
+    rdfs:label "AwardAuthor" .
+
+<urn:llm4vkg:sigkdd_renamed:class/best_paper_awards_committs> a owl:Class ;
+    rdfs:label "BestPaperAwardsCommitt" .
+
+<urn:llm4vkg:sigkdd_renamed:class/deadline_author_notificats> a owl:Class ;
+    rdfs:label "DeadlineAuthorNotificat" .
+
+<urn:llm4vkg:sigkdd_renamed:class/deadline_document> a owl:Class ;
+    rdfs:label "DeadlineDocument" .
+
+<urn:llm4vkg:sigkdd_renamed:class/e_mails> a owl:Class ;
+    rdfs:label "Email" .
+
+<urn:llm4vkg:sigkdd_renamed:class/paper_author> a owl:Class ;
+    rdfs:label "PaperAuthor" .
+
+<urn:llm4vkg:sigkdd_renamed:class/place_person> a owl:Class ;
+    rdfs:label "PlacePerson" .
+
+<urn:llm4vkg:sigkdd_renamed:class/program_committees> a owl:Class ;
+    rdfs:label "ProgramCommittee" .
+
+<urn:llm4vkg:sigkdd_renamed:class/registration_fee_person> a owl:Class ;
+    rdfs:label "RegistrationFeePerson" .
+
+<urn:llm4vkg:sigkdd_renamed:class/speaker_document> a owl:Class ;
+    rdfs:label "SpeakerDocument" .
+
+<urn:llm4vkg:sigkdd_renamed:class/sponzor_acm_sigkdd> a owl:Class ;
+    rdfs:label "SponzorAcmSigkdd" .
+
+<urn:llm4vkg:sigkdd_renamed:class/papers> a owl:Class ;
+    rdfs:label "Paper" .
+
+<urn:llm4vkg:sigkdd_renamed:class/acm_sigkdds> a owl:Class ;
+    rdfs:label "AcmSigkdd" .
+
+<urn:llm4vkg:sigkdd_renamed:class/speakers> a owl:Class ;
+    rdfs:label "Speaker" .
+
+<urn:llm4vkg:sigkdd_renamed:class/fees> a owl:Class ;
+    rdfs:label "Fee" .
+
+<urn:llm4vkg:sigkdd_renamed:class/reviews> a owl:Class ;
+    rdfs:label "Review" .
+
+<urn:llm4vkg:sigkdd_renamed:class/authors> a owl:Class ;
+    rdfs:label "Author" .
+
+<urn:llm4vkg:sigkdd_renamed:class/awards> a owl:Class ;
+    rdfs:label "Award" .
+
+<urn:llm4vkg:sigkdd_renamed:class/committees> a owl:Class ;
+    rdfs:label "Committee" .
+
+<urn:llm4vkg:sigkdd_renamed:class/organizators> a owl:Class ;
+    rdfs:label "Organizator" .
+
+<urn:llm4vkg:sigkdd_renamed:class/registration_fees> a owl:Class ;
+    rdfs:label "RegistrationFee" .
+
+<urn:llm4vkg:sigkdd_renamed:class/deadlines> a owl:Class ;
+    rdfs:label "Deadline" .
+
+<urn:llm4vkg:sigkdd_renamed:class/conferences> a owl:Class ;
+    rdfs:label "Conference" .
+
+<urn:llm4vkg:sigkdd_renamed:class/documents> a owl:Class ;
+    rdfs:label "Document" .
+
+<urn:llm4vkg:sigkdd_renamed:class/places> a owl:Class ;
+    rdfs:label "Place" .
+
+<urn:llm4vkg:sigkdd_renamed:class/sponzors> a owl:Class ;
+    rdfs:label "Sponzor" .
+
+<urn:llm4vkg:sigkdd_renamed:class/persons> a owl:Class ;
+    rdfs:label "Person" .
+

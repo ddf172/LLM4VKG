@@ -1,0 +1,426 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:llm4vkg:northwind:property/categories/category_id> a owl:DatatypeProperty ;
+    rdfs:label "category_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/categories> .
+
+<urn:llm4vkg:northwind:property/categories/category_name> a owl:DatatypeProperty ;
+    rdfs:label "category_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/categories> .
+
+<urn:llm4vkg:northwind:property/categories/description> a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/categories> .
+
+<urn:llm4vkg:northwind:property/categories/picture> a owl:DatatypeProperty ;
+    rdfs:label "picture" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/categories> .
+
+<urn:llm4vkg:northwind:property/customer_customer_demo/customer_id> a owl:ObjectProperty ;
+    rdfs:label "customer_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customer_customer_demo> ;
+    rdfs:range <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customer_customer_demo/customer_type_id> a owl:ObjectProperty ;
+    rdfs:label "customer_type_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customer_customer_demo> ;
+    rdfs:range <urn:llm4vkg:northwind:class/customer_demographics> .
+
+<urn:llm4vkg:northwind:property/customer_demographics/customer_desc> a owl:DatatypeProperty ;
+    rdfs:label "customer_desc" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customer_demographics> .
+
+<urn:llm4vkg:northwind:property/customer_demographics/customer_type_id> a owl:DatatypeProperty ;
+    rdfs:label "customer_type_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customer_demographics> .
+
+<urn:llm4vkg:northwind:property/customers/address> a owl:DatatypeProperty ;
+    rdfs:label "address" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/city> a owl:DatatypeProperty ;
+    rdfs:label "city" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/company_name> a owl:DatatypeProperty ;
+    rdfs:label "company_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/contact_name> a owl:DatatypeProperty ;
+    rdfs:label "contact_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/contact_title> a owl:DatatypeProperty ;
+    rdfs:label "contact_title" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/country> a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/customer_id> a owl:DatatypeProperty ;
+    rdfs:label "customer_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/fax> a owl:DatatypeProperty ;
+    rdfs:label "fax" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/phone> a owl:DatatypeProperty ;
+    rdfs:label "phone" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/postal_code> a owl:DatatypeProperty ;
+    rdfs:label "postal_code" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/customers/region> a owl:DatatypeProperty ;
+    rdfs:label "region" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/employee_territories/employee_id> a owl:ObjectProperty ;
+    rdfs:label "employee_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employee_territories> ;
+    rdfs:range <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employee_territories/territory_id> a owl:ObjectProperty ;
+    rdfs:label "territory_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employee_territories> ;
+    rdfs:range <urn:llm4vkg:northwind:class/territories> .
+
+<urn:llm4vkg:northwind:property/employees/address> a owl:DatatypeProperty ;
+    rdfs:label "address" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/birth_date> a owl:DatatypeProperty ;
+    rdfs:label "birth_date" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/city> a owl:DatatypeProperty ;
+    rdfs:label "city" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/country> a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/employee_id> a owl:DatatypeProperty ;
+    rdfs:label "employee_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/extension> a owl:DatatypeProperty ;
+    rdfs:label "extension" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/first_name> a owl:DatatypeProperty ;
+    rdfs:label "first_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/hire_date> a owl:DatatypeProperty ;
+    rdfs:label "hire_date" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/home_phone> a owl:DatatypeProperty ;
+    rdfs:label "home_phone" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/last_name> a owl:DatatypeProperty ;
+    rdfs:label "last_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/notes> a owl:DatatypeProperty ;
+    rdfs:label "notes" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/photo> a owl:DatatypeProperty ;
+    rdfs:label "photo" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/photo_path> a owl:DatatypeProperty ;
+    rdfs:label "photo_path" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/postal_code> a owl:DatatypeProperty ;
+    rdfs:label "postal_code" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/region> a owl:DatatypeProperty ;
+    rdfs:label "region" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/reports_to> a owl:ObjectProperty ;
+    rdfs:label "reports_to" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> ;
+    rdfs:range <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/title> a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/employees/title_of_courtesy> a owl:DatatypeProperty ;
+    rdfs:label "title_of_courtesy" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/order_details/discount> a owl:DatatypeProperty ;
+    rdfs:label "discount" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/order_details> .
+
+<urn:llm4vkg:northwind:property/order_details/order_id> a owl:ObjectProperty ;
+    rdfs:label "order_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/order_details> ;
+    rdfs:range <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/order_details/product_id> a owl:ObjectProperty ;
+    rdfs:label "product_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/order_details> ;
+    rdfs:range <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/order_details/quantity> a owl:DatatypeProperty ;
+    rdfs:label "quantity" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/order_details> .
+
+<urn:llm4vkg:northwind:property/order_details/unit_price> a owl:DatatypeProperty ;
+    rdfs:label "unit_price" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/order_details> .
+
+<urn:llm4vkg:northwind:property/orders/customer_id> a owl:ObjectProperty ;
+    rdfs:label "customer_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> ;
+    rdfs:range <urn:llm4vkg:northwind:class/customers> .
+
+<urn:llm4vkg:northwind:property/orders/employee_id> a owl:ObjectProperty ;
+    rdfs:label "employee_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> ;
+    rdfs:range <urn:llm4vkg:northwind:class/employees> .
+
+<urn:llm4vkg:northwind:property/orders/freight> a owl:DatatypeProperty ;
+    rdfs:label "freight" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/order_date> a owl:DatatypeProperty ;
+    rdfs:label "order_date" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/order_id> a owl:DatatypeProperty ;
+    rdfs:label "order_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/required_date> a owl:DatatypeProperty ;
+    rdfs:label "required_date" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/ship_address> a owl:DatatypeProperty ;
+    rdfs:label "ship_address" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/ship_city> a owl:DatatypeProperty ;
+    rdfs:label "ship_city" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/ship_country> a owl:DatatypeProperty ;
+    rdfs:label "ship_country" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/ship_name> a owl:DatatypeProperty ;
+    rdfs:label "ship_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/ship_postal_code> a owl:DatatypeProperty ;
+    rdfs:label "ship_postal_code" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/ship_region> a owl:DatatypeProperty ;
+    rdfs:label "ship_region" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/orders/ship_via> a owl:ObjectProperty ;
+    rdfs:label "ship_via" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> ;
+    rdfs:range <urn:llm4vkg:northwind:class/shippers> .
+
+<urn:llm4vkg:northwind:property/orders/shipped_date> a owl:DatatypeProperty ;
+    rdfs:label "shipped_date" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/orders> .
+
+<urn:llm4vkg:northwind:property/products/category_id> a owl:ObjectProperty ;
+    rdfs:label "category_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> ;
+    rdfs:range <urn:llm4vkg:northwind:class/categories> .
+
+<urn:llm4vkg:northwind:property/products/discontinued> a owl:DatatypeProperty ;
+    rdfs:label "discontinued" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/products/product_id> a owl:DatatypeProperty ;
+    rdfs:label "product_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/products/product_name> a owl:DatatypeProperty ;
+    rdfs:label "product_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/products/quantity_per_unit> a owl:DatatypeProperty ;
+    rdfs:label "quantity_per_unit" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/products/reorder_level> a owl:DatatypeProperty ;
+    rdfs:label "reorder_level" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/products/supplier_id> a owl:ObjectProperty ;
+    rdfs:label "supplier_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> ;
+    rdfs:range <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/products/unit_price> a owl:DatatypeProperty ;
+    rdfs:label "unit_price" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/products/units_in_stock> a owl:DatatypeProperty ;
+    rdfs:label "units_in_stock" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/products/units_on_order> a owl:DatatypeProperty ;
+    rdfs:label "units_on_order" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/products> .
+
+<urn:llm4vkg:northwind:property/region/region_description> a owl:DatatypeProperty ;
+    rdfs:label "region_description" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/region> .
+
+<urn:llm4vkg:northwind:property/region/region_id> a owl:DatatypeProperty ;
+    rdfs:label "region_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/region> .
+
+<urn:llm4vkg:northwind:property/shippers/company_name> a owl:DatatypeProperty ;
+    rdfs:label "company_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/shippers> .
+
+<urn:llm4vkg:northwind:property/shippers/phone> a owl:DatatypeProperty ;
+    rdfs:label "phone" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/shippers> .
+
+<urn:llm4vkg:northwind:property/shippers/shipper_id> a owl:DatatypeProperty ;
+    rdfs:label "shipper_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/shippers> .
+
+<urn:llm4vkg:northwind:property/suppliers/address> a owl:DatatypeProperty ;
+    rdfs:label "address" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/city> a owl:DatatypeProperty ;
+    rdfs:label "city" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/company_name> a owl:DatatypeProperty ;
+    rdfs:label "company_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/contact_name> a owl:DatatypeProperty ;
+    rdfs:label "contact_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/contact_title> a owl:DatatypeProperty ;
+    rdfs:label "contact_title" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/country> a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/fax> a owl:DatatypeProperty ;
+    rdfs:label "fax" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/homepage> a owl:DatatypeProperty ;
+    rdfs:label "homepage" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/phone> a owl:DatatypeProperty ;
+    rdfs:label "phone" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/postal_code> a owl:DatatypeProperty ;
+    rdfs:label "postal_code" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/region> a owl:DatatypeProperty ;
+    rdfs:label "region" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/suppliers/supplier_id> a owl:DatatypeProperty ;
+    rdfs:label "supplier_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/suppliers> .
+
+<urn:llm4vkg:northwind:property/territories/region_id> a owl:ObjectProperty ;
+    rdfs:label "region_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/territories> ;
+    rdfs:range <urn:llm4vkg:northwind:class/region> .
+
+<urn:llm4vkg:northwind:property/territories/territory_description> a owl:DatatypeProperty ;
+    rdfs:label "territory_description" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/territories> .
+
+<urn:llm4vkg:northwind:property/territories/territory_id> a owl:DatatypeProperty ;
+    rdfs:label "territory_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/territories> .
+
+<urn:llm4vkg:northwind:property/us_states/state_abbr> a owl:DatatypeProperty ;
+    rdfs:label "state_abbr" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/us_states> .
+
+<urn:llm4vkg:northwind:property/us_states/state_id> a owl:DatatypeProperty ;
+    rdfs:label "state_id" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/us_states> .
+
+<urn:llm4vkg:northwind:property/us_states/state_name> a owl:DatatypeProperty ;
+    rdfs:label "state_name" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/us_states> .
+
+<urn:llm4vkg:northwind:property/us_states/state_region> a owl:DatatypeProperty ;
+    rdfs:label "state_region" ;
+    rdfs:domain <urn:llm4vkg:northwind:class/us_states> .
+
+<urn:llm4vkg:northwind:class/customer_customer_demo> a owl:Class ;
+    rdfs:label "CustomerCustomerDemo" .
+
+<urn:llm4vkg:northwind:class/employee_territories> a owl:Class ;
+    rdfs:label "EmployeeTerritorie" .
+
+<urn:llm4vkg:northwind:class/customer_demographics> a owl:Class ;
+    rdfs:label "CustomerDemographic" .
+
+<urn:llm4vkg:northwind:class/region> a owl:Class ;
+    rdfs:label "Region" .
+
+<urn:llm4vkg:northwind:class/shippers> a owl:Class ;
+    rdfs:label "Shipper" .
+
+<urn:llm4vkg:northwind:class/territories> a owl:Class ;
+    rdfs:label "Territorie" .
+
+<urn:llm4vkg:northwind:class/us_states> a owl:Class ;
+    rdfs:label "UsState" .
+
+<urn:llm4vkg:northwind:class/categories> a owl:Class ;
+    rdfs:label "Categorie" .
+
+<urn:llm4vkg:northwind:class/order_details> a owl:Class ;
+    rdfs:label "OrderDetail" .
+
+<urn:llm4vkg:northwind:class/products> a owl:Class ;
+    rdfs:label "Product" .
+
+<urn:llm4vkg:northwind:class/customers> a owl:Class ;
+    rdfs:label "Customer" .
+
+<urn:llm4vkg:northwind:class/suppliers> a owl:Class ;
+    rdfs:label "Supplier" .
+
+<urn:llm4vkg:northwind:class/orders> a owl:Class ;
+    rdfs:label "Order" .
+
+<urn:llm4vkg:northwind:class/employees> a owl:Class ;
+    rdfs:label "Employee" .
+
