@@ -1,0 +1,13 @@
+table,candidates,det_label,det_target,jev_label,jev_target,label_agree,target_agree,jev_backend,jev_in_tokens,jev_out_tokens,jev_ms,jev_cost_usd
+authors,Author|Author_of_paper|Author_of_paper_student|Deadline_Author_notification|ACM_SIGKDD,highly matching,Author,highly matching,Author,True,True,jev,578,123,322.4,2.4e-05
+conferences,Conference|Conference_hall|ACM_SIGKDD|Abstract|Author,highly matching,Conference,highly matching,Conference,True,True,jev,560,114,291.0,2.4e-05
+papers,Paper|Person|Author_of_paper|Author_of_paper_student|Best_Student_Paper_Award,highly matching,Paper,highly matching,Paper,True,True,jev,577,122,286.4,2.4e-05
+hotels,Hotel|ACM_SIGKDD|Abstract|Author|Author_of_paper,highly matching,Hotel,highly matching,Hotel,True,True,jev,562,115,286.5,2.4e-05
+committees,Committee|Program_Committee|Organizing_Committee|Program_Committee_member|Organizing_Committee_member,highly matching,Committee,highly matching,Committee,True,True,jev,595,134,297.3,2.5e-05
+author_papers,Author_of_paper|Author|Author_of_paper_student|Paper|Deadline_Author_notification,moderately matching,Author_of_paper,highly matching,Author_of_paper,False,True,jev,573,122,278.9,2.4e-05
+best_paper_awards_committs,Best_Paper_Awards_Committee|Best_Student_Paper_Award|Best_Research_Paper_Award|Best_Applications_Paper_Award|Best_Student_Paper_Supporter,highly matching,Best_Paper_Awards_Committee,highly matching,Best_Paper_Awards_Committee,True,True,jev,635,156,281.2,2.7e-05
+deadline_abstract_submiss,Deadline_Abstract_Submission|Deadline_Paper_Submission|Abstract|Deadline|Deadline_Author_notification,moderately matching,Deadline_Abstract_Submission,highly matching,Deadline_Abstract_Submission,False,True,jev,584,128,306.1,2.5e-05
+sponzor_fees,Sponzor_fee|Sponzor|Fee|Registration_fee|Author_of_paper,highly matching,Sponzor_fee,highly matching,Sponzor_fee,True,True,jev,571,120,276.4,2.4e-05
+registration_sigkdd_members,Registration_SIGKDD_Member|Registration_SIGMOD_Member|Registration_Non-Member|Registration_fee|Registration_Student,highly matching,Registration_SIGKDD_Member,highly matching,Registration_SIGKDD_Member,True,True,jev,593,134,286.7,2.5e-05
+e_mails,Main_office|Program_Committee_member|Organizing_Committee_member|ACM_SIGKDD|Abstract,mismatched,,mismatched,,True,True,jev,586,126,320.8,2.5e-05
+speaker_document,Document|Speaker|Invited_Speaker|Author_of_paper_student|Best_Student_Paper_Award,mismatched,,highly matching,Speaker,False,False,jev,580,123,327.8,2.4e-05

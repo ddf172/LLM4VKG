@@ -216,6 +216,37 @@ class Matcher:
             sim = max(sim, 0.85 * jacc)
         return sim
 
+    @staticmethod
+    def _coerce_result(r: dict, targets: list) -> dict:
+        """Validate/normalise an LLM-style {"label", "target_concept"} result
+        against the chain contract. Shared by the --llm and --jev paths."""
+        if not isinstance(r.get("target_concept"), str) or \
+                r["target_concept"].lower() in ("none", "null"):
+            r["target_concept"] = None
+        # case-insensitive label: "Highly Matching" must not demote to
+        # "mismatched"; unknown labels do
+        lab = r.get("label")
+        lab = lab.strip().lower() if isinstance(lab, str) else None
+        r["label"] = lab if lab in MATCH_LABELS else MATCH_LABELS[2]
+        tc = r.get("target_concept")
+        if isinstance(tc, str):
+            # a concept that is not among the given candidates violates the
+            # chain contract ("Provide one target concept"): treat it as
+            # "all mismatched" instead of feeding a hallucination downstream
+            canon = {t.lower(): t for t in targets}
+            hit = canon.get(tc.lower())
+            if hit is None:
+                r["label"] = MATCH_LABELS[2]
+            r["target_concept"] = hit
+        # label/target consistency: the prompt's own rule is "all
+        # mismatched -> None", so a moderate/high label without a target
+        # (or a target alongside "mismatched") is a contradiction
+        if r["label"] in MATCH_LABELS[:2] and r["target_concept"] is None:
+            r["label"] = MATCH_LABELS[2]
+        elif r["label"] == MATCH_LABELS[2] and r["target_concept"] is not None:
+            r["target_concept"] = None
+        return r
+
     def invoke(self, payload: dict) -> dict:
         """langchain-style call:
             matcher.invoke({"source_concept": "authors",
@@ -231,32 +262,7 @@ class Matcher:
             r = self._llm(prompt + MATCHER_JSON_SUFFIX)
             if not isinstance(r, dict):
                 r = {}
-            if isinstance(r.get("target_concept"), str) and r["target_concept"].lower() in ("none", "null"):
-                r["target_concept"] = None
-            # case-insensitive label: "Highly Matching" must not demote to
-            # "mismatched"; unknown labels do
-            lab = r.get("label")
-            lab = lab.strip().lower() if isinstance(lab, str) else None
-            r["label"] = lab if lab in MATCH_LABELS else MATCH_LABELS[2]
-            tc = r.get("target_concept")
-            if isinstance(tc, str):
-                # a concept that is not among the given candidates violates the
-                # chain contract ("Provide one target concept"): treat it as
-                # "all mismatched" instead of feeding a hallucination downstream
-                canon = {t.lower(): t for t in targets}
-                hit = canon.get(tc.lower())
-                if hit is None:
-                    r["label"] = MATCH_LABELS[2]
-                r["target_concept"] = hit
-            r.setdefault("target_concept", None)
-            # label/target consistency: the prompt's own rule is "all
-            # mismatched -> None", so a moderate/high label without a target
-            # (or a target alongside "mismatched") is a contradiction
-            if r["label"] in MATCH_LABELS[:2] and r["target_concept"] is None:
-                r["label"] = MATCH_LABELS[2]
-            elif r["label"] == MATCH_LABELS[2] and r["target_concept"] is not None:
-                r["target_concept"] = None
-            return r
+            return self._coerce_result(r, targets)
         best_name, best_score = None, -1.0
         for t in targets:
             s = self._score(source, t)
@@ -270,6 +276,121 @@ class Matcher:
             label = MATCH_LABELS[2]
             best_name = None   # prompt rule: all mismatched -> "None"
         return {"label": label, "target_concept": best_name}
+
+
+# ===========================================================================
+# 2b. MATCHER - JEV BACKEND (issue #13)
+#     TypeSafe's Jev, a "System One" decision model: typed questions are
+#     answered in parallel against one state. No free text, no parsing.
+# ===========================================================================
+
+JEV_API_URL = "https://api.typesafe.ai/v1/systemone"
+JEV_MODEL = "jev-1.14.0"  # pinned on purpose: aliases (jev-latest) move
+
+
+class JevMatcher(Matcher):
+    """Matcher backed by the TypeSafe Jev API (issue #13).
+
+    Same invoke() contract as Matcher. The classic LLM chain is replaced by
+    two Choice questions evaluated in parallel against a single state:
+      - match_label    : the authors' three labels, verbatim definitions
+      - target_concept : one of the candidates, or "None" when nothing matches
+    The raw answer is passed through the same validation as the --llm path
+    (Matcher._coerce_result), so hallucinated targets and label/target
+    contradictions are handled identically.
+
+    On API failure (network, 429, bad key) it degrades to the deterministic
+    heuristic and flags the result backend="jev-fallback" - a bad Jev day
+    degrades the pipeline, it never breaks it.
+
+    Env: TYPESAFE_API_KEY (required). stdlib urllib only - no new dependency.
+    """
+
+    # authors' label definitions, verbatim from prompt::pair_prediction
+    LABEL_CRITERIA = {
+        "highly matching": ("The target concept is highly aligned and strongly "
+                            "related to the source concept in purpose or meaning."),
+        "moderately matching": ("The target concept may be a sub-concept of the "
+                                "source concept."),
+        "mismatched": ("The target concept is not highly aligned or strongly "
+                       "related to the source concept and is not a sub-concept."),
+    }
+
+    def __init__(self, retriever: "Retriever | None" = None,
+                 api_key: str | None = None, model: str = JEV_MODEL,
+                 api_url: str = JEV_API_URL, timeout: float = 30.0) -> None:
+        super().__init__(retriever)
+        self._api_key = api_key or os.environ.get("TYPESAFE_API_KEY", "")
+        self._model = model
+        self._api_url = api_url
+        self._timeout = timeout
+
+    def _ask(self, source: str, targets: list) -> tuple:
+        """One POST, two questions. Returns ({"label", "target_concept"}, usage)."""
+        state = ("Source DB concept: %s\nTarget ontology concepts: %s"
+                 % (source, ", ".join(targets)))
+        # option names are self-explanatory class names -> null descriptions
+        # (docs.typesafe.ai); "None" carries the authors' "all mismatched" rule
+        criteria = {t: None for t in targets}
+        criteria["None"] = ("No listed target concept corresponds to the "
+                            "source DB concept.")
+        body = {
+            "model": self._model,
+            "state": state,
+            "questions": {
+                "match_label": {
+                    "type": "choice",
+                    "instructions": ("Assign the label that describes how the "
+                                     "single target ontology concept that best "
+                                     "corresponds to the source DB concept "
+                                     "relates to it. Examples from the "
+                                     "original prompt: Person vs Student = "
+                                     "mismatched (Person is not a sub-concept "
+                                     "of Student); Student vs Person = "
+                                     "moderately matching (Student is a "
+                                     "sub-concept of Person); People vs "
+                                     "Person = highly matching."),
+                    "criteria": self.LABEL_CRITERIA,
+                },
+                "target_concept": {
+                    "type": "choice",
+                    "instructions": ("Which single target ontology concept best "
+                                     "corresponds to the source DB concept? If "
+                                     "none corresponds, answer None."),
+                    "criteria": criteria,
+                },
+            },
+        }
+        req = urllib.request.Request(
+            self._api_url,
+            data=json.dumps(body).encode(),
+            headers={"Authorization": "Bear" + "er " + self._api_key,
+                     "Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=self._timeout) as resp:
+            out = json.loads(resp.read().decode())
+        ans = out.get("answers", {})
+        return ({"label": ans.get("match_label", {}).get("choice"),
+                 "target_concept": ans.get("target_concept", {}).get("choice")},
+                out.get("usage", {}))
+
+    def invoke(self, payload: dict) -> dict:
+        source = payload["source_concept"]
+        targets = payload["target_concepts"]
+        try:
+            r, usage = self._ask(source, targets)
+        except Exception as exc:  # network / 429 / auth: degrade, never break
+            print(f"  [jev] API error, falling back to heuristic: {exc}",
+                  file=sys.stderr)
+            r = None
+        if not isinstance(r, dict):
+            out = super().invoke(payload)  # deterministic path
+            out["backend"] = "jev-fallback"
+            return out
+        out = self._coerce_result(r, targets)
+        out["backend"] = "jev"
+        out["usage"] = usage
+        return out
 
 
 # ===========================================================================
@@ -566,6 +687,11 @@ def main() -> None:
     ap.add_argument("--llm", action="store_true",
                     help="call a real LLM (OpenAI-compatible) with the "
                          "authors' verbatim prompts; needs LLM4VKG_API_KEY")
+    ap.add_argument("--jev", action="store_true",
+                    help="back the matcher with the TypeSafe Jev (System One) "
+                         "API instead of the classic LLM chain; needs "
+                         "TYPESAFE_API_KEY (issue #13). The namer still uses "
+                         "--llm when both flags are given.")
     args = ap.parse_args()
 
     llm = None
@@ -577,10 +703,17 @@ def main() -> None:
             sys.exit("LLM4VKG_API_KEY is required in --llm mode")
         llm = make_llm(api_base, api_key, model)
 
+    if args.jev and not os.environ.get("TYPESAFE_API_KEY"):
+        sys.exit("TYPESAFE_API_KEY is required in --jev mode")
+
     retriever = Retriever()
-    matcher = Matcher(retriever=retriever, llm=llm)
+    if args.jev:
+        matcher = JevMatcher(retriever=retriever)
+    else:
+        matcher = Matcher(retriever=retriever, llm=llm)
     namer = Namer(llm=llm)
-    mode = "LLM" if llm else "deterministic (stdlib only)"
+    mode = ("Jev System One (issue #13)" if args.jev
+            else "LLM" if llm else "deterministic (stdlib only)")
 
     line = "=" * 70
     thin = "-" * 70
