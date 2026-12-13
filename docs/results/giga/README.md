@@ -1,79 +1,73 @@
-# Sprawdzamy, czy tani model decyzyjny (Jev) może zastąpić LLM w matcherze LLM4VKG.
+# Giga test: full matcher pipeline on qpair-derived gold
 
-# Test giga: pełny pipeline matcherów na parach qpair
+Can a cheap decision model (Jev) replace the LLM in the LLM4VKG matcher? We compared two matcher backends on **46 pairs** automatically derived from [.qpair](../../../datasets/rodi/cmt_structured/queries/) (SQL + SPARQL) files in the CMT and SIGKDD datasets. The first backend is the **LLM** (`deepseek-ovh-main` via LiteLLM), the second is **[Jev](https://docs.typesafe.ai/)** (`jev-1.14.0`, TypeSafe System One typed decision model). Both arms received **the same lists of up to 50 BGE-M3 candidates**, frozen in [ddf172 experiment inputs](../../../experiments/ddf172/inputs/) — the retriever was not tested, only inherited.
 
-Porównaliśmy dwa backendy matchera na **46 parach** wyprowadzonych automatycznie z [.qpair](../../../datasets/rodi/cmt_structured/queries/) (SQL + SPARQL) zbiorów CMT i SIGKDD. Pierwszy backend to **LLM** (`deepseek-ovh-main` przez LiteLLM), drugi to **[Jev](https://docs.typesafe.ai/)** (`jev-1.14.0`, typowany model decyzyjny TypeSafe System One). Obie armie dostały **te same listy do 50 kandydatów BGE-M3**, zamrożone we [wsadach eksperymentu ddf172](../../../experiments/ddf172/inputs/) — retriever nie był badany, tylko odziedziczony.
-
-Uruchomienie (wywołania na żywo, wymaga `TYPESAFE_API_KEY` i dostępnego LiteLLM):
+Run (live calls, requires `TYPESAFE_API_KEY` and reachable LiteLLM):
 
 ```sh
 python3 scripts/giga_test.py --arms llm,jev --topk 50
 ```
 
-W przeciwieństwie do [eksperymentów ddf172](../../../experiments/ddf172/results/README.md), które odtwarzały zapisane odpowiedzi GPT, ten test dzwoni do obu modeli na żywo — **wyniki są niedeterministyczne i każdy run może przesunąć trafienie o parę**.
+Unlike [ddf172 experiments](../../../experiments/ddf172/results/README.md), which replayed saved GPT responses, this test calls both models live — **results are non-deterministic and each run can shift a hit by a pair**.
 
-## Reguły punktacji
+## Scoring rules
 
-Złoty standard każdej pary pochodzi z jej SPARQL-a: dla zapytań o klasy ([`class`](../../../scripts/giga_test.py#L104)) to obiekt `rdf:type` (np. `:Author` → `Author`), dla zapytań o atrybuty to predykat właściwości (np. `:name` → `name`). Źródło dla matchera to tabela lub kolumna z SQL-a, rozszerzona o kolumnę rozróżniającą z klauzuli WHERE — dzięki temu `Person` z `is_Author` i `Person` z `is_Reviewer` to dwa osobne źródła ([`derive_pairs`](../../../scripts/giga_test.py#L183)).
+The gold standard for each pair comes from its SPARQL: for class queries ([`class`](../../../scripts/giga_test.py#L104)) it is the `rdf:type` object (e.g., `:Author` → `Author`), for attribute queries it is the property predicate (e.g., `:name` → `name`). The source for the matcher is the table or column from SQL, extended by the discriminator column from the WHERE clause — so `Person` with `is_Author` and `Person` with `is_Reviewer` are two separate sources ([`derive_pairs`](../../../scripts/giga_test.py#L183)).
 
-**Model dostaje 1 punkt, gdy wskaże dokładnie złotą nazwę, i 0 punktów w każdym innym przypadku** — [porównanie bez uwzględniania wielkości liter](../../../scripts/giga_test.py#L481-L482). (W [teście ddf172](../../../experiments/ddf172/results/README.md) porównanie było z uwzględnieniem wielkości liter, więc wyniki obu testów nie są wprost porównywalne.)
+**The model gets 1 point when it points to exactly the gold name, and 0 points in every other case** — [case-insensitive comparison](../../../scripts/giga_test.py#L481-L482). (In [ddf172 test](../../../experiments/ddf172/results/README.md) the comparison was case-sensitive, so results of both tests are not directly comparable.)
 
-Jeśli złej odpowiedzi nie było wśród 50 kandydatów, para jest **niepokryta** — matcher nie miał jak jej udzielić, i oba ramiona tracą ją z tego samego powodu.
+If the gold answer was not among the 50 candidates, the pair is **uncovered** — the matcher had no way to pick it, and both arms lose it for the same reason.
 
-## 1. Pokrycie kandydatów — sufit retrievera
+## 1. Is the retriever the real ceiling?
 
-**43/46 par (93,5%) miało złotą odpowiedź wśród kandydatów.** Trzy nie pokryły się, i to te same trzy, które retriever pominął w teście ddf172:
+**43/46 pairs (93.5%) had the gold answer among the candidates.** Three were uncovered, and these are the same three the retriever missed in ddf172 test:
 
-| Zapytanie | Źródło | Gold | Co odpowiedział LLM | Co odpowiedział Jev |
+| Query | Source | Gold | What LLM answered | What Jev answered |
 | --- | --- | --- | --- | --- |
 | [CMT Q28](../../../datasets/rodi/cmt_structured/queries/Q28.qpair) | `ProgramCommittee.label` | `label` | `name` | `name` |
 | [CMT Q38](../../../datasets/rodi/cmt_structured/queries/Q38.qpair) | `Review.comment` | `comment` | `review` | `review` |
-| [SIGKDD Q28](../../../datasets/rodi/sigkdd_renamed/queries/Q28.qpair) | `program_committees.label` | `label` | `Name` | odrzucił parę |
+| [SIGKDD Q28](../../../datasets/rodi/sigkdd_renamed/queries/Q28.qpair) | `program_committees.label` | `label` | `Name` | rejected the pair |
 
-Gold `label` i `comment` to adnotacje `rdfs:label` / `rdfs:comment`, których BGE-M3 nie umieszcza na listach kandydatów. [W sekcji 2 eksperymentu ddf172](../../../experiments/ddf172/results/README.md#2-rozszerzenie-listy-o-rdfslabel-i-rdfscomment) pokazano, że dopisanie obu adnotacji do list podnosi wynik z 140/143 do 143/143 — tu te same trzy pary odpadają na tym samym etapie.
+Gold `label` and `comment` are `rdfs:label` / `rdfs:comment` annotations that BGE-M3 does not place on candidate lists. [Section 2 of ddf172 experiment](../../../experiments/ddf172/results/README.md#2-rozszerzenie-listy-o-rdfslabel-i-rdfscomment) showed that adding both annotations to lists raises the score from 140/143 to 143/143 — here the same three pairs fail at the same stage.
 
-**12 par zostało wykluczonych przed testem**: 10 z kategorii `link/path-*`, gdzie nazwy kolumn FK nie odpowiadają nazwom predykatów SPARQL (np. `Review.writtenBy` vs `:writeReview`), i 2 (`Paper.TYPE` = 1 vs 2) o konflikujących złotych odpowiedziach — jedna kolumna rozróżnia dwie różne klasy, a jej nazwa nie niesie tej informacji.
+**12 pairs were excluded before the test**: 10 from the `link/path-*` category, where FK column names do not match SPARQL predicate names (e.g., `Review.writtenBy` vs `:writeReview`), and 2 (`Paper.TYPE` = 1 vs 2) with conflicting gold answers — one column distinguishes two different classes, and its name does not carry that information.
 
-### Wnioski
+**Conclusion.** The bottleneck is the retriever, not the matcher. Three pairs lost their chance before the matcher started working, and both arms performed the same on them. The solution is known: extend candidate lists with RDFS annotations.
 
-**Wąskim gardłem jest retriever, nie matcher.** Trzy pary straciły szansę, zanim matcher zaczął pracować, i oba ramiona wypadły na nich tak samo. Rozwiązanie jest znane: rozszerzenie list kandydatów o adnotacje RDFS.
+## 2. Can Jev replace the LLM matcher?
 
-## 2. Skuteczność: LLM vs Jev
+**LLM — 43/46; on covered 43/43.** GPT correctly solved every pair for which the correct answer was available at all.
 
-**LLM — 43/46; na pokrytych 43/43.** GPT poprawnie rozwiązał każdą parę, dla której poprawna odpowiedź w ogóle była dostępna.
+**Jev — 42/46; on covered 42/43 (97.7%).** The single loss on a covered pair:
 
-**Jev — 42/46; na pokrytych 42/43 (97,7%).** Jedyna przegrana na pokrytej parze:
+- **[CMT Q03](../../../datasets/rodi/cmt_structured/queries/Q03.qpair)** — source `Person.is_Co-author`, gold class `Co-author`. Jev [answered with property `hasCo-author` labeled "highly matching"](pairs.csv#L4). The column name suggests a property, so Jev chose the property instead of the class.
 
-- **[CMT Q03](../../../datasets/rodi/cmt_structured/queries/Q03.qpair)** — źródło `Person.is_Co-author`, złota klasa `Co-author`. Jev [odpowiedział właściwością `hasCo-author` z etykietą „highly matching"](pairs.csv#L4). Nazwa kolumny sugeruje właściwość, więc Jev wybrał właściwość zamiast klasy.
-
-| Backend | Trafienia | Wszystkie pary | Tylko pokryte | p50 | p95 | Śr. |
+| Backend | Hits | All pairs | Only covered | p50 | p95 | Mean |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **LLM** (`deepseek-ovh-main`) | **43/46** | 93,5% | **43/43** | 1,04 s | 7,24 s | 2,17 s |
-| **Jev** (`jev-1.14.0`) | 42/46 | 91,3% | 42/43 | **0,33 s** | **0,39 s** | **0,33 s** |
+| **LLM** (`deepseek-ovh-main`) | **43/46** | 93.5% | **43/43** | 1.04 s | 7.24 s | 2.17 s |
+| **Jev** (`jev-1.14.0`) | 42/46 | 91.3% | 42/43 | **0.33 s** | **0.39 s** | **0.33 s** |
 
-**Zgodność odpowiedzi obu ramion: 44/46 (95,7%).** Trzy niepokryte pary tracą oba ramiona (sekcja 1) plus Q03, gdzie Jev pomylił klasę z właściwością, a LLM nie.
+**Response agreement of both arms: 44/46 (95.7%).** Three uncovered pairs lose both arms (section 1) plus Q03, where Jev confused class with property, and LLM did not.
 
-Wydajność per kategoria: **klasy 25/25 (LLM) vs 24/25 (Jev), atrybuty 18/21 vs 18/21** — na atrybutach oba ramiona są identyczne, jedyna różnica to Q03.
+Performance per category: **classes 25/25 (LLM) vs 24/25 (Jev), attributes 18/21 vs 18/21** — on attributes both arms are identical, the only difference is Q03.
 
-### Wnioski
+**Conclusion.** Jev achieves 97.7% effectiveness on covered pairs with 3× shorter median and p95 ~18× shorter than LLM. One loss is a systematic, identifiable error (class vs property), not noise.
 
-**Jev osiąga 97,7% skuteczności na parach z pokryciem przy medianie 3× krótszej i p95 ~18× krótszym od LLM.** Jedna strata to systematyczny, identyfikowalny błąd (klasa vs właściwość), a nie szum.
+Jev's cost: ~25–45k tokens per run, i.e., **~$0.001–0.002** at the $0.042/MTOK price from [issue #13 report](../../../docs/results/issue13-jev-report.md). Note: the published run predates the [token counting fix](../../../scripts/giga_test.py#L532-L534) (TypeSafe returns `input_tokens`/`output_tokens`, not `total_tokens`), so the token count is an estimate, not a measurement. LLM consumed 45,182 tokens on the same test.
 
-Koszt Jeva: ~25–45 tys. tokenów na run, czyli **~$0.001–0.002** przy cenie $0.042/MTOK z [raportu issue #13](../../../docs/results/issue13-jev-report.md). Uwaga: run publikowany wyprzedził [poprawkę liczenia tokenów](../../../scripts/giga_test.py#L532-L534) (TypeSafe zwraca `input_tokens`/`output_tokens`, nie `total_tokens`), więc liczba tokenów jest szacunkiem, nie pomiarem. LLM zużył 45 182 tokeny na ten sam test.
+## Test limitations
 
-## Ograniczenia testu
+- **46 pairs, single run, no repetitions.** The 1-pair difference between arms is within the variability of both models — [ddf172 used the same single-run caveat in section 5](../../../experiments/ddf172/results/README.md#5-statystyki-po-ukryciu-nazw-kolumn).
+- **Gold does not always exist in the ontology** (`label` in Q28) — some qpairs point to answers outside matching targets, which is a qpair defect, not a matcher defect.
+- **No PostgreSQL and no full pipeline.** The test covers only the matcher on frozen candidates; scaling to large tables and complex FKs remains unexamined.
+- **Jev is typed** — it answers exclusively by choosing from a list, so it cannot invent a match outside the candidates and cannot explain its decision in words. This is a hard capability limit, not a bug.
 
-- **46 par, jedno wykonanie, brak powtórzeń.** Różnica 1 pary między ramionami to w granicach zmienności obu modeli — tego samego zastrzeżenia o single-run użył [ddf172 w sekcji 5](../../../experiments/ddf172/results/README.md#5-statystyki-po-ukryciu-nazw-kolumn).
-- **Gold nie zawsze istnieje w ontologii** (`label` w Q28) — część qpair wskazuje odpowiedzi spoza celów matchingu, co jest wadą qpair, nie matcherów.
-- **Brak PostgreSQL i pełnego pipeline'u.** Test obejmuje tylko matcher na zamrożonych kandydatach; skalowanie na duże tabele i skomplikowane FK pozostaje niezbadane.
-- **Jev jest typowany** — odpowiada wyłącznie wyborem z listy, więc nie wymyśli dopasowania spoza kandydatów i nie wyjaśni swojej decyzji słowami. To twardy limit możliwości, nie bug.
+## General conclusion
 
-## Wniosek ogólny
+**On this test Jev is accurate enough (97.7% vs 100% on covered pairs), three times faster, and ~20× cheaper than the LLM, and the single loss is systematic and fixable** — adding RDFS annotations to candidate lists would simultaneously remove the 3 uncovered pairs from section 1.
 
-**Na tym teście Jev jest wystarczająco dokładny (97,7% vs 100% na pokrytych parach), trzy razy szybszy i ~20× tańszy od LLM, a jedyna przegrana jest systematyczna i naprawialna** — dodanie adnotacji RDFS do list kandydatów usunęłoby jednocześnie 3 niepokryte pary sekcji 1.
-
-**Ale 46 par to za mało, żeby wymienić backend w produkcji.** Przed decyzją potrzebny jest test na pełnym wzorcu 143 par (jak [reference.csv ddf172](../../../experiments/ddf172/reference.csv)) oraz powtórzenia, żeby oddzielić różnice systematyczne od zmienności modeli. Bez tego LLM zostaje backendem domyślnym; Jev nadaje się do scenariuszy, gdzie latencja i koszt ważą więcej niż różnica jednej pary.
+**But 46 pairs is too few to swap the backend in production.** Before a decision, a test on the full 143-pair reference (like [ddf172 reference.csv](../../../experiments/ddf172/reference.csv)) and repetitions are needed to separate systematic differences from model variability. Without this, the LLM remains the default backend; Jev is suitable for scenarios where latency and cost weigh more than the difference of one pair.
 
 ---
 
-[Każda para z odpowiedziami obu ramion](pairs.csv) · [Podsumowanie automatyczne](summary.md) · [Skrypt testowy](../../../scripts/giga_test.py) · [Eksperyment bazowy ddf172](../../../experiments/ddf172/results/README.md)
+[Each pair with both arms' answers](pairs.csv) · [Automatic summary](summary.md) · [Test script](../../../scripts/giga_test.py) · [ddf172 baseline experiment](../../../experiments/ddf172/results/README.md)
