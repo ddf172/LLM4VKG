@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "f19efd767ab4f2221053ab8805f490fd93bdaee0ba9a17c9cba064e94e917fca",
+  "usage": {
+    "input_tokens": 22464,
+    "cached_input_tokens": 9728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 614,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": "employeeID",
+      "label": "highly matching"
+    },
+    "q2": {
+      "target_concept": "orderRequiredDate",
+      "label": "highly matching"
+    },
+    "q3": {
+      "target_concept": "orderFreight",
+      "label": "highly matching"
+    },
+    "q4": {
+      "target_concept": "employeeNotes",
+      "label": "highly matching"
+    },
+    "q5": {
+      "target_concept": "productName",
+      "label": "highly matching"
+    },
+    "q6": {
+      "target_concept": "productUnitsInStock",
+      "label": "highly matching"
+    },
+    "q7": {
+      "target_concept": "orderDetailDiscount",
+      "label": "highly matching"
+    },
+    "q8": {
+      "target_concept": "personBirthDate",
+      "label": "highly matching"
+    },
+    "q9": {
+      "target_concept": "orderID",
+      "label": "highly matching"
+    },
+    "q10": {
+      "target_concept": "employeeHireDate",
+      "label": "highly matching"
+    },
+    "q11": {
+      "target_concept": "productReorderLevel",
+      "label": "highly matching"
+    },
+    "q12": {
+      "target_concept": "orderDetailQuantity",
+      "label": "highly matching"
+    },
+    "q13": {
+      "target_concept": "productUnitPrice",
+      "label": "highly matching"
+    },
+    "q14": {
+      "target_concept": "personTitleOfCourtesy",
+      "label": "highly matching"
+    },
+    "q15": {
+      "target_concept": "personLastName",
+      "label": "highly matching"
+    },
+    "q16": {
+      "target_concept": "productDiscontinued",
+      "label": "highly matching"
+    },
+    "q17": {
+      "target_concept": "personWorkTitle",
+      "label": "highly matching"
+    },
+    "q18": {
+      "target_concept": "productID",
+      "label": "highly matching"
+    },
+    "q19": {
+      "target_concept": "categoryID",
+      "label": "highly matching"
+    },
+    "q20": {
+      "target_concept": "supplierID",
+      "label": "highly matching"
+    },
+    "q21": {
+      "target_concept": "orderDetailUnitPrice",
+      "label": "highly matching"
+    },
+    "q22": {
+      "target_concept": "orderShippedDate",
+      "label": "highly matching"
+    },
+    "q23": {
+      "target_concept": "categoryDescription",
+      "label": "highly matching"
+    },
+    "q24": {
+      "target_concept": "companyName",
+      "label": "highly matching"
+    },
+    "q25": {
+      "target_concept": "productQuantityPerUnit",
+      "label": "highly matching"
+    },
+    "q26": {
+      "target_concept": "orderShipName",
+      "label": "highly matching"
+    },
+    "q27": {
+      "target_concept": "customerID",
+      "label": "highly matching"
+    },
+    "q28": {
+      "target_concept": "productName",
+      "label": "highly matching"
+    },
+    "q29": {
+      "target_concept": "customerID",
+      "label": "highly matching"
+    },
+    "q30": {
+      "target_concept": "shipperID",
+      "label": "highly matching"
+    },
+    "q31": {
+      "target_concept": "companyName",
+      "label": "highly matching"
+    },
+    "q32": {
+      "target_concept": "orderOrderDate",
+      "label": "highly matching"
+    },
+    "q33": {
+      "target_concept": "categoryName",
+      "label": "highly matching"
+    },
+    "q34": {
+      "target_concept": "personWorkTitle",
+      "label": "highly matching"
+    }
+  }
+}

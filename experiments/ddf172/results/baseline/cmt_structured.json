@@ -1,0 +1,70 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "2a511c6dcc3c36fef6465747030d237cdef4b8d710a162a9d7968ce5e3c2bbef",
+  "usage": {
+    "input_tokens": 12994,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 240,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": "Conference",
+      "label": "highly matching"
+    },
+    "q2": {
+      "target_concept": "Document",
+      "label": "highly matching"
+    },
+    "q3": {
+      "target_concept": "Person",
+      "label": "highly matching"
+    },
+    "q4": {
+      "target_concept": "ProgramCommittee",
+      "label": "highly matching"
+    },
+    "q5": {
+      "target_concept": "ProgramCommitteeChair",
+      "label": "highly matching"
+    },
+    "q6": {
+      "target_concept": "ProgramCommitteeMember",
+      "label": "highly matching"
+    },
+    "q7": {
+      "target_concept": "Review",
+      "label": "highly matching"
+    },
+    "q8": {
+      "target_concept": "siteURL",
+      "label": "highly matching"
+    },
+    "q9": {
+      "target_concept": "date",
+      "label": "highly matching"
+    },
+    "q10": {
+      "target_concept": "name",
+      "label": "highly matching"
+    },
+    "q11": {
+      "target_concept": "name",
+      "label": "highly matching"
+    },
+    "q12": {
+      "target_concept": "email",
+      "label": "highly matching"
+    },
+    "q13": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q14": {
+      "target_concept": "review",
+      "label": "moderately matching"
+    }
+  }
+}

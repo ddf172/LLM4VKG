@@ -1,0 +1,5 @@
+dataset,classes,duplicate_labels,object_properties,data_properties,triples,reference_classes,exact_labels
+cmt_structured,32,0,52,33,371,7,4
+sigkdd_renamed,58,0,64,29,459,14,8
+northwind,14,0,13,79,317,0,
+chinook,11,0,11,53,225,0,

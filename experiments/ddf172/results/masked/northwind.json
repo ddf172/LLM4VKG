@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "5bde38dd9bad71ec221f3d0be3959ed0226dfdb580802e0c5f47b8a314b09dc3",
+  "usage": {
+    "input_tokens": 19978,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 614,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q2": {
+      "target_concept": "categoryName",
+      "label": "moderately matching"
+    },
+    "q3": {
+      "target_concept": "categoryDescription",
+      "label": "moderately matching"
+    },
+    "q4": {
+      "target_concept": "contactInfoPhone",
+      "label": "moderately matching"
+    },
+    "q5": {
+      "target_concept": "companyName",
+      "label": "moderately matching"
+    },
+    "q6": {
+      "target_concept": null,
+      "label": "mismatched"
+    },
+    "q7": {
+      "target_concept": "personFirstName",
+      "label": "moderately matching"
+    },
+    "q8": {
+      "target_concept": "personLastName",
+      "label": "moderately matching"
+    },
+    "q9": {
+      "target_concept": "personTitleOfCourtesy",
+      "label": "moderately matching"
+    },
+    "q10": {
+      "target_concept": "personWorkTitle",
+      "label": "moderately matching"
+    },
+    "q11": {
+      "target_concept": "employeeHireDate",
+      "label": "moderately matching"
+    },
+    "q12": {
+      "target_concept": "employeeHireDate",
+      "label": "moderately matching"
+    },
+    "q13": {
+      "target_concept": "employeeNotes",
+      "label": "moderately matching"
+    },
+    "q14": {
+      "target_concept": "orderDetailDiscount",
+      "label": "moderately matching"
+    },
+    "q15": {
+      "target_concept": "orderDetailQuantity",
+      "label": "moderately matching"
+    },
+    "q16": {
+      "target_concept": "orderDetailUnitPrice",
+      "label": "moderately matching"
+    },
+    "q17": {
+      "target_concept": "customerID",
+      "label": "moderately matching"
+    },
+    "q18": {
+      "target_concept": "orderOrderDate",
+      "label": "moderately matching"
+    },
+    "q19": {
+      "target_concept": "orderRequiredDate",
+      "label": "moderately matching"
+    },
+    "q20": {
+      "target_concept": "orderShippedDate",
+      "label": "moderately matching"
+    },
+    "q21": {
+      "target_concept": "orderFreight",
+      "label": "moderately matching"
+    },
+    "q22": {
+      "target_concept": "orderShipName",
+      "label": "moderately matching"
+    },
+    "q23": {
+      "target_concept": "categoryID",
+      "label": "moderately matching"
+    },
+    "q24": {
+      "target_concept": "productName",
+      "label": "moderately matching"
+    },
+    "q25": {
+      "target_concept": "productQuantityPerUnit",
+      "label": "moderately matching"
+    },
+    "q26": {
+      "target_concept": "productUnitPrice",
+      "label": "moderately matching"
+    },
+    "q27": {
+      "target_concept": "productUnitsInStock",
+      "label": "moderately matching"
+    },
+    "q28": {
+      "target_concept": "productUnitsOnOrder",
+      "label": "moderately matching"
+    },
+    "q29": {
+      "target_concept": "productReorderLevel",
+      "label": "moderately matching"
+    },
+    "q30": {
+      "target_concept": "supplierID",
+      "label": "moderately matching"
+    },
+    "q31": {
+      "target_concept": "shipperID",
+      "label": "moderately matching"
+    },
+    "q32": {
+      "target_concept": "companyName",
+      "label": "moderately matching"
+    },
+    "q33": {
+      "target_concept": "supplierID",
+      "label": "moderately matching"
+    },
+    "q34": {
+      "target_concept": "companyName",
+      "label": "moderately matching"
+    }
+  }
+}

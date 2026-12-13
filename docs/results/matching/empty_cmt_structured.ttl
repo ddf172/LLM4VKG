@@ -1,0 +1,491 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:llm4vkg:cmt_structured:property/Acceptance/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Acceptance> .
+
+<urn:llm4vkg:cmt_structured:property/Acceptance/TYPE> a owl:DatatypeProperty ;
+    rdfs:label "TYPE" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Acceptance> .
+
+<urn:llm4vkg:cmt_structured:property/Administrator/ID> a owl:ObjectProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Administrator> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Administrator/acceptPaper> a owl:ObjectProperty ;
+    rdfs:label "acceptPaper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Administrator> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/Bid/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Bid> .
+
+<urn:llm4vkg:cmt_structured:property/Bid/adjustedBy> a owl:ObjectProperty ;
+    rdfs:label "adjustedBy" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Bid> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Bid/hasBid_Inv> a owl:ObjectProperty ;
+    rdfs:label "hasBid_Inv" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Bid> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/Conference/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/Conference/acceptsHardcopySubmissions> a owl:DatatypeProperty ;
+    rdfs:label "acceptsHardcopySubmissions" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/Conference/date> a owl:DatatypeProperty ;
+    rdfs:label "date" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/Conference/logoURL> a owl:DatatypeProperty ;
+    rdfs:label "logoURL" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/Conference/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/Conference/reviewsPerPaper> a owl:DatatypeProperty ;
+    rdfs:label "reviewsPerPaper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/Conference/siteURL> a owl:DatatypeProperty ;
+    rdfs:label "siteURL" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/Document/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Document> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/ID> a owl:ObjectProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Document> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/TYPE> a owl:DatatypeProperty ;
+    rdfs:label "TYPE" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/acceptedBy> a owl:ObjectProperty ;
+    rdfs:label "acceptedBy" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/hasAuthor> a owl:ObjectProperty ;
+    rdfs:label "hasAuthor" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/hasDecision> a owl:ObjectProperty ;
+    rdfs:label "hasDecision" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Acceptance> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/paperID> a owl:DatatypeProperty ;
+    rdfs:label "paperID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/readByMeta-Reviewer> a owl:ObjectProperty ;
+    rdfs:label "readByMeta-Reviewer" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/rejectedBy> a owl:ObjectProperty ;
+    rdfs:label "rejectedBy" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/Paper/title> a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/Person/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/TYPE> a owl:DatatypeProperty ;
+    rdfs:label "TYPE" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/assignedByReviewer> a owl:ObjectProperty ;
+    rdfs:label "assignedByReviewer" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/email> a owl:DatatypeProperty ;
+    rdfs:label "email" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/is_Author> a owl:DatatypeProperty ;
+    rdfs:label "is_Author" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/is_Co-author> a owl:DatatypeProperty ;
+    rdfs:label "is_Co-author" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/is_Reviewer> a owl:DatatypeProperty ;
+    rdfs:label "is_Reviewer" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/is_user> a owl:DatatypeProperty ;
+    rdfs:label "is_user" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Person/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/Preference/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Preference> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommittee/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommittee> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommittee/label> a owl:DatatypeProperty ;
+    rdfs:label "label" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommittee> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommitteeChair/ID> a owl:ObjectProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommitteeChair> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommitteeChair/addedBy> a owl:ObjectProperty ;
+    rdfs:label "addedBy" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommitteeChair> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommitteeChair/maxPapers> a owl:DatatypeProperty ;
+    rdfs:label "maxPapers" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommitteeChair> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommitteeMember/ID> a owl:ObjectProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommitteeMember> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommitteeMember/addedBy> a owl:ObjectProperty ;
+    rdfs:label "addedBy" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommitteeMember> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/ProgramCommitteeMember/maxPapers> a owl:DatatypeProperty ;
+    rdfs:label "maxPapers" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/ProgramCommitteeMember> .
+
+<urn:llm4vkg:cmt_structured:property/Review/ID> a owl:ObjectProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Review> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Document> .
+
+<urn:llm4vkg:cmt_structured:property/Review/TYPE> a owl:DatatypeProperty ;
+    rdfs:label "TYPE" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Review> .
+
+<urn:llm4vkg:cmt_structured:property/Review/comment> a owl:DatatypeProperty ;
+    rdfs:label "comment" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Review> .
+
+<urn:llm4vkg:cmt_structured:property/Review/writtenBy> a owl:ObjectProperty ;
+    rdfs:label "writtenBy" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/Review> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/SubjectArea/ID> a owl:DatatypeProperty ;
+    rdfs:label "ID" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/SubjectArea> .
+
+<urn:llm4vkg:cmt_structured:property/assignReviewer/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/assignReviewer> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/assignReviewer/Reviewer> a owl:ObjectProperty ;
+    rdfs:label "Reviewer" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/assignReviewer> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/assignedTo/Paper> a owl:ObjectProperty ;
+    rdfs:label "Paper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/assignedTo> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/assignedTo/Reviewer> a owl:ObjectProperty ;
+    rdfs:label "Reviewer" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/assignedTo> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/co-writePaper/Co-author> a owl:ObjectProperty ;
+    rdfs:label "Co-author" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/co-writePaper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/co-writePaper/Paper> a owl:ObjectProperty ;
+    rdfs:label "Paper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/co-writePaper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/detailsEnteredBy/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/detailsEnteredBy> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/detailsEnteredBy/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/detailsEnteredBy> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/enableVirtualMeeting/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/enableVirtualMeeting> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/enableVirtualMeeting/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/enableVirtualMeeting> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/endReview/ProgramCommitteeChair> a owl:ObjectProperty ;
+    rdfs:label "ProgramCommitteeChair" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/endReview> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/ProgramCommitteeChair> .
+
+<urn:llm4vkg:cmt_structured:property/endReview/Review> a owl:ObjectProperty ;
+    rdfs:label "Review" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/endReview> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Review> .
+
+<urn:llm4vkg:cmt_structured:property/enterReviewCriteria/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/enterReviewCriteria> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/enterReviewCriteria/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/enterReviewCriteria> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/finalizePaperAssignment/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/finalizePaperAssignment> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/finalizePaperAssignment/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/finalizePaperAssignment> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/hardcopyMailingManifestsP/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hardcopyMailingManifestsP> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/hardcopyMailingManifestsP/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hardcopyMailingManifestsP> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/hasConferenceMember/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasConferenceMember> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/hasConferenceMember/ConferenceMember> a owl:ObjectProperty ;
+    rdfs:label "ConferenceMember" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasConferenceMember> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/hasConflictOfInterest/Document> a owl:ObjectProperty ;
+    rdfs:label "Document" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasConflictOfInterest> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Document> .
+
+<urn:llm4vkg:cmt_structured:property/hasConflictOfInterest/Person> a owl:ObjectProperty ;
+    rdfs:label "Person" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasConflictOfInterest> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/hasProgramCommitteeMember/ProgramCommittee> a owl:ObjectProperty ;
+    rdfs:label "ProgramCommittee" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasProgramCommitteeMember> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/ProgramCommittee> .
+
+<urn:llm4vkg:cmt_structured:property/hasProgramCommitteeMember/ProgramCommitteeMember> a owl:DatatypeProperty ;
+    rdfs:label "ProgramCommitteeMember" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasProgramCommitteeMember> .
+
+<urn:llm4vkg:cmt_structured:property/hasSubjectArea/Paper> a owl:ObjectProperty ;
+    rdfs:label "Paper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasSubjectArea> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/hasSubjectArea/SubjectArea> a owl:ObjectProperty ;
+    rdfs:label "SubjectArea" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/hasSubjectArea> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/SubjectArea> .
+
+<urn:llm4vkg:cmt_structured:property/markConflictOfInterest/ConferenceMember> a owl:DatatypeProperty ;
+    rdfs:label "ConferenceMember" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/markConflictOfInterest> .
+
+<urn:llm4vkg:cmt_structured:property/markConflictOfInterest/Paper> a owl:ObjectProperty ;
+    rdfs:label "Paper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/markConflictOfInterest> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/paperAssignmentToolsRunBy/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/paperAssignmentToolsRunBy> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/paperAssignmentToolsRunBy/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/paperAssignmentToolsRunBy> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/readByReviewer/Paper> a owl:ObjectProperty ;
+    rdfs:label "Paper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/readByReviewer> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:property/readByReviewer/Reviewer> a owl:ObjectProperty ;
+    rdfs:label "Reviewer" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/readByReviewer> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/reviewerBiddingStartedBy/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/reviewerBiddingStartedBy> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/reviewerBiddingStartedBy/Conference> a owl:ObjectProperty ;
+    rdfs:label "Conference" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/reviewerBiddingStartedBy> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Conference> .
+
+<urn:llm4vkg:cmt_structured:property/setMaxPapers/Administrator> a owl:ObjectProperty ;
+    rdfs:label "Administrator" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/setMaxPapers> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Administrator> .
+
+<urn:llm4vkg:cmt_structured:property/setMaxPapers/ProgramCommitteeMember> a owl:DatatypeProperty ;
+    rdfs:label "ProgramCommitteeMember" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/setMaxPapers> .
+
+<urn:llm4vkg:cmt_structured:property/submitPaper/Author> a owl:ObjectProperty ;
+    rdfs:label "Author" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/submitPaper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Person> .
+
+<urn:llm4vkg:cmt_structured:property/submitPaper/Paper> a owl:ObjectProperty ;
+    rdfs:label "Paper" ;
+    rdfs:domain <urn:llm4vkg:cmt_structured:class/submitPaper> ;
+    rdfs:range <urn:llm4vkg:cmt_structured:class/Paper> .
+
+<urn:llm4vkg:cmt_structured:class/Preference> a owl:Class ;
+    rdfs:label "Preference" .
+
+<urn:llm4vkg:cmt_structured:class/SubjectArea> a owl:Class ;
+    rdfs:label "Subjectarea" .
+
+<urn:llm4vkg:cmt_structured:class/assignReviewer> a owl:Class ;
+    rdfs:label "Assignreviewer" .
+
+<urn:llm4vkg:cmt_structured:class/assignedTo> a owl:Class ;
+    rdfs:label "Assignedto" .
+
+<urn:llm4vkg:cmt_structured:class/co-writePaper> a owl:Class ;
+    rdfs:label "CoWritepaper" .
+
+<urn:llm4vkg:cmt_structured:class/detailsEnteredBy> a owl:Class ;
+    rdfs:label "Detailsenteredby" .
+
+<urn:llm4vkg:cmt_structured:class/enableVirtualMeeting> a owl:Class ;
+    rdfs:label "Enablevirtualmeeting" .
+
+<urn:llm4vkg:cmt_structured:class/endReview> a owl:Class ;
+    rdfs:label "Endreview" .
+
+<urn:llm4vkg:cmt_structured:class/enterReviewCriteria> a owl:Class ;
+    rdfs:label "Enterreviewcriteria" .
+
+<urn:llm4vkg:cmt_structured:class/finalizePaperAssignment> a owl:Class ;
+    rdfs:label "Finalizepaperassignment" .
+
+<urn:llm4vkg:cmt_structured:class/hardcopyMailingManifestsP> a owl:Class ;
+    rdfs:label "Hardcopymailingmanifestsp" .
+
+<urn:llm4vkg:cmt_structured:class/hasConferenceMember> a owl:Class ;
+    rdfs:label "Hasconferencemember" .
+
+<urn:llm4vkg:cmt_structured:class/hasConflictOfInterest> a owl:Class ;
+    rdfs:label "Hasconflictofinterest" .
+
+<urn:llm4vkg:cmt_structured:class/hasProgramCommitteeMember> a owl:Class ;
+    rdfs:label "Hasprogramcommitteemember" .
+
+<urn:llm4vkg:cmt_structured:class/hasSubjectArea> a owl:Class ;
+    rdfs:label "Hassubjectarea" .
+
+<urn:llm4vkg:cmt_structured:class/markConflictOfInterest> a owl:Class ;
+    rdfs:label "Markconflictofinterest" .
+
+<urn:llm4vkg:cmt_structured:class/paperAssignmentToolsRunBy> a owl:Class ;
+    rdfs:label "Paperassignmenttoolsrunby" .
+
+<urn:llm4vkg:cmt_structured:class/readByReviewer> a owl:Class ;
+    rdfs:label "Readbyreviewer" .
+
+<urn:llm4vkg:cmt_structured:class/reviewerBiddingStartedBy> a owl:Class ;
+    rdfs:label "Reviewerbiddingstartedby" .
+
+<urn:llm4vkg:cmt_structured:class/setMaxPapers> a owl:Class ;
+    rdfs:label "Setmaxpaper" .
+
+<urn:llm4vkg:cmt_structured:class/submitPaper> a owl:Class ;
+    rdfs:label "Submitpaper" .
+
+<urn:llm4vkg:cmt_structured:class/Acceptance> a owl:Class ;
+    rdfs:label "Acceptance" .
+
+<urn:llm4vkg:cmt_structured:class/Bid> a owl:Class ;
+    rdfs:label "Bid" .
+
+<urn:llm4vkg:cmt_structured:class/ProgramCommittee> a owl:Class ;
+    rdfs:label "Programcommittee" .
+
+<urn:llm4vkg:cmt_structured:class/ProgramCommitteeMember> a owl:Class ;
+    rdfs:label "Programcommitteemember" .
+
+<urn:llm4vkg:cmt_structured:class/Document> a owl:Class ;
+    rdfs:label "Document" .
+
+<urn:llm4vkg:cmt_structured:class/ProgramCommitteeChair> a owl:Class ;
+    rdfs:label "Programcommitteechair" .
+
+<urn:llm4vkg:cmt_structured:class/Review> a owl:Class ;
+    rdfs:label "Review" .
+
+<urn:llm4vkg:cmt_structured:class/Administrator> a owl:Class ;
+    rdfs:label "Administrator" .
+
+<urn:llm4vkg:cmt_structured:class/Conference> a owl:Class ;
+    rdfs:label "Conference" .
+
+<urn:llm4vkg:cmt_structured:class/Paper> a owl:Class ;
+    rdfs:label "Paper" .
+
+<urn:llm4vkg:cmt_structured:class/Person> a owl:Class ;
+    rdfs:label "Person" .
+

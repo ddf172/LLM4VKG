@@ -1,0 +1,859 @@
+dataset,method,source,expected,position,predicted,label,correct
+cmt_structured,bge,Conference,http://cmt#Conference,1,http://cmt#Conference,highly matching,1
+cmt_structured,bge,Document,http://cmt#Document,1,http://cmt#Document,highly matching,1
+cmt_structured,bge,Person,http://cmt#Person,1,http://cmt#Person,highly matching,1
+cmt_structured,bge,ProgramCommittee,http://cmt#ProgramCommittee,1,http://cmt#ProgramCommittee,highly matching,1
+cmt_structured,bge,ProgramCommitteeChair,http://cmt#ProgramCommitteeChair,1,http://cmt#ProgramCommitteeChair,highly matching,1
+cmt_structured,bge,ProgramCommitteeMember,http://cmt#ProgramCommitteeMember,1,http://cmt#ProgramCommitteeMember,highly matching,1
+cmt_structured,bge,Review,http://cmt#Review,2,http://conference#Review,highly matching,0
+cmt_structured,bge,Conference.siteURL,http://cmt#siteURL,1,http://cmt#siteURL,highly matching,1
+cmt_structured,bge,Conference.date,http://cmt#date,1,http://cmt#date,highly matching,1
+cmt_structured,bge,Conference.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,bge,Person.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,bge,Person.email,http://cmt#email,1,http://cmt#email,highly matching,1
+cmt_structured,bge,ProgramCommittee.label,http://www.w3.org/2000/01/rdf-schema#label,,http://cmt#title,highly matching,0
+cmt_structured,bge,Review.comment,http://www.w3.org/2000/01/rdf-schema#comment,,http://cmt#review,highly matching,0
+cmt_structured,baseline,Conference,http://cmt#Conference,1,http://cmt#Conference,highly matching,1
+cmt_structured,baseline,Document,http://cmt#Document,1,http://cmt#Document,highly matching,1
+cmt_structured,baseline,Person,http://cmt#Person,1,http://cmt#Person,highly matching,1
+cmt_structured,baseline,ProgramCommittee,http://cmt#ProgramCommittee,1,http://cmt#ProgramCommittee,highly matching,1
+cmt_structured,baseline,ProgramCommitteeChair,http://cmt#ProgramCommitteeChair,1,http://cmt#ProgramCommitteeChair,highly matching,1
+cmt_structured,baseline,ProgramCommitteeMember,http://cmt#ProgramCommitteeMember,1,http://cmt#ProgramCommitteeMember,highly matching,1
+cmt_structured,baseline,Review,http://cmt#Review,2,http://cmt#Review,highly matching,1
+cmt_structured,baseline,Conference.siteURL,http://cmt#siteURL,1,http://cmt#siteURL,highly matching,1
+cmt_structured,baseline,Conference.date,http://cmt#date,1,http://cmt#date,highly matching,1
+cmt_structured,baseline,Conference.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,baseline,Person.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,baseline,Person.email,http://cmt#email,1,http://cmt#email,highly matching,1
+cmt_structured,baseline,ProgramCommittee.label,http://www.w3.org/2000/01/rdf-schema#label,,,mismatched,0
+cmt_structured,baseline,Review.comment,http://www.w3.org/2000/01/rdf-schema#comment,,http://cmt#review,moderately matching,0
+cmt_structured,context,Conference,http://cmt#Conference,1,http://cmt#Conference,highly matching,1
+cmt_structured,context,Document,http://cmt#Document,1,http://cmt#Document,highly matching,1
+cmt_structured,context,Person,http://cmt#Person,1,http://cmt#Person,highly matching,1
+cmt_structured,context,ProgramCommittee,http://cmt#ProgramCommittee,1,http://cmt#ProgramCommittee,highly matching,1
+cmt_structured,context,ProgramCommitteeChair,http://cmt#ProgramCommitteeChair,1,http://cmt#ProgramCommitteeChair,highly matching,1
+cmt_structured,context,ProgramCommitteeMember,http://cmt#ProgramCommitteeMember,1,http://cmt#ProgramCommitteeMember,highly matching,1
+cmt_structured,context,Review,http://cmt#Review,2,http://cmt#Review,highly matching,1
+cmt_structured,context,Conference.siteURL,http://cmt#siteURL,1,http://cmt#siteURL,highly matching,1
+cmt_structured,context,Conference.date,http://cmt#date,1,http://cmt#date,highly matching,1
+cmt_structured,context,Conference.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,context,Person.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,context,Person.email,http://cmt#email,1,http://cmt#email,highly matching,1
+cmt_structured,context,ProgramCommittee.label,http://www.w3.org/2000/01/rdf-schema#label,,,mismatched,0
+cmt_structured,context,Review.comment,http://www.w3.org/2000/01/rdf-schema#comment,,http://cmt#review,moderately matching,0
+cmt_structured,reverse,Conference,http://cmt#Conference,1,http://cmt#Conference,,1
+cmt_structured,reverse,Document,http://cmt#Document,1,http://cmt#Document,,1
+cmt_structured,reverse,Person,http://cmt#Person,1,http://cmt#Person,,1
+cmt_structured,reverse,ProgramCommittee,http://cmt#ProgramCommittee,1,http://cmt#ProgramCommittee,,1
+cmt_structured,reverse,ProgramCommitteeChair,http://cmt#ProgramCommitteeChair,1,http://cmt#ProgramCommitteeChair,,1
+cmt_structured,reverse,ProgramCommitteeMember,http://cmt#ProgramCommitteeMember,1,http://cmt#ProgramCommitteeMember,,1
+cmt_structured,reverse,Review,http://cmt#Review,2,http://cmt#Review,,1
+cmt_structured,reverse,Conference.siteURL,http://cmt#siteURL,1,http://cmt#siteURL,,1
+cmt_structured,reverse,Conference.date,http://cmt#date,1,http://cmt#date,,1
+cmt_structured,reverse,Conference.name,http://cmt#name,1,,,0
+cmt_structured,reverse,Person.name,http://cmt#name,1,,,0
+cmt_structured,reverse,Person.email,http://cmt#email,1,http://cmt#email,,1
+cmt_structured,reverse,ProgramCommittee.label,http://www.w3.org/2000/01/rdf-schema#label,,,,0
+cmt_structured,reverse,Review.comment,http://www.w3.org/2000/01/rdf-schema#comment,,,,0
+cmt_structured,profiles,Conference,http://cmt#Conference,1,http://cmt#Conference,highly matching,1
+cmt_structured,profiles,Document,http://cmt#Document,1,http://cmt#Document,highly matching,1
+cmt_structured,profiles,Person,http://cmt#Person,1,http://cmt#Person,highly matching,1
+cmt_structured,profiles,ProgramCommittee,http://cmt#ProgramCommittee,1,http://cmt#ProgramCommittee,highly matching,1
+cmt_structured,profiles,ProgramCommitteeChair,http://cmt#ProgramCommitteeChair,1,http://cmt#ProgramCommitteeChair,highly matching,1
+cmt_structured,profiles,ProgramCommitteeMember,http://cmt#ProgramCommitteeMember,1,http://cmt#ProgramCommitteeMember,highly matching,1
+cmt_structured,profiles,Review,http://cmt#Review,2,http://cmt#Review,highly matching,1
+cmt_structured,profiles,Conference.siteURL,http://cmt#siteURL,1,http://cmt#siteURL,highly matching,1
+cmt_structured,profiles,Conference.date,http://cmt#date,1,http://cmt#date,highly matching,1
+cmt_structured,profiles,Conference.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,profiles,Person.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,profiles,Person.email,http://cmt#email,1,http://cmt#email,highly matching,1
+cmt_structured,profiles,ProgramCommittee.label,http://www.w3.org/2000/01/rdf-schema#label,,,mismatched,0
+cmt_structured,profiles,Review.comment,http://www.w3.org/2000/01/rdf-schema#comment,,http://cmt#review,moderately matching,0
+cmt_structured,annotations,Conference,http://cmt#Conference,1,http://cmt#Conference,highly matching,1
+cmt_structured,annotations,Document,http://cmt#Document,1,http://cmt#Document,highly matching,1
+cmt_structured,annotations,Person,http://cmt#Person,1,http://cmt#Person,highly matching,1
+cmt_structured,annotations,ProgramCommittee,http://cmt#ProgramCommittee,1,http://cmt#ProgramCommittee,highly matching,1
+cmt_structured,annotations,ProgramCommitteeChair,http://cmt#ProgramCommitteeChair,1,http://cmt#ProgramCommitteeChair,highly matching,1
+cmt_structured,annotations,ProgramCommitteeMember,http://cmt#ProgramCommitteeMember,1,http://cmt#ProgramCommitteeMember,highly matching,1
+cmt_structured,annotations,Review,http://cmt#Review,2,http://cmt#Review,highly matching,1
+cmt_structured,annotations,Conference.siteURL,http://cmt#siteURL,1,http://cmt#siteURL,highly matching,1
+cmt_structured,annotations,Conference.date,http://cmt#date,1,http://cmt#date,highly matching,1
+cmt_structured,annotations,Conference.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,annotations,Person.name,http://cmt#name,1,http://cmt#name,highly matching,1
+cmt_structured,annotations,Person.email,http://cmt#email,1,http://cmt#email,highly matching,1
+cmt_structured,annotations,ProgramCommittee.label,http://www.w3.org/2000/01/rdf-schema#label,12,http://www.w3.org/2000/01/rdf-schema#label,highly matching,1
+cmt_structured,annotations,Review.comment,http://www.w3.org/2000/01/rdf-schema#comment,13,http://www.w3.org/2000/01/rdf-schema#comment,highly matching,1
+sigkdd_renamed,bge,abstracts,http://sigkdd#Abstract,1,http://sigkdd#Abstract,highly matching,1
+sigkdd_renamed,bge,author_paper_students,http://sigkdd#Author_of_paper_student,1,http://sigkdd#Author_of_paper_student,highly matching,1
+sigkdd_renamed,bge,authors,http://sigkdd#Author,1,http://sigkdd#Author,highly matching,1
+sigkdd_renamed,bge,conferences,http://sigkdd#Conference,1,http://sigkdd#Conference,highly matching,1
+sigkdd_renamed,bge,documents,http://sigkdd#Document,1,http://sigkdd#Document,highly matching,1
+sigkdd_renamed,bge,listeners,http://sigkdd#Listener,1,http://sigkdd#Listener,highly matching,1
+sigkdd_renamed,bge,papers,http://sigkdd#Paper,1,http://sigkdd#Paper,highly matching,1
+sigkdd_renamed,bge,persons,http://sigkdd#Person,1,http://sigkdd#Person,highly matching,1
+sigkdd_renamed,bge,program_chairs,http://sigkdd#Program_Chair,1,http://sigkdd#Program_Chair,highly matching,1
+sigkdd_renamed,bge,program_committee_members,http://sigkdd#Program_Committee_member,1,http://sigkdd#Program_Committee_member,highly matching,1
+sigkdd_renamed,bge,program_committees,http://sigkdd#Program_Committee,1,http://sigkdd#Program_Committee,highly matching,1
+sigkdd_renamed,bge,registration_fees,http://sigkdd#Registration_fee,1,http://sigkdd#Registration_fee,highly matching,1
+sigkdd_renamed,bge,reviews,http://sigkdd#Review,1,http://sigkdd#Review,highly matching,1
+sigkdd_renamed,bge,sponzor_fees,http://sigkdd#Sponzor_fee,1,http://sigkdd#Sponzor_fee,highly matching,1
+sigkdd_renamed,bge,abstracts.title,http://sigkdd#hasTitle,2,http://sigkdd#Name_of_sponsor,highly matching,0
+sigkdd_renamed,bge,conferences.start_conference,http://sigkdd#Start_of_conference,1,http://sigkdd#Start_of_conference,highly matching,1
+sigkdd_renamed,bge,conferences.city_conference,http://sigkdd#City_of_conference,1,http://sigkdd#City_of_conference,highly matching,1
+sigkdd_renamed,bge,conferences.name_conference,http://sigkdd#Name_of_conference,1,http://sigkdd#Name_of_conference,highly matching,1
+sigkdd_renamed,bge,e_mails.value,http://sigkdd#E-mail,1,http://sigkdd#E-mail,highly matching,1
+sigkdd_renamed,bge,papers.title,http://sigkdd#hasTitle,2,http://sigkdd#Name_of_sponsor,highly matching,0
+sigkdd_renamed,bge,persons.name,http://sigkdd#Name,1,http://sigkdd#Name,highly matching,1
+sigkdd_renamed,bge,program_committees.label,http://www.w3.org/2000/01/rdf-schema#label,,http://sigkdd#Name_of_sponsor,highly matching,0
+sigkdd_renamed,bge,reviews.text,http://sigkdd#hasText,1,http://sigkdd#hasText,highly matching,1
+sigkdd_renamed,baseline,abstracts,http://sigkdd#Abstract,1,http://sigkdd#Abstract,highly matching,1
+sigkdd_renamed,baseline,author_paper_students,http://sigkdd#Author_of_paper_student,1,http://sigkdd#Author_of_paper_student,highly matching,1
+sigkdd_renamed,baseline,authors,http://sigkdd#Author,1,http://sigkdd#Author,highly matching,1
+sigkdd_renamed,baseline,conferences,http://sigkdd#Conference,1,http://sigkdd#Conference,highly matching,1
+sigkdd_renamed,baseline,documents,http://sigkdd#Document,1,http://sigkdd#Document,highly matching,1
+sigkdd_renamed,baseline,listeners,http://sigkdd#Listener,1,http://sigkdd#Listener,highly matching,1
+sigkdd_renamed,baseline,papers,http://sigkdd#Paper,1,http://sigkdd#Paper,highly matching,1
+sigkdd_renamed,baseline,persons,http://sigkdd#Person,1,http://sigkdd#Person,highly matching,1
+sigkdd_renamed,baseline,program_chairs,http://sigkdd#Program_Chair,1,http://sigkdd#Program_Chair,highly matching,1
+sigkdd_renamed,baseline,program_committee_members,http://sigkdd#Program_Committee_member,1,http://sigkdd#Program_Committee_member,highly matching,1
+sigkdd_renamed,baseline,program_committees,http://sigkdd#Program_Committee,1,http://sigkdd#Program_Committee,highly matching,1
+sigkdd_renamed,baseline,registration_fees,http://sigkdd#Registration_fee,1,http://sigkdd#Registration_fee,highly matching,1
+sigkdd_renamed,baseline,reviews,http://sigkdd#Review,1,http://sigkdd#Review,highly matching,1
+sigkdd_renamed,baseline,sponzor_fees,http://sigkdd#Sponzor_fee,1,http://sigkdd#Sponzor_fee,highly matching,1
+sigkdd_renamed,baseline,abstracts.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,baseline,conferences.start_conference,http://sigkdd#Start_of_conference,1,http://sigkdd#Start_of_conference,highly matching,1
+sigkdd_renamed,baseline,conferences.city_conference,http://sigkdd#City_of_conference,1,http://sigkdd#City_of_conference,highly matching,1
+sigkdd_renamed,baseline,conferences.name_conference,http://sigkdd#Name_of_conference,1,http://sigkdd#Name_of_conference,highly matching,1
+sigkdd_renamed,baseline,e_mails.value,http://sigkdd#E-mail,1,http://sigkdd#E-mail,highly matching,1
+sigkdd_renamed,baseline,papers.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,baseline,persons.name,http://sigkdd#Name,1,http://sigkdd#Name,highly matching,1
+sigkdd_renamed,baseline,program_committees.label,http://www.w3.org/2000/01/rdf-schema#label,,http://sigkdd#Name,moderately matching,0
+sigkdd_renamed,baseline,reviews.text,http://sigkdd#hasText,1,http://sigkdd#hasText,highly matching,1
+sigkdd_renamed,context,abstracts,http://sigkdd#Abstract,1,http://sigkdd#Abstract,highly matching,1
+sigkdd_renamed,context,author_paper_students,http://sigkdd#Author_of_paper_student,1,http://sigkdd#Author_of_paper_student,highly matching,1
+sigkdd_renamed,context,authors,http://sigkdd#Author,1,http://sigkdd#Author,highly matching,1
+sigkdd_renamed,context,conferences,http://sigkdd#Conference,1,http://sigkdd#Conference,highly matching,1
+sigkdd_renamed,context,documents,http://sigkdd#Document,1,http://sigkdd#Document,highly matching,1
+sigkdd_renamed,context,listeners,http://sigkdd#Listener,1,http://sigkdd#Listener,highly matching,1
+sigkdd_renamed,context,papers,http://sigkdd#Paper,1,http://sigkdd#Paper,highly matching,1
+sigkdd_renamed,context,persons,http://sigkdd#Person,1,http://sigkdd#Person,highly matching,1
+sigkdd_renamed,context,program_chairs,http://sigkdd#Program_Chair,1,http://sigkdd#Program_Chair,highly matching,1
+sigkdd_renamed,context,program_committee_members,http://sigkdd#Program_Committee_member,1,http://sigkdd#Program_Committee_member,highly matching,1
+sigkdd_renamed,context,program_committees,http://sigkdd#Program_Committee,1,http://sigkdd#Program_Committee,highly matching,1
+sigkdd_renamed,context,registration_fees,http://sigkdd#Registration_fee,1,http://sigkdd#Registration_fee,highly matching,1
+sigkdd_renamed,context,reviews,http://sigkdd#Review,1,http://sigkdd#Review,highly matching,1
+sigkdd_renamed,context,sponzor_fees,http://sigkdd#Sponzor_fee,1,http://sigkdd#Sponzor_fee,highly matching,1
+sigkdd_renamed,context,abstracts.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,context,conferences.start_conference,http://sigkdd#Start_of_conference,1,http://sigkdd#Start_of_conference,highly matching,1
+sigkdd_renamed,context,conferences.city_conference,http://sigkdd#City_of_conference,1,http://sigkdd#City_of_conference,highly matching,1
+sigkdd_renamed,context,conferences.name_conference,http://sigkdd#Name_of_conference,1,http://sigkdd#Name_of_conference,highly matching,1
+sigkdd_renamed,context,e_mails.value,http://sigkdd#E-mail,1,http://sigkdd#E-mail,highly matching,1
+sigkdd_renamed,context,papers.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,context,persons.name,http://sigkdd#Name,1,http://sigkdd#Name,highly matching,1
+sigkdd_renamed,context,program_committees.label,http://www.w3.org/2000/01/rdf-schema#label,,,mismatched,0
+sigkdd_renamed,context,reviews.text,http://sigkdd#hasText,1,http://sigkdd#hasText,highly matching,1
+sigkdd_renamed,reverse,abstracts,http://sigkdd#Abstract,1,http://sigkdd#Abstract,,1
+sigkdd_renamed,reverse,author_paper_students,http://sigkdd#Author_of_paper_student,1,http://sigkdd#Author_of_paper_student,,1
+sigkdd_renamed,reverse,authors,http://sigkdd#Author,1,http://sigkdd#Author,,1
+sigkdd_renamed,reverse,conferences,http://sigkdd#Conference,1,http://sigkdd#Conference,,1
+sigkdd_renamed,reverse,documents,http://sigkdd#Document,1,http://sigkdd#Document,,1
+sigkdd_renamed,reverse,listeners,http://sigkdd#Listener,1,http://sigkdd#Listener,,1
+sigkdd_renamed,reverse,papers,http://sigkdd#Paper,1,http://sigkdd#Paper,,1
+sigkdd_renamed,reverse,persons,http://sigkdd#Person,1,http://sigkdd#Person,,1
+sigkdd_renamed,reverse,program_chairs,http://sigkdd#Program_Chair,1,http://sigkdd#Program_Chair,,1
+sigkdd_renamed,reverse,program_committee_members,http://sigkdd#Program_Committee_member,1,http://sigkdd#Program_Committee_member,,1
+sigkdd_renamed,reverse,program_committees,http://sigkdd#Program_Committee,1,http://sigkdd#Program_Committee,,1
+sigkdd_renamed,reverse,registration_fees,http://sigkdd#Registration_fee,1,http://sigkdd#Registration_fee,,1
+sigkdd_renamed,reverse,reviews,http://sigkdd#Review,1,http://sigkdd#Review,,1
+sigkdd_renamed,reverse,sponzor_fees,http://sigkdd#Sponzor_fee,1,http://sigkdd#Sponzor_fee,,1
+sigkdd_renamed,reverse,abstracts.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,,1
+sigkdd_renamed,reverse,conferences.start_conference,http://sigkdd#Start_of_conference,1,http://sigkdd#Start_of_conference,,1
+sigkdd_renamed,reverse,conferences.city_conference,http://sigkdd#City_of_conference,1,http://sigkdd#City_of_conference,,1
+sigkdd_renamed,reverse,conferences.name_conference,http://sigkdd#Name_of_conference,1,http://sigkdd#Name_of_conference,,1
+sigkdd_renamed,reverse,e_mails.value,http://sigkdd#E-mail,1,http://sigkdd#E-mail,,1
+sigkdd_renamed,reverse,papers.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,,1
+sigkdd_renamed,reverse,persons.name,http://sigkdd#Name,1,http://sigkdd#Name,,1
+sigkdd_renamed,reverse,program_committees.label,http://www.w3.org/2000/01/rdf-schema#label,,,,0
+sigkdd_renamed,reverse,reviews.text,http://sigkdd#hasText,1,http://sigkdd#hasText,,1
+sigkdd_renamed,profiles,abstracts,http://sigkdd#Abstract,1,http://sigkdd#Abstract,highly matching,1
+sigkdd_renamed,profiles,author_paper_students,http://sigkdd#Author_of_paper_student,1,http://sigkdd#Author_of_paper_student,highly matching,1
+sigkdd_renamed,profiles,authors,http://sigkdd#Author,1,http://sigkdd#Author,highly matching,1
+sigkdd_renamed,profiles,conferences,http://sigkdd#Conference,1,http://sigkdd#Conference,highly matching,1
+sigkdd_renamed,profiles,documents,http://sigkdd#Document,1,http://sigkdd#Document,highly matching,1
+sigkdd_renamed,profiles,listeners,http://sigkdd#Listener,1,http://sigkdd#Listener,highly matching,1
+sigkdd_renamed,profiles,papers,http://sigkdd#Paper,1,http://sigkdd#Paper,highly matching,1
+sigkdd_renamed,profiles,persons,http://sigkdd#Person,1,http://sigkdd#Person,highly matching,1
+sigkdd_renamed,profiles,program_chairs,http://sigkdd#Program_Chair,1,http://sigkdd#Program_Chair,highly matching,1
+sigkdd_renamed,profiles,program_committee_members,http://sigkdd#Program_Committee_member,1,http://sigkdd#Program_Committee_member,highly matching,1
+sigkdd_renamed,profiles,program_committees,http://sigkdd#Program_Committee,1,http://sigkdd#Program_Committee,highly matching,1
+sigkdd_renamed,profiles,registration_fees,http://sigkdd#Registration_fee,1,http://sigkdd#Registration_fee,highly matching,1
+sigkdd_renamed,profiles,reviews,http://sigkdd#Review,1,http://sigkdd#Review,highly matching,1
+sigkdd_renamed,profiles,sponzor_fees,http://sigkdd#Sponzor_fee,1,http://sigkdd#Sponzor_fee,highly matching,1
+sigkdd_renamed,profiles,abstracts.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,profiles,conferences.start_conference,http://sigkdd#Start_of_conference,1,http://sigkdd#Start_of_conference,highly matching,1
+sigkdd_renamed,profiles,conferences.city_conference,http://sigkdd#City_of_conference,1,http://sigkdd#City_of_conference,highly matching,1
+sigkdd_renamed,profiles,conferences.name_conference,http://sigkdd#Name_of_conference,1,http://sigkdd#Name_of_conference,highly matching,1
+sigkdd_renamed,profiles,e_mails.value,http://sigkdd#E-mail,1,http://sigkdd#E-mail,highly matching,1
+sigkdd_renamed,profiles,papers.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,profiles,persons.name,http://sigkdd#Name,1,http://sigkdd#Name,highly matching,1
+sigkdd_renamed,profiles,program_committees.label,http://www.w3.org/2000/01/rdf-schema#label,,,mismatched,0
+sigkdd_renamed,profiles,reviews.text,http://sigkdd#hasText,1,http://sigkdd#hasText,highly matching,1
+sigkdd_renamed,annotations,abstracts,http://sigkdd#Abstract,1,http://sigkdd#Abstract,highly matching,1
+sigkdd_renamed,annotations,author_paper_students,http://sigkdd#Author_of_paper_student,1,http://sigkdd#Author_of_paper_student,highly matching,1
+sigkdd_renamed,annotations,authors,http://sigkdd#Author,1,http://sigkdd#Author,highly matching,1
+sigkdd_renamed,annotations,conferences,http://sigkdd#Conference,1,http://sigkdd#Conference,highly matching,1
+sigkdd_renamed,annotations,documents,http://sigkdd#Document,1,http://sigkdd#Document,highly matching,1
+sigkdd_renamed,annotations,listeners,http://sigkdd#Listener,1,http://sigkdd#Listener,highly matching,1
+sigkdd_renamed,annotations,papers,http://sigkdd#Paper,1,http://sigkdd#Paper,highly matching,1
+sigkdd_renamed,annotations,persons,http://sigkdd#Person,1,http://sigkdd#Person,highly matching,1
+sigkdd_renamed,annotations,program_chairs,http://sigkdd#Program_Chair,1,http://sigkdd#Program_Chair,highly matching,1
+sigkdd_renamed,annotations,program_committee_members,http://sigkdd#Program_Committee_member,1,http://sigkdd#Program_Committee_member,highly matching,1
+sigkdd_renamed,annotations,program_committees,http://sigkdd#Program_Committee,1,http://sigkdd#Program_Committee,highly matching,1
+sigkdd_renamed,annotations,registration_fees,http://sigkdd#Registration_fee,1,http://sigkdd#Registration_fee,highly matching,1
+sigkdd_renamed,annotations,reviews,http://sigkdd#Review,1,http://sigkdd#Review,highly matching,1
+sigkdd_renamed,annotations,sponzor_fees,http://sigkdd#Sponzor_fee,1,http://sigkdd#Sponzor_fee,highly matching,1
+sigkdd_renamed,annotations,abstracts.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,annotations,conferences.start_conference,http://sigkdd#Start_of_conference,1,http://sigkdd#Start_of_conference,highly matching,1
+sigkdd_renamed,annotations,conferences.city_conference,http://sigkdd#City_of_conference,1,http://sigkdd#City_of_conference,highly matching,1
+sigkdd_renamed,annotations,conferences.name_conference,http://sigkdd#Name_of_conference,1,http://sigkdd#Name_of_conference,highly matching,1
+sigkdd_renamed,annotations,e_mails.value,http://sigkdd#E-mail,1,http://sigkdd#E-mail,highly matching,1
+sigkdd_renamed,annotations,papers.title,http://sigkdd#hasTitle,2,http://sigkdd#hasTitle,highly matching,1
+sigkdd_renamed,annotations,persons.name,http://sigkdd#Name,1,http://sigkdd#Name,highly matching,1
+sigkdd_renamed,annotations,program_committees.label,http://www.w3.org/2000/01/rdf-schema#label,19,http://www.w3.org/2000/01/rdf-schema#label,highly matching,1
+sigkdd_renamed,annotations,reviews.text,http://sigkdd#hasText,1,http://sigkdd#hasText,highly matching,1
+chinook,bge,album,http://example.org/ontology#Album,1,http://example.org/ontology#Album,highly matching,1
+chinook,bge,artist,http://example.org/ontology#Artist,1,http://example.org/ontology#Artist,highly matching,1
+chinook,bge,customer,http://example.org/ontology#Customer,1,http://example.org/ontology#Customer,highly matching,1
+chinook,bge,employee,http://example.org/ontology#Employee,1,http://example.org/ontology#Employee,highly matching,1
+chinook,bge,genre,http://example.org/ontology#Genre,1,http://example.org/ontology#Genre,highly matching,1
+chinook,bge,invoice,http://example.org/ontology#Invoice,1,http://example.org/ontology#Invoice,highly matching,1
+chinook,bge,invoice_line,http://example.org/ontology#InvoiceLine,2,http://example.org/ontology#InvoiceLine_hasInvoice,highly matching,0
+chinook,bge,media_type,http://example.org/ontology#MediaType,1,http://example.org/ontology#MediaType,highly matching,1
+chinook,bge,playlist,http://example.org/ontology#Playlist,1,http://example.org/ontology#Playlist,highly matching,1
+chinook,bge,playlist_track,http://example.org/ontology#PlaylistTrack,4,http://example.org/ontology#PlaylistTrack_hasTrack,highly matching,0
+chinook,bge,track,http://example.org/ontology#Track,1,http://example.org/ontology#Track,highly matching,1
+chinook,bge,album.album_id,http://example.org/ontology#Album_AlbumId,1,http://example.org/ontology#Album_AlbumId,highly matching,1
+chinook,bge,album.title,http://example.org/ontology#Album_Title,1,http://example.org/ontology#Album_Title,highly matching,1
+chinook,bge,artist.artist_id,http://example.org/ontology#Artist_ArtistId,1,http://example.org/ontology#Artist_ArtistId,highly matching,1
+chinook,bge,artist.name,http://example.org/ontology#Artist_Name,1,http://example.org/ontology#Artist_Name,highly matching,1
+chinook,bge,customer.customer_id,http://example.org/ontology#Customer_CustomerId,1,http://example.org/ontology#Customer_CustomerId,highly matching,1
+chinook,bge,customer.first_name,http://example.org/ontology#Customer_FirstName,1,http://example.org/ontology#Customer_FirstName,highly matching,1
+chinook,bge,customer.last_name,http://example.org/ontology#Customer_LastName,1,http://example.org/ontology#Customer_LastName,highly matching,1
+chinook,bge,customer.company,http://example.org/ontology#Customer_Company,1,http://example.org/ontology#Customer_Company,highly matching,1
+chinook,bge,customer.address,http://example.org/ontology#Customer_Address,1,http://example.org/ontology#Customer_Address,highly matching,1
+chinook,bge,customer.city,http://example.org/ontology#Customer_City,1,http://example.org/ontology#Customer_City,highly matching,1
+chinook,bge,customer.state,http://example.org/ontology#Customer_State,1,http://example.org/ontology#Customer_State,highly matching,1
+chinook,bge,customer.country,http://example.org/ontology#Customer_Country,1,http://example.org/ontology#Customer_Country,highly matching,1
+chinook,bge,customer.postal_code,http://example.org/ontology#Customer_PostalCode,1,http://example.org/ontology#Customer_PostalCode,highly matching,1
+chinook,bge,customer.phone,http://example.org/ontology#Customer_Phone,1,http://example.org/ontology#Customer_Phone,highly matching,1
+chinook,bge,customer.fax,http://example.org/ontology#Customer_Fax,1,http://example.org/ontology#Customer_Fax,highly matching,1
+chinook,bge,customer.email,http://example.org/ontology#Customer_Email,1,http://example.org/ontology#Customer_Email,highly matching,1
+chinook,bge,employee.employee_id,http://example.org/ontology#Employee_EmployeeId,1,http://example.org/ontology#Employee_EmployeeId,highly matching,1
+chinook,bge,employee.last_name,http://example.org/ontology#Employee_LastName,1,http://example.org/ontology#Employee_LastName,highly matching,1
+chinook,bge,employee.first_name,http://example.org/ontology#Employee_FirstName,1,http://example.org/ontology#Employee_FirstName,highly matching,1
+chinook,bge,employee.title,http://example.org/ontology#Employee_Title,1,http://example.org/ontology#Employee_Title,highly matching,1
+chinook,bge,employee.birth_date,http://example.org/ontology#Employee_BirthDate,1,http://example.org/ontology#Employee_BirthDate,highly matching,1
+chinook,bge,employee.hire_date,http://example.org/ontology#Employee_HireDate,1,http://example.org/ontology#Employee_HireDate,highly matching,1
+chinook,bge,employee.address,http://example.org/ontology#Employee_Address,1,http://example.org/ontology#Employee_Address,highly matching,1
+chinook,bge,employee.city,http://example.org/ontology#Employee_City,1,http://example.org/ontology#Employee_City,highly matching,1
+chinook,bge,employee.state,http://example.org/ontology#Employee_State,1,http://example.org/ontology#Employee_State,highly matching,1
+chinook,bge,employee.country,http://example.org/ontology#Employee_Country,1,http://example.org/ontology#Employee_Country,highly matching,1
+chinook,bge,employee.postal_code,http://example.org/ontology#Employee_PostalCode,1,http://example.org/ontology#Employee_PostalCode,highly matching,1
+chinook,bge,employee.phone,http://example.org/ontology#Employee_Phone,1,http://example.org/ontology#Employee_Phone,highly matching,1
+chinook,bge,employee.fax,http://example.org/ontology#Employee_Fax,1,http://example.org/ontology#Employee_Fax,highly matching,1
+chinook,bge,employee.email,http://example.org/ontology#Employee_Email,1,http://example.org/ontology#Employee_Email,highly matching,1
+chinook,bge,genre.genre_id,http://example.org/ontology#Genre_GenreId,1,http://example.org/ontology#Genre_GenreId,highly matching,1
+chinook,bge,genre.name,http://example.org/ontology#Genre_Name,1,http://example.org/ontology#Genre_Name,highly matching,1
+chinook,bge,invoice.invoice_id,http://example.org/ontology#Invoice_InvoiceId,1,http://example.org/ontology#Invoice_InvoiceId,highly matching,1
+chinook,bge,invoice.invoice_date,http://example.org/ontology#Invoice_InvoiceDate,1,http://example.org/ontology#Invoice_InvoiceDate,highly matching,1
+chinook,bge,invoice.billing_address,http://example.org/ontology#Invoice_BillingAddress,1,http://example.org/ontology#Invoice_BillingAddress,highly matching,1
+chinook,bge,invoice.billing_city,http://example.org/ontology#Invoice_BillingCity,1,http://example.org/ontology#Invoice_BillingCity,highly matching,1
+chinook,bge,invoice.billing_state,http://example.org/ontology#Invoice_BillingState,1,http://example.org/ontology#Invoice_BillingState,highly matching,1
+chinook,bge,invoice.billing_country,http://example.org/ontology#Invoice_BillingCountry,1,http://example.org/ontology#Invoice_BillingCountry,highly matching,1
+chinook,bge,invoice.billing_postal_code,http://example.org/ontology#Invoice_BillingPostalCode,1,http://example.org/ontology#Invoice_BillingPostalCode,highly matching,1
+chinook,bge,invoice.total,http://example.org/ontology#Invoice_Total,1,http://example.org/ontology#Invoice_Total,highly matching,1
+chinook,bge,invoice_line.invoice_line_id,http://example.org/ontology#InvoiceLine_InvoiceLineId,1,http://example.org/ontology#InvoiceLine_InvoiceLineId,highly matching,1
+chinook,bge,invoice_line.unit_price,http://example.org/ontology#InvoiceLine_UnitPrice,1,http://example.org/ontology#InvoiceLine_UnitPrice,highly matching,1
+chinook,bge,invoice_line.quantity,http://example.org/ontology#InvoiceLine_Quantity,1,http://example.org/ontology#InvoiceLine_Quantity,highly matching,1
+chinook,bge,media_type.media_type_id,http://example.org/ontology#MediaType_MediaTypeId,1,http://example.org/ontology#MediaType_MediaTypeId,highly matching,1
+chinook,bge,media_type.name,http://example.org/ontology#MediaType_Name,1,http://example.org/ontology#MediaType_Name,highly matching,1
+chinook,bge,playlist.playlist_id,http://example.org/ontology#Playlist_PlaylistId,1,http://example.org/ontology#Playlist_PlaylistId,highly matching,1
+chinook,bge,playlist.name,http://example.org/ontology#Playlist_Name,1,http://example.org/ontology#Playlist_Name,highly matching,1
+chinook,bge,track.track_id,http://example.org/ontology#Track_TrackId,1,http://example.org/ontology#Track_TrackId,highly matching,1
+chinook,bge,track.name,http://example.org/ontology#Track_Name,1,http://example.org/ontology#Track_Name,highly matching,1
+chinook,bge,track.composer,http://example.org/ontology#Track_Composer,1,http://example.org/ontology#Track_Composer,highly matching,1
+chinook,bge,track.milliseconds,http://example.org/ontology#Track_Milliseconds,1,http://example.org/ontology#Track_Milliseconds,highly matching,1
+chinook,bge,track.bytes,http://example.org/ontology#Track_Bytes,1,http://example.org/ontology#Track_Bytes,highly matching,1
+chinook,bge,track.unit_price,http://example.org/ontology#Track_UnitPrice,1,http://example.org/ontology#Track_UnitPrice,highly matching,1
+chinook,baseline,album,http://example.org/ontology#Album,1,http://example.org/ontology#Album,highly matching,1
+chinook,baseline,artist,http://example.org/ontology#Artist,1,http://example.org/ontology#Artist,highly matching,1
+chinook,baseline,customer,http://example.org/ontology#Customer,1,http://example.org/ontology#Customer,highly matching,1
+chinook,baseline,employee,http://example.org/ontology#Employee,1,http://example.org/ontology#Employee,highly matching,1
+chinook,baseline,genre,http://example.org/ontology#Genre,1,http://example.org/ontology#Genre,highly matching,1
+chinook,baseline,invoice,http://example.org/ontology#Invoice,1,http://example.org/ontology#Invoice,highly matching,1
+chinook,baseline,invoice_line,http://example.org/ontology#InvoiceLine,2,http://example.org/ontology#InvoiceLine,highly matching,1
+chinook,baseline,media_type,http://example.org/ontology#MediaType,1,http://example.org/ontology#MediaType,highly matching,1
+chinook,baseline,playlist,http://example.org/ontology#Playlist,1,http://example.org/ontology#Playlist,highly matching,1
+chinook,baseline,playlist_track,http://example.org/ontology#PlaylistTrack,4,http://example.org/ontology#PlaylistTrack,highly matching,1
+chinook,baseline,track,http://example.org/ontology#Track,1,http://example.org/ontology#Track,highly matching,1
+chinook,baseline,album.album_id,http://example.org/ontology#Album_AlbumId,1,http://example.org/ontology#Album_AlbumId,highly matching,1
+chinook,baseline,album.title,http://example.org/ontology#Album_Title,1,http://example.org/ontology#Album_Title,highly matching,1
+chinook,baseline,artist.artist_id,http://example.org/ontology#Artist_ArtistId,1,http://example.org/ontology#Artist_ArtistId,highly matching,1
+chinook,baseline,artist.name,http://example.org/ontology#Artist_Name,1,http://example.org/ontology#Artist_Name,highly matching,1
+chinook,baseline,customer.customer_id,http://example.org/ontology#Customer_CustomerId,1,http://example.org/ontology#Customer_CustomerId,highly matching,1
+chinook,baseline,customer.first_name,http://example.org/ontology#Customer_FirstName,1,http://example.org/ontology#Customer_FirstName,highly matching,1
+chinook,baseline,customer.last_name,http://example.org/ontology#Customer_LastName,1,http://example.org/ontology#Customer_LastName,highly matching,1
+chinook,baseline,customer.company,http://example.org/ontology#Customer_Company,1,http://example.org/ontology#Customer_Company,highly matching,1
+chinook,baseline,customer.address,http://example.org/ontology#Customer_Address,1,http://example.org/ontology#Customer_Address,highly matching,1
+chinook,baseline,customer.city,http://example.org/ontology#Customer_City,1,http://example.org/ontology#Customer_City,highly matching,1
+chinook,baseline,customer.state,http://example.org/ontology#Customer_State,1,http://example.org/ontology#Customer_State,highly matching,1
+chinook,baseline,customer.country,http://example.org/ontology#Customer_Country,1,http://example.org/ontology#Customer_Country,highly matching,1
+chinook,baseline,customer.postal_code,http://example.org/ontology#Customer_PostalCode,1,http://example.org/ontology#Customer_PostalCode,highly matching,1
+chinook,baseline,customer.phone,http://example.org/ontology#Customer_Phone,1,http://example.org/ontology#Customer_Phone,highly matching,1
+chinook,baseline,customer.fax,http://example.org/ontology#Customer_Fax,1,http://example.org/ontology#Customer_Fax,highly matching,1
+chinook,baseline,customer.email,http://example.org/ontology#Customer_Email,1,http://example.org/ontology#Customer_Email,highly matching,1
+chinook,baseline,employee.employee_id,http://example.org/ontology#Employee_EmployeeId,1,http://example.org/ontology#Employee_EmployeeId,highly matching,1
+chinook,baseline,employee.last_name,http://example.org/ontology#Employee_LastName,1,http://example.org/ontology#Employee_LastName,highly matching,1
+chinook,baseline,employee.first_name,http://example.org/ontology#Employee_FirstName,1,http://example.org/ontology#Employee_FirstName,highly matching,1
+chinook,baseline,employee.title,http://example.org/ontology#Employee_Title,1,http://example.org/ontology#Employee_Title,highly matching,1
+chinook,baseline,employee.birth_date,http://example.org/ontology#Employee_BirthDate,1,http://example.org/ontology#Employee_BirthDate,highly matching,1
+chinook,baseline,employee.hire_date,http://example.org/ontology#Employee_HireDate,1,http://example.org/ontology#Employee_HireDate,highly matching,1
+chinook,baseline,employee.address,http://example.org/ontology#Employee_Address,1,http://example.org/ontology#Employee_Address,highly matching,1
+chinook,baseline,employee.city,http://example.org/ontology#Employee_City,1,http://example.org/ontology#Employee_City,highly matching,1
+chinook,baseline,employee.state,http://example.org/ontology#Employee_State,1,http://example.org/ontology#Employee_State,highly matching,1
+chinook,baseline,employee.country,http://example.org/ontology#Employee_Country,1,http://example.org/ontology#Employee_Country,highly matching,1
+chinook,baseline,employee.postal_code,http://example.org/ontology#Employee_PostalCode,1,http://example.org/ontology#Employee_PostalCode,highly matching,1
+chinook,baseline,employee.phone,http://example.org/ontology#Employee_Phone,1,http://example.org/ontology#Employee_Phone,highly matching,1
+chinook,baseline,employee.fax,http://example.org/ontology#Employee_Fax,1,http://example.org/ontology#Employee_Fax,highly matching,1
+chinook,baseline,employee.email,http://example.org/ontology#Employee_Email,1,http://example.org/ontology#Employee_Email,highly matching,1
+chinook,baseline,genre.genre_id,http://example.org/ontology#Genre_GenreId,1,http://example.org/ontology#Genre_GenreId,highly matching,1
+chinook,baseline,genre.name,http://example.org/ontology#Genre_Name,1,http://example.org/ontology#Genre_Name,highly matching,1
+chinook,baseline,invoice.invoice_id,http://example.org/ontology#Invoice_InvoiceId,1,http://example.org/ontology#Invoice_InvoiceId,highly matching,1
+chinook,baseline,invoice.invoice_date,http://example.org/ontology#Invoice_InvoiceDate,1,http://example.org/ontology#Invoice_InvoiceDate,highly matching,1
+chinook,baseline,invoice.billing_address,http://example.org/ontology#Invoice_BillingAddress,1,http://example.org/ontology#Invoice_BillingAddress,highly matching,1
+chinook,baseline,invoice.billing_city,http://example.org/ontology#Invoice_BillingCity,1,http://example.org/ontology#Invoice_BillingCity,highly matching,1
+chinook,baseline,invoice.billing_state,http://example.org/ontology#Invoice_BillingState,1,http://example.org/ontology#Invoice_BillingState,highly matching,1
+chinook,baseline,invoice.billing_country,http://example.org/ontology#Invoice_BillingCountry,1,http://example.org/ontology#Invoice_BillingCountry,highly matching,1
+chinook,baseline,invoice.billing_postal_code,http://example.org/ontology#Invoice_BillingPostalCode,1,http://example.org/ontology#Invoice_BillingPostalCode,highly matching,1
+chinook,baseline,invoice.total,http://example.org/ontology#Invoice_Total,1,http://example.org/ontology#Invoice_Total,highly matching,1
+chinook,baseline,invoice_line.invoice_line_id,http://example.org/ontology#InvoiceLine_InvoiceLineId,1,http://example.org/ontology#InvoiceLine_InvoiceLineId,highly matching,1
+chinook,baseline,invoice_line.unit_price,http://example.org/ontology#InvoiceLine_UnitPrice,1,http://example.org/ontology#InvoiceLine_UnitPrice,highly matching,1
+chinook,baseline,invoice_line.quantity,http://example.org/ontology#InvoiceLine_Quantity,1,http://example.org/ontology#InvoiceLine_Quantity,highly matching,1
+chinook,baseline,media_type.media_type_id,http://example.org/ontology#MediaType_MediaTypeId,1,http://example.org/ontology#MediaType_MediaTypeId,highly matching,1
+chinook,baseline,media_type.name,http://example.org/ontology#MediaType_Name,1,http://example.org/ontology#MediaType_Name,highly matching,1
+chinook,baseline,playlist.playlist_id,http://example.org/ontology#Playlist_PlaylistId,1,http://example.org/ontology#Playlist_PlaylistId,highly matching,1
+chinook,baseline,playlist.name,http://example.org/ontology#Playlist_Name,1,http://example.org/ontology#Playlist_Name,highly matching,1
+chinook,baseline,track.track_id,http://example.org/ontology#Track_TrackId,1,http://example.org/ontology#Track_TrackId,highly matching,1
+chinook,baseline,track.name,http://example.org/ontology#Track_Name,1,http://example.org/ontology#Track_Name,highly matching,1
+chinook,baseline,track.composer,http://example.org/ontology#Track_Composer,1,http://example.org/ontology#Track_Composer,highly matching,1
+chinook,baseline,track.milliseconds,http://example.org/ontology#Track_Milliseconds,1,http://example.org/ontology#Track_Milliseconds,highly matching,1
+chinook,baseline,track.bytes,http://example.org/ontology#Track_Bytes,1,http://example.org/ontology#Track_Bytes,highly matching,1
+chinook,baseline,track.unit_price,http://example.org/ontology#Track_UnitPrice,1,http://example.org/ontology#Track_UnitPrice,highly matching,1
+chinook,context,album,http://example.org/ontology#Album,1,http://example.org/ontology#Album,highly matching,1
+chinook,context,artist,http://example.org/ontology#Artist,1,http://example.org/ontology#Artist,highly matching,1
+chinook,context,customer,http://example.org/ontology#Customer,1,http://example.org/ontology#Customer,highly matching,1
+chinook,context,employee,http://example.org/ontology#Employee,1,http://example.org/ontology#Employee,highly matching,1
+chinook,context,genre,http://example.org/ontology#Genre,1,http://example.org/ontology#Genre,highly matching,1
+chinook,context,invoice,http://example.org/ontology#Invoice,1,http://example.org/ontology#Invoice,highly matching,1
+chinook,context,invoice_line,http://example.org/ontology#InvoiceLine,2,http://example.org/ontology#InvoiceLine,highly matching,1
+chinook,context,media_type,http://example.org/ontology#MediaType,1,http://example.org/ontology#MediaType,highly matching,1
+chinook,context,playlist,http://example.org/ontology#Playlist,1,http://example.org/ontology#Playlist,highly matching,1
+chinook,context,playlist_track,http://example.org/ontology#PlaylistTrack,4,http://example.org/ontology#PlaylistTrack,highly matching,1
+chinook,context,track,http://example.org/ontology#Track,1,http://example.org/ontology#Track,highly matching,1
+chinook,context,album.album_id,http://example.org/ontology#Album_AlbumId,1,http://example.org/ontology#Album_AlbumId,highly matching,1
+chinook,context,album.title,http://example.org/ontology#Album_Title,1,http://example.org/ontology#Album_Title,highly matching,1
+chinook,context,artist.artist_id,http://example.org/ontology#Artist_ArtistId,1,http://example.org/ontology#Artist_ArtistId,highly matching,1
+chinook,context,artist.name,http://example.org/ontology#Artist_Name,1,http://example.org/ontology#Artist_Name,highly matching,1
+chinook,context,customer.customer_id,http://example.org/ontology#Customer_CustomerId,1,http://example.org/ontology#Customer_CustomerId,highly matching,1
+chinook,context,customer.first_name,http://example.org/ontology#Customer_FirstName,1,http://example.org/ontology#Customer_FirstName,highly matching,1
+chinook,context,customer.last_name,http://example.org/ontology#Customer_LastName,1,http://example.org/ontology#Customer_LastName,highly matching,1
+chinook,context,customer.company,http://example.org/ontology#Customer_Company,1,http://example.org/ontology#Customer_Company,highly matching,1
+chinook,context,customer.address,http://example.org/ontology#Customer_Address,1,http://example.org/ontology#Customer_Address,highly matching,1
+chinook,context,customer.city,http://example.org/ontology#Customer_City,1,http://example.org/ontology#Customer_City,highly matching,1
+chinook,context,customer.state,http://example.org/ontology#Customer_State,1,http://example.org/ontology#Customer_State,highly matching,1
+chinook,context,customer.country,http://example.org/ontology#Customer_Country,1,http://example.org/ontology#Customer_Country,highly matching,1
+chinook,context,customer.postal_code,http://example.org/ontology#Customer_PostalCode,1,http://example.org/ontology#Customer_PostalCode,highly matching,1
+chinook,context,customer.phone,http://example.org/ontology#Customer_Phone,1,http://example.org/ontology#Customer_Phone,highly matching,1
+chinook,context,customer.fax,http://example.org/ontology#Customer_Fax,1,http://example.org/ontology#Customer_Fax,highly matching,1
+chinook,context,customer.email,http://example.org/ontology#Customer_Email,1,http://example.org/ontology#Customer_Email,highly matching,1
+chinook,context,employee.employee_id,http://example.org/ontology#Employee_EmployeeId,1,http://example.org/ontology#Employee_EmployeeId,highly matching,1
+chinook,context,employee.last_name,http://example.org/ontology#Employee_LastName,1,http://example.org/ontology#Employee_LastName,highly matching,1
+chinook,context,employee.first_name,http://example.org/ontology#Employee_FirstName,1,http://example.org/ontology#Employee_FirstName,highly matching,1
+chinook,context,employee.title,http://example.org/ontology#Employee_Title,1,http://example.org/ontology#Employee_Title,highly matching,1
+chinook,context,employee.birth_date,http://example.org/ontology#Employee_BirthDate,1,http://example.org/ontology#Employee_BirthDate,highly matching,1
+chinook,context,employee.hire_date,http://example.org/ontology#Employee_HireDate,1,http://example.org/ontology#Employee_HireDate,highly matching,1
+chinook,context,employee.address,http://example.org/ontology#Employee_Address,1,http://example.org/ontology#Employee_Address,highly matching,1
+chinook,context,employee.city,http://example.org/ontology#Employee_City,1,http://example.org/ontology#Employee_City,highly matching,1
+chinook,context,employee.state,http://example.org/ontology#Employee_State,1,http://example.org/ontology#Employee_State,highly matching,1
+chinook,context,employee.country,http://example.org/ontology#Employee_Country,1,http://example.org/ontology#Employee_Country,highly matching,1
+chinook,context,employee.postal_code,http://example.org/ontology#Employee_PostalCode,1,http://example.org/ontology#Employee_PostalCode,highly matching,1
+chinook,context,employee.phone,http://example.org/ontology#Employee_Phone,1,http://example.org/ontology#Employee_Phone,highly matching,1
+chinook,context,employee.fax,http://example.org/ontology#Employee_Fax,1,http://example.org/ontology#Employee_Fax,highly matching,1
+chinook,context,employee.email,http://example.org/ontology#Employee_Email,1,http://example.org/ontology#Employee_Email,highly matching,1
+chinook,context,genre.genre_id,http://example.org/ontology#Genre_GenreId,1,http://example.org/ontology#Genre_GenreId,highly matching,1
+chinook,context,genre.name,http://example.org/ontology#Genre_Name,1,http://example.org/ontology#Genre_Name,highly matching,1
+chinook,context,invoice.invoice_id,http://example.org/ontology#Invoice_InvoiceId,1,http://example.org/ontology#Invoice_InvoiceId,highly matching,1
+chinook,context,invoice.invoice_date,http://example.org/ontology#Invoice_InvoiceDate,1,http://example.org/ontology#Invoice_InvoiceDate,highly matching,1
+chinook,context,invoice.billing_address,http://example.org/ontology#Invoice_BillingAddress,1,http://example.org/ontology#Invoice_BillingAddress,highly matching,1
+chinook,context,invoice.billing_city,http://example.org/ontology#Invoice_BillingCity,1,http://example.org/ontology#Invoice_BillingCity,highly matching,1
+chinook,context,invoice.billing_state,http://example.org/ontology#Invoice_BillingState,1,http://example.org/ontology#Invoice_BillingState,highly matching,1
+chinook,context,invoice.billing_country,http://example.org/ontology#Invoice_BillingCountry,1,http://example.org/ontology#Invoice_BillingCountry,highly matching,1
+chinook,context,invoice.billing_postal_code,http://example.org/ontology#Invoice_BillingPostalCode,1,http://example.org/ontology#Invoice_BillingPostalCode,highly matching,1
+chinook,context,invoice.total,http://example.org/ontology#Invoice_Total,1,http://example.org/ontology#Invoice_Total,highly matching,1
+chinook,context,invoice_line.invoice_line_id,http://example.org/ontology#InvoiceLine_InvoiceLineId,1,http://example.org/ontology#InvoiceLine_InvoiceLineId,highly matching,1
+chinook,context,invoice_line.unit_price,http://example.org/ontology#InvoiceLine_UnitPrice,1,http://example.org/ontology#InvoiceLine_UnitPrice,highly matching,1
+chinook,context,invoice_line.quantity,http://example.org/ontology#InvoiceLine_Quantity,1,http://example.org/ontology#InvoiceLine_Quantity,highly matching,1
+chinook,context,media_type.media_type_id,http://example.org/ontology#MediaType_MediaTypeId,1,http://example.org/ontology#MediaType_MediaTypeId,highly matching,1
+chinook,context,media_type.name,http://example.org/ontology#MediaType_Name,1,http://example.org/ontology#MediaType_Name,highly matching,1
+chinook,context,playlist.playlist_id,http://example.org/ontology#Playlist_PlaylistId,1,http://example.org/ontology#Playlist_PlaylistId,highly matching,1
+chinook,context,playlist.name,http://example.org/ontology#Playlist_Name,1,http://example.org/ontology#Playlist_Name,highly matching,1
+chinook,context,track.track_id,http://example.org/ontology#Track_TrackId,1,http://example.org/ontology#Track_TrackId,highly matching,1
+chinook,context,track.name,http://example.org/ontology#Track_Name,1,http://example.org/ontology#Track_Name,highly matching,1
+chinook,context,track.composer,http://example.org/ontology#Track_Composer,1,http://example.org/ontology#Track_Composer,highly matching,1
+chinook,context,track.milliseconds,http://example.org/ontology#Track_Milliseconds,1,http://example.org/ontology#Track_Milliseconds,highly matching,1
+chinook,context,track.bytes,http://example.org/ontology#Track_Bytes,1,http://example.org/ontology#Track_Bytes,highly matching,1
+chinook,context,track.unit_price,http://example.org/ontology#Track_UnitPrice,1,http://example.org/ontology#Track_UnitPrice,highly matching,1
+chinook,reverse,album,http://example.org/ontology#Album,1,http://example.org/ontology#Album,,1
+chinook,reverse,artist,http://example.org/ontology#Artist,1,http://example.org/ontology#Artist,,1
+chinook,reverse,customer,http://example.org/ontology#Customer,1,http://example.org/ontology#Customer,,1
+chinook,reverse,employee,http://example.org/ontology#Employee,1,http://example.org/ontology#Employee,,1
+chinook,reverse,genre,http://example.org/ontology#Genre,1,http://example.org/ontology#Genre,,1
+chinook,reverse,invoice,http://example.org/ontology#Invoice,1,http://example.org/ontology#Invoice,,1
+chinook,reverse,invoice_line,http://example.org/ontology#InvoiceLine,2,http://example.org/ontology#InvoiceLine,,1
+chinook,reverse,media_type,http://example.org/ontology#MediaType,1,http://example.org/ontology#MediaType,,1
+chinook,reverse,playlist,http://example.org/ontology#Playlist,1,http://example.org/ontology#Playlist,,1
+chinook,reverse,playlist_track,http://example.org/ontology#PlaylistTrack,4,http://example.org/ontology#PlaylistTrack,,1
+chinook,reverse,track,http://example.org/ontology#Track,1,http://example.org/ontology#Track,,1
+chinook,reverse,album.album_id,http://example.org/ontology#Album_AlbumId,1,http://example.org/ontology#Album_AlbumId,,1
+chinook,reverse,album.title,http://example.org/ontology#Album_Title,1,http://example.org/ontology#Album_Title,,1
+chinook,reverse,artist.artist_id,http://example.org/ontology#Artist_ArtistId,1,http://example.org/ontology#Artist_ArtistId,,1
+chinook,reverse,artist.name,http://example.org/ontology#Artist_Name,1,http://example.org/ontology#Artist_Name,,1
+chinook,reverse,customer.customer_id,http://example.org/ontology#Customer_CustomerId,1,http://example.org/ontology#Customer_CustomerId,,1
+chinook,reverse,customer.first_name,http://example.org/ontology#Customer_FirstName,1,http://example.org/ontology#Customer_FirstName,,1
+chinook,reverse,customer.last_name,http://example.org/ontology#Customer_LastName,1,http://example.org/ontology#Customer_LastName,,1
+chinook,reverse,customer.company,http://example.org/ontology#Customer_Company,1,http://example.org/ontology#Customer_Company,,1
+chinook,reverse,customer.address,http://example.org/ontology#Customer_Address,1,http://example.org/ontology#Customer_Address,,1
+chinook,reverse,customer.city,http://example.org/ontology#Customer_City,1,http://example.org/ontology#Customer_City,,1
+chinook,reverse,customer.state,http://example.org/ontology#Customer_State,1,http://example.org/ontology#Customer_State,,1
+chinook,reverse,customer.country,http://example.org/ontology#Customer_Country,1,http://example.org/ontology#Customer_Country,,1
+chinook,reverse,customer.postal_code,http://example.org/ontology#Customer_PostalCode,1,http://example.org/ontology#Customer_PostalCode,,1
+chinook,reverse,customer.phone,http://example.org/ontology#Customer_Phone,1,http://example.org/ontology#Customer_Phone,,1
+chinook,reverse,customer.fax,http://example.org/ontology#Customer_Fax,1,http://example.org/ontology#Customer_Fax,,1
+chinook,reverse,customer.email,http://example.org/ontology#Customer_Email,1,http://example.org/ontology#Customer_Email,,1
+chinook,reverse,employee.employee_id,http://example.org/ontology#Employee_EmployeeId,1,http://example.org/ontology#Employee_EmployeeId,,1
+chinook,reverse,employee.last_name,http://example.org/ontology#Employee_LastName,1,http://example.org/ontology#Employee_LastName,,1
+chinook,reverse,employee.first_name,http://example.org/ontology#Employee_FirstName,1,http://example.org/ontology#Employee_FirstName,,1
+chinook,reverse,employee.title,http://example.org/ontology#Employee_Title,1,http://example.org/ontology#Employee_Title,,1
+chinook,reverse,employee.birth_date,http://example.org/ontology#Employee_BirthDate,1,http://example.org/ontology#Employee_BirthDate,,1
+chinook,reverse,employee.hire_date,http://example.org/ontology#Employee_HireDate,1,http://example.org/ontology#Employee_HireDate,,1
+chinook,reverse,employee.address,http://example.org/ontology#Employee_Address,1,http://example.org/ontology#Employee_Address,,1
+chinook,reverse,employee.city,http://example.org/ontology#Employee_City,1,http://example.org/ontology#Employee_City,,1
+chinook,reverse,employee.state,http://example.org/ontology#Employee_State,1,http://example.org/ontology#Employee_State,,1
+chinook,reverse,employee.country,http://example.org/ontology#Employee_Country,1,http://example.org/ontology#Employee_Country,,1
+chinook,reverse,employee.postal_code,http://example.org/ontology#Employee_PostalCode,1,http://example.org/ontology#Employee_PostalCode,,1
+chinook,reverse,employee.phone,http://example.org/ontology#Employee_Phone,1,http://example.org/ontology#Employee_Phone,,1
+chinook,reverse,employee.fax,http://example.org/ontology#Employee_Fax,1,http://example.org/ontology#Employee_Fax,,1
+chinook,reverse,employee.email,http://example.org/ontology#Employee_Email,1,http://example.org/ontology#Employee_Email,,1
+chinook,reverse,genre.genre_id,http://example.org/ontology#Genre_GenreId,1,http://example.org/ontology#Genre_GenreId,,1
+chinook,reverse,genre.name,http://example.org/ontology#Genre_Name,1,http://example.org/ontology#Genre_Name,,1
+chinook,reverse,invoice.invoice_id,http://example.org/ontology#Invoice_InvoiceId,1,http://example.org/ontology#Invoice_InvoiceId,,1
+chinook,reverse,invoice.invoice_date,http://example.org/ontology#Invoice_InvoiceDate,1,http://example.org/ontology#Invoice_InvoiceDate,,1
+chinook,reverse,invoice.billing_address,http://example.org/ontology#Invoice_BillingAddress,1,http://example.org/ontology#Invoice_BillingAddress,,1
+chinook,reverse,invoice.billing_city,http://example.org/ontology#Invoice_BillingCity,1,http://example.org/ontology#Invoice_BillingCity,,1
+chinook,reverse,invoice.billing_state,http://example.org/ontology#Invoice_BillingState,1,http://example.org/ontology#Invoice_BillingState,,1
+chinook,reverse,invoice.billing_country,http://example.org/ontology#Invoice_BillingCountry,1,http://example.org/ontology#Invoice_BillingCountry,,1
+chinook,reverse,invoice.billing_postal_code,http://example.org/ontology#Invoice_BillingPostalCode,1,http://example.org/ontology#Invoice_BillingPostalCode,,1
+chinook,reverse,invoice.total,http://example.org/ontology#Invoice_Total,1,http://example.org/ontology#Invoice_Total,,1
+chinook,reverse,invoice_line.invoice_line_id,http://example.org/ontology#InvoiceLine_InvoiceLineId,1,http://example.org/ontology#InvoiceLine_InvoiceLineId,,1
+chinook,reverse,invoice_line.unit_price,http://example.org/ontology#InvoiceLine_UnitPrice,1,http://example.org/ontology#InvoiceLine_UnitPrice,,1
+chinook,reverse,invoice_line.quantity,http://example.org/ontology#InvoiceLine_Quantity,1,http://example.org/ontology#InvoiceLine_Quantity,,1
+chinook,reverse,media_type.media_type_id,http://example.org/ontology#MediaType_MediaTypeId,1,http://example.org/ontology#MediaType_MediaTypeId,,1
+chinook,reverse,media_type.name,http://example.org/ontology#MediaType_Name,1,http://example.org/ontology#MediaType_Name,,1
+chinook,reverse,playlist.playlist_id,http://example.org/ontology#Playlist_PlaylistId,1,http://example.org/ontology#Playlist_PlaylistId,,1
+chinook,reverse,playlist.name,http://example.org/ontology#Playlist_Name,1,http://example.org/ontology#Playlist_Name,,1
+chinook,reverse,track.track_id,http://example.org/ontology#Track_TrackId,1,http://example.org/ontology#Track_TrackId,,1
+chinook,reverse,track.name,http://example.org/ontology#Track_Name,1,http://example.org/ontology#Track_Name,,1
+chinook,reverse,track.composer,http://example.org/ontology#Track_Composer,1,http://example.org/ontology#Track_Composer,,1
+chinook,reverse,track.milliseconds,http://example.org/ontology#Track_Milliseconds,1,http://example.org/ontology#Track_Milliseconds,,1
+chinook,reverse,track.bytes,http://example.org/ontology#Track_Bytes,1,http://example.org/ontology#Track_Bytes,,1
+chinook,reverse,track.unit_price,http://example.org/ontology#Track_UnitPrice,1,http://example.org/ontology#Track_UnitPrice,,1
+chinook,profiles,album,http://example.org/ontology#Album,1,http://example.org/ontology#Album,highly matching,1
+chinook,profiles,artist,http://example.org/ontology#Artist,1,http://example.org/ontology#Artist,highly matching,1
+chinook,profiles,customer,http://example.org/ontology#Customer,1,http://example.org/ontology#Customer,highly matching,1
+chinook,profiles,employee,http://example.org/ontology#Employee,1,http://example.org/ontology#Employee,highly matching,1
+chinook,profiles,genre,http://example.org/ontology#Genre,1,http://example.org/ontology#Genre,highly matching,1
+chinook,profiles,invoice,http://example.org/ontology#Invoice,1,http://example.org/ontology#Invoice,highly matching,1
+chinook,profiles,invoice_line,http://example.org/ontology#InvoiceLine,2,http://example.org/ontology#InvoiceLine,highly matching,1
+chinook,profiles,media_type,http://example.org/ontology#MediaType,1,http://example.org/ontology#MediaType,highly matching,1
+chinook,profiles,playlist,http://example.org/ontology#Playlist,1,http://example.org/ontology#Playlist,highly matching,1
+chinook,profiles,playlist_track,http://example.org/ontology#PlaylistTrack,4,http://example.org/ontology#PlaylistTrack,highly matching,1
+chinook,profiles,track,http://example.org/ontology#Track,1,http://example.org/ontology#Track,highly matching,1
+chinook,profiles,album.album_id,http://example.org/ontology#Album_AlbumId,1,http://example.org/ontology#Album_AlbumId,highly matching,1
+chinook,profiles,album.title,http://example.org/ontology#Album_Title,1,http://example.org/ontology#Album_Title,highly matching,1
+chinook,profiles,artist.artist_id,http://example.org/ontology#Artist_ArtistId,1,http://example.org/ontology#Artist_ArtistId,highly matching,1
+chinook,profiles,artist.name,http://example.org/ontology#Artist_Name,1,http://example.org/ontology#Artist_Name,highly matching,1
+chinook,profiles,customer.customer_id,http://example.org/ontology#Customer_CustomerId,1,http://example.org/ontology#Customer_CustomerId,highly matching,1
+chinook,profiles,customer.first_name,http://example.org/ontology#Customer_FirstName,1,http://example.org/ontology#Customer_FirstName,highly matching,1
+chinook,profiles,customer.last_name,http://example.org/ontology#Customer_LastName,1,http://example.org/ontology#Customer_LastName,highly matching,1
+chinook,profiles,customer.company,http://example.org/ontology#Customer_Company,1,http://example.org/ontology#Customer_Company,highly matching,1
+chinook,profiles,customer.address,http://example.org/ontology#Customer_Address,1,http://example.org/ontology#Customer_Address,highly matching,1
+chinook,profiles,customer.city,http://example.org/ontology#Customer_City,1,http://example.org/ontology#Customer_City,highly matching,1
+chinook,profiles,customer.state,http://example.org/ontology#Customer_State,1,http://example.org/ontology#Customer_State,highly matching,1
+chinook,profiles,customer.country,http://example.org/ontology#Customer_Country,1,http://example.org/ontology#Customer_Country,highly matching,1
+chinook,profiles,customer.postal_code,http://example.org/ontology#Customer_PostalCode,1,http://example.org/ontology#Customer_PostalCode,highly matching,1
+chinook,profiles,customer.phone,http://example.org/ontology#Customer_Phone,1,http://example.org/ontology#Customer_Phone,highly matching,1
+chinook,profiles,customer.fax,http://example.org/ontology#Customer_Fax,1,http://example.org/ontology#Customer_Fax,highly matching,1
+chinook,profiles,customer.email,http://example.org/ontology#Customer_Email,1,http://example.org/ontology#Customer_Email,highly matching,1
+chinook,profiles,employee.employee_id,http://example.org/ontology#Employee_EmployeeId,1,http://example.org/ontology#Employee_EmployeeId,highly matching,1
+chinook,profiles,employee.last_name,http://example.org/ontology#Employee_LastName,1,http://example.org/ontology#Employee_LastName,highly matching,1
+chinook,profiles,employee.first_name,http://example.org/ontology#Employee_FirstName,1,http://example.org/ontology#Employee_FirstName,highly matching,1
+chinook,profiles,employee.title,http://example.org/ontology#Employee_Title,1,http://example.org/ontology#Employee_Title,highly matching,1
+chinook,profiles,employee.birth_date,http://example.org/ontology#Employee_BirthDate,1,http://example.org/ontology#Employee_BirthDate,highly matching,1
+chinook,profiles,employee.hire_date,http://example.org/ontology#Employee_HireDate,1,http://example.org/ontology#Employee_HireDate,highly matching,1
+chinook,profiles,employee.address,http://example.org/ontology#Employee_Address,1,http://example.org/ontology#Employee_Address,highly matching,1
+chinook,profiles,employee.city,http://example.org/ontology#Employee_City,1,http://example.org/ontology#Employee_City,highly matching,1
+chinook,profiles,employee.state,http://example.org/ontology#Employee_State,1,http://example.org/ontology#Employee_State,highly matching,1
+chinook,profiles,employee.country,http://example.org/ontology#Employee_Country,1,http://example.org/ontology#Employee_Country,highly matching,1
+chinook,profiles,employee.postal_code,http://example.org/ontology#Employee_PostalCode,1,http://example.org/ontology#Employee_PostalCode,highly matching,1
+chinook,profiles,employee.phone,http://example.org/ontology#Employee_Phone,1,http://example.org/ontology#Employee_Phone,highly matching,1
+chinook,profiles,employee.fax,http://example.org/ontology#Employee_Fax,1,http://example.org/ontology#Employee_Fax,highly matching,1
+chinook,profiles,employee.email,http://example.org/ontology#Employee_Email,1,http://example.org/ontology#Employee_Email,highly matching,1
+chinook,profiles,genre.genre_id,http://example.org/ontology#Genre_GenreId,1,http://example.org/ontology#Genre_GenreId,highly matching,1
+chinook,profiles,genre.name,http://example.org/ontology#Genre_Name,1,http://example.org/ontology#Genre_Name,highly matching,1
+chinook,profiles,invoice.invoice_id,http://example.org/ontology#Invoice_InvoiceId,1,http://example.org/ontology#Invoice_InvoiceId,highly matching,1
+chinook,profiles,invoice.invoice_date,http://example.org/ontology#Invoice_InvoiceDate,1,http://example.org/ontology#Invoice_InvoiceDate,highly matching,1
+chinook,profiles,invoice.billing_address,http://example.org/ontology#Invoice_BillingAddress,1,http://example.org/ontology#Invoice_BillingAddress,highly matching,1
+chinook,profiles,invoice.billing_city,http://example.org/ontology#Invoice_BillingCity,1,http://example.org/ontology#Invoice_BillingCity,highly matching,1
+chinook,profiles,invoice.billing_state,http://example.org/ontology#Invoice_BillingState,1,http://example.org/ontology#Invoice_BillingState,highly matching,1
+chinook,profiles,invoice.billing_country,http://example.org/ontology#Invoice_BillingCountry,1,http://example.org/ontology#Invoice_BillingCountry,highly matching,1
+chinook,profiles,invoice.billing_postal_code,http://example.org/ontology#Invoice_BillingPostalCode,1,http://example.org/ontology#Invoice_BillingPostalCode,highly matching,1
+chinook,profiles,invoice.total,http://example.org/ontology#Invoice_Total,1,http://example.org/ontology#Invoice_Total,highly matching,1
+chinook,profiles,invoice_line.invoice_line_id,http://example.org/ontology#InvoiceLine_InvoiceLineId,1,http://example.org/ontology#InvoiceLine_InvoiceLineId,highly matching,1
+chinook,profiles,invoice_line.unit_price,http://example.org/ontology#InvoiceLine_UnitPrice,1,http://example.org/ontology#InvoiceLine_UnitPrice,highly matching,1
+chinook,profiles,invoice_line.quantity,http://example.org/ontology#InvoiceLine_Quantity,1,http://example.org/ontology#InvoiceLine_Quantity,highly matching,1
+chinook,profiles,media_type.media_type_id,http://example.org/ontology#MediaType_MediaTypeId,1,http://example.org/ontology#MediaType_MediaTypeId,highly matching,1
+chinook,profiles,media_type.name,http://example.org/ontology#MediaType_Name,1,http://example.org/ontology#MediaType_Name,highly matching,1
+chinook,profiles,playlist.playlist_id,http://example.org/ontology#Playlist_PlaylistId,1,http://example.org/ontology#Playlist_PlaylistId,highly matching,1
+chinook,profiles,playlist.name,http://example.org/ontology#Playlist_Name,1,http://example.org/ontology#Playlist_Name,highly matching,1
+chinook,profiles,track.track_id,http://example.org/ontology#Track_TrackId,1,http://example.org/ontology#Track_TrackId,highly matching,1
+chinook,profiles,track.name,http://example.org/ontology#Track_Name,1,http://example.org/ontology#Track_Name,highly matching,1
+chinook,profiles,track.composer,http://example.org/ontology#Track_Composer,1,http://example.org/ontology#Track_Composer,highly matching,1
+chinook,profiles,track.milliseconds,http://example.org/ontology#Track_Milliseconds,1,http://example.org/ontology#Track_Milliseconds,highly matching,1
+chinook,profiles,track.bytes,http://example.org/ontology#Track_Bytes,1,http://example.org/ontology#Track_Bytes,highly matching,1
+chinook,profiles,track.unit_price,http://example.org/ontology#Track_UnitPrice,1,http://example.org/ontology#Track_UnitPrice,highly matching,1
+chinook,annotations,album,http://example.org/ontology#Album,1,http://example.org/ontology#Album,highly matching,1
+chinook,annotations,artist,http://example.org/ontology#Artist,1,http://example.org/ontology#Artist,highly matching,1
+chinook,annotations,customer,http://example.org/ontology#Customer,1,http://example.org/ontology#Customer,highly matching,1
+chinook,annotations,employee,http://example.org/ontology#Employee,1,http://example.org/ontology#Employee,highly matching,1
+chinook,annotations,genre,http://example.org/ontology#Genre,1,http://example.org/ontology#Genre,highly matching,1
+chinook,annotations,invoice,http://example.org/ontology#Invoice,1,http://example.org/ontology#Invoice,highly matching,1
+chinook,annotations,invoice_line,http://example.org/ontology#InvoiceLine,2,http://example.org/ontology#InvoiceLine,highly matching,1
+chinook,annotations,media_type,http://example.org/ontology#MediaType,1,http://example.org/ontology#MediaType,highly matching,1
+chinook,annotations,playlist,http://example.org/ontology#Playlist,1,http://example.org/ontology#Playlist,highly matching,1
+chinook,annotations,playlist_track,http://example.org/ontology#PlaylistTrack,4,http://example.org/ontology#PlaylistTrack,highly matching,1
+chinook,annotations,track,http://example.org/ontology#Track,1,http://example.org/ontology#Track,highly matching,1
+chinook,annotations,album.album_id,http://example.org/ontology#Album_AlbumId,1,http://example.org/ontology#Album_AlbumId,highly matching,1
+chinook,annotations,album.title,http://example.org/ontology#Album_Title,1,http://example.org/ontology#Album_Title,highly matching,1
+chinook,annotations,artist.artist_id,http://example.org/ontology#Artist_ArtistId,1,http://example.org/ontology#Artist_ArtistId,highly matching,1
+chinook,annotations,artist.name,http://example.org/ontology#Artist_Name,1,http://example.org/ontology#Artist_Name,highly matching,1
+chinook,annotations,customer.customer_id,http://example.org/ontology#Customer_CustomerId,1,http://example.org/ontology#Customer_CustomerId,highly matching,1
+chinook,annotations,customer.first_name,http://example.org/ontology#Customer_FirstName,1,http://example.org/ontology#Customer_FirstName,highly matching,1
+chinook,annotations,customer.last_name,http://example.org/ontology#Customer_LastName,1,http://example.org/ontology#Customer_LastName,highly matching,1
+chinook,annotations,customer.company,http://example.org/ontology#Customer_Company,1,http://example.org/ontology#Customer_Company,highly matching,1
+chinook,annotations,customer.address,http://example.org/ontology#Customer_Address,1,http://example.org/ontology#Customer_Address,highly matching,1
+chinook,annotations,customer.city,http://example.org/ontology#Customer_City,1,http://example.org/ontology#Customer_City,highly matching,1
+chinook,annotations,customer.state,http://example.org/ontology#Customer_State,1,http://example.org/ontology#Customer_State,highly matching,1
+chinook,annotations,customer.country,http://example.org/ontology#Customer_Country,1,http://example.org/ontology#Customer_Country,highly matching,1
+chinook,annotations,customer.postal_code,http://example.org/ontology#Customer_PostalCode,1,http://example.org/ontology#Customer_PostalCode,highly matching,1
+chinook,annotations,customer.phone,http://example.org/ontology#Customer_Phone,1,http://example.org/ontology#Customer_Phone,highly matching,1
+chinook,annotations,customer.fax,http://example.org/ontology#Customer_Fax,1,http://example.org/ontology#Customer_Fax,highly matching,1
+chinook,annotations,customer.email,http://example.org/ontology#Customer_Email,1,http://example.org/ontology#Customer_Email,highly matching,1
+chinook,annotations,employee.employee_id,http://example.org/ontology#Employee_EmployeeId,1,http://example.org/ontology#Employee_EmployeeId,highly matching,1
+chinook,annotations,employee.last_name,http://example.org/ontology#Employee_LastName,1,http://example.org/ontology#Employee_LastName,highly matching,1
+chinook,annotations,employee.first_name,http://example.org/ontology#Employee_FirstName,1,http://example.org/ontology#Employee_FirstName,highly matching,1
+chinook,annotations,employee.title,http://example.org/ontology#Employee_Title,1,http://example.org/ontology#Employee_Title,highly matching,1
+chinook,annotations,employee.birth_date,http://example.org/ontology#Employee_BirthDate,1,http://example.org/ontology#Employee_BirthDate,highly matching,1
+chinook,annotations,employee.hire_date,http://example.org/ontology#Employee_HireDate,1,http://example.org/ontology#Employee_HireDate,highly matching,1
+chinook,annotations,employee.address,http://example.org/ontology#Employee_Address,1,http://example.org/ontology#Employee_Address,highly matching,1
+chinook,annotations,employee.city,http://example.org/ontology#Employee_City,1,http://example.org/ontology#Employee_City,highly matching,1
+chinook,annotations,employee.state,http://example.org/ontology#Employee_State,1,http://example.org/ontology#Employee_State,highly matching,1
+chinook,annotations,employee.country,http://example.org/ontology#Employee_Country,1,http://example.org/ontology#Employee_Country,highly matching,1
+chinook,annotations,employee.postal_code,http://example.org/ontology#Employee_PostalCode,1,http://example.org/ontology#Employee_PostalCode,highly matching,1
+chinook,annotations,employee.phone,http://example.org/ontology#Employee_Phone,1,http://example.org/ontology#Employee_Phone,highly matching,1
+chinook,annotations,employee.fax,http://example.org/ontology#Employee_Fax,1,http://example.org/ontology#Employee_Fax,highly matching,1
+chinook,annotations,employee.email,http://example.org/ontology#Employee_Email,1,http://example.org/ontology#Employee_Email,highly matching,1
+chinook,annotations,genre.genre_id,http://example.org/ontology#Genre_GenreId,1,http://example.org/ontology#Genre_GenreId,highly matching,1
+chinook,annotations,genre.name,http://example.org/ontology#Genre_Name,1,http://example.org/ontology#Genre_Name,highly matching,1
+chinook,annotations,invoice.invoice_id,http://example.org/ontology#Invoice_InvoiceId,1,http://example.org/ontology#Invoice_InvoiceId,highly matching,1
+chinook,annotations,invoice.invoice_date,http://example.org/ontology#Invoice_InvoiceDate,1,http://example.org/ontology#Invoice_InvoiceDate,highly matching,1
+chinook,annotations,invoice.billing_address,http://example.org/ontology#Invoice_BillingAddress,1,http://example.org/ontology#Invoice_BillingAddress,highly matching,1
+chinook,annotations,invoice.billing_city,http://example.org/ontology#Invoice_BillingCity,1,http://example.org/ontology#Invoice_BillingCity,highly matching,1
+chinook,annotations,invoice.billing_state,http://example.org/ontology#Invoice_BillingState,1,http://example.org/ontology#Invoice_BillingState,highly matching,1
+chinook,annotations,invoice.billing_country,http://example.org/ontology#Invoice_BillingCountry,1,http://example.org/ontology#Invoice_BillingCountry,highly matching,1
+chinook,annotations,invoice.billing_postal_code,http://example.org/ontology#Invoice_BillingPostalCode,1,http://example.org/ontology#Invoice_BillingPostalCode,highly matching,1
+chinook,annotations,invoice.total,http://example.org/ontology#Invoice_Total,1,http://example.org/ontology#Invoice_Total,highly matching,1
+chinook,annotations,invoice_line.invoice_line_id,http://example.org/ontology#InvoiceLine_InvoiceLineId,1,http://example.org/ontology#InvoiceLine_InvoiceLineId,highly matching,1
+chinook,annotations,invoice_line.unit_price,http://example.org/ontology#InvoiceLine_UnitPrice,1,http://example.org/ontology#InvoiceLine_UnitPrice,highly matching,1
+chinook,annotations,invoice_line.quantity,http://example.org/ontology#InvoiceLine_Quantity,1,http://example.org/ontology#InvoiceLine_Quantity,highly matching,1
+chinook,annotations,media_type.media_type_id,http://example.org/ontology#MediaType_MediaTypeId,1,http://example.org/ontology#MediaType_MediaTypeId,highly matching,1
+chinook,annotations,media_type.name,http://example.org/ontology#MediaType_Name,1,http://example.org/ontology#MediaType_Name,highly matching,1
+chinook,annotations,playlist.playlist_id,http://example.org/ontology#Playlist_PlaylistId,1,http://example.org/ontology#Playlist_PlaylistId,highly matching,1
+chinook,annotations,playlist.name,http://example.org/ontology#Playlist_Name,1,http://example.org/ontology#Playlist_Name,highly matching,1
+chinook,annotations,track.track_id,http://example.org/ontology#Track_TrackId,1,http://example.org/ontology#Track_TrackId,highly matching,1
+chinook,annotations,track.name,http://example.org/ontology#Track_Name,1,http://example.org/ontology#Track_Name,highly matching,1
+chinook,annotations,track.composer,http://example.org/ontology#Track_Composer,1,http://example.org/ontology#Track_Composer,highly matching,1
+chinook,annotations,track.milliseconds,http://example.org/ontology#Track_Milliseconds,1,http://example.org/ontology#Track_Milliseconds,highly matching,1
+chinook,annotations,track.bytes,http://example.org/ontology#Track_Bytes,1,http://example.org/ontology#Track_Bytes,highly matching,1
+chinook,annotations,track.unit_price,http://example.org/ontology#Track_UnitPrice,1,http://example.org/ontology#Track_UnitPrice,highly matching,1
+northwind,bge,categories,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,highly matching,1
+northwind,bge,customers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,highly matching,1
+northwind,bge,employees,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,highly matching,1
+northwind,bge,order_details,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,highly matching,1
+northwind,bge,orders,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,highly matching,1
+northwind,bge,products,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,highly matching,1
+northwind,bge,shippers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,highly matching,1
+northwind,bge,suppliers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,highly matching,1
+northwind,bge,categories.category_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,highly matching,1
+northwind,bge,categories.category_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,highly matching,1
+northwind,bge,categories.description,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,highly matching,1
+northwind,bge,customers.customer_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,highly matching,1
+northwind,bge,customers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,bge,employees.employee_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,highly matching,1
+northwind,bge,employees.last_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,highly matching,1
+northwind,bge,employees.first_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,highly matching,1
+northwind,bge,employees.title,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,highly matching,1
+northwind,bge,employees.title_of_courtesy,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,highly matching,1
+northwind,bge,employees.birth_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,2,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,highly matching,0
+northwind,bge,employees.hire_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,highly matching,1
+northwind,bge,employees.notes,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,highly matching,1
+northwind,bge,order_details.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,highly matching,1
+northwind,bge,order_details.quantity,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,highly matching,1
+northwind,bge,order_details.discount,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,highly matching,1
+northwind,bge,orders.order_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,highly matching,1
+northwind,bge,orders.order_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,highly matching,1
+northwind,bge,orders.required_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,highly matching,1
+northwind,bge,orders.shipped_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,highly matching,1
+northwind,bge,orders.freight,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,highly matching,1
+northwind,bge,orders.ship_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,highly matching,1
+northwind,bge,products.product_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,highly matching,1
+northwind,bge,products.product_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,highly matching,1
+northwind,bge,products.quantity_per_unit,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,highly matching,1
+northwind,bge,products.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,highly matching,1
+northwind,bge,products.units_in_stock,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,highly matching,1
+northwind,bge,products.units_on_order,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,highly matching,1
+northwind,bge,products.reorder_level,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,highly matching,1
+northwind,bge,products.discontinued,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,highly matching,1
+northwind,bge,shippers.shipper_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,highly matching,1
+northwind,bge,shippers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,3,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,highly matching,0
+northwind,bge,suppliers.supplier_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,highly matching,1
+northwind,bge,suppliers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,baseline,categories,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,highly matching,1
+northwind,baseline,customers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,highly matching,1
+northwind,baseline,employees,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,highly matching,1
+northwind,baseline,order_details,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,highly matching,1
+northwind,baseline,orders,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,highly matching,1
+northwind,baseline,products,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,highly matching,1
+northwind,baseline,shippers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,highly matching,1
+northwind,baseline,suppliers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,highly matching,1
+northwind,baseline,categories.category_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,highly matching,1
+northwind,baseline,categories.category_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,highly matching,1
+northwind,baseline,categories.description,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,highly matching,1
+northwind,baseline,customers.customer_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,highly matching,1
+northwind,baseline,customers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,baseline,employees.employee_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,highly matching,1
+northwind,baseline,employees.last_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,highly matching,1
+northwind,baseline,employees.first_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,highly matching,1
+northwind,baseline,employees.title,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,highly matching,1
+northwind,baseline,employees.title_of_courtesy,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,highly matching,1
+northwind,baseline,employees.birth_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,2,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,highly matching,1
+northwind,baseline,employees.hire_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,highly matching,1
+northwind,baseline,employees.notes,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,highly matching,1
+northwind,baseline,order_details.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,highly matching,1
+northwind,baseline,order_details.quantity,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,highly matching,1
+northwind,baseline,order_details.discount,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,highly matching,1
+northwind,baseline,orders.order_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,highly matching,1
+northwind,baseline,orders.order_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,highly matching,1
+northwind,baseline,orders.required_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,highly matching,1
+northwind,baseline,orders.shipped_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,highly matching,1
+northwind,baseline,orders.freight,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,highly matching,1
+northwind,baseline,orders.ship_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,highly matching,1
+northwind,baseline,products.product_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,highly matching,1
+northwind,baseline,products.product_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,highly matching,1
+northwind,baseline,products.quantity_per_unit,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,highly matching,1
+northwind,baseline,products.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,highly matching,1
+northwind,baseline,products.units_in_stock,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,highly matching,1
+northwind,baseline,products.units_on_order,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,highly matching,1
+northwind,baseline,products.reorder_level,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,highly matching,1
+northwind,baseline,products.discontinued,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,highly matching,1
+northwind,baseline,shippers.shipper_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,highly matching,1
+northwind,baseline,shippers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,3,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,baseline,suppliers.supplier_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,highly matching,1
+northwind,baseline,suppliers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,context,categories,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,highly matching,1
+northwind,context,customers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,highly matching,1
+northwind,context,employees,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,highly matching,1
+northwind,context,order_details,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,highly matching,1
+northwind,context,orders,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,highly matching,1
+northwind,context,products,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,highly matching,1
+northwind,context,shippers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,highly matching,1
+northwind,context,suppliers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,highly matching,1
+northwind,context,categories.category_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,highly matching,1
+northwind,context,categories.category_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,highly matching,1
+northwind,context,categories.description,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,highly matching,1
+northwind,context,customers.customer_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,highly matching,1
+northwind,context,customers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,context,employees.employee_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,highly matching,1
+northwind,context,employees.last_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,highly matching,1
+northwind,context,employees.first_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,highly matching,1
+northwind,context,employees.title,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,highly matching,1
+northwind,context,employees.title_of_courtesy,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,highly matching,1
+northwind,context,employees.birth_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,2,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,highly matching,1
+northwind,context,employees.hire_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,highly matching,1
+northwind,context,employees.notes,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,highly matching,1
+northwind,context,order_details.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,highly matching,1
+northwind,context,order_details.quantity,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,highly matching,1
+northwind,context,order_details.discount,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,highly matching,1
+northwind,context,orders.order_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,highly matching,1
+northwind,context,orders.order_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,highly matching,1
+northwind,context,orders.required_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,highly matching,1
+northwind,context,orders.shipped_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,highly matching,1
+northwind,context,orders.freight,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,highly matching,1
+northwind,context,orders.ship_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,highly matching,1
+northwind,context,products.product_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,highly matching,1
+northwind,context,products.product_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,highly matching,1
+northwind,context,products.quantity_per_unit,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,highly matching,1
+northwind,context,products.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,highly matching,1
+northwind,context,products.units_in_stock,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,highly matching,1
+northwind,context,products.units_on_order,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,highly matching,1
+northwind,context,products.reorder_level,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,highly matching,1
+northwind,context,products.discontinued,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,highly matching,1
+northwind,context,shippers.shipper_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,highly matching,1
+northwind,context,shippers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,3,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,context,suppliers.supplier_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,highly matching,1
+northwind,context,suppliers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,reverse,categories,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,,1
+northwind,reverse,customers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,,1
+northwind,reverse,employees,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,,1
+northwind,reverse,order_details,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,,1
+northwind,reverse,orders,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,,1
+northwind,reverse,products,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,,1
+northwind,reverse,shippers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,,1
+northwind,reverse,suppliers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,,1
+northwind,reverse,categories.category_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,,1
+northwind,reverse,categories.category_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,,1
+northwind,reverse,categories.description,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,,1
+northwind,reverse,customers.customer_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,,1
+northwind,reverse,customers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,,1
+northwind,reverse,employees.employee_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,,1
+northwind,reverse,employees.last_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,,1
+northwind,reverse,employees.first_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,,1
+northwind,reverse,employees.title,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,,1
+northwind,reverse,employees.title_of_courtesy,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,,1
+northwind,reverse,employees.birth_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,2,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,,1
+northwind,reverse,employees.hire_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,,1
+northwind,reverse,employees.notes,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,,1
+northwind,reverse,order_details.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,,1
+northwind,reverse,order_details.quantity,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,,1
+northwind,reverse,order_details.discount,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,,1
+northwind,reverse,orders.order_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,,1
+northwind,reverse,orders.order_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,,1
+northwind,reverse,orders.required_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,,1
+northwind,reverse,orders.shipped_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,,1
+northwind,reverse,orders.freight,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,,1
+northwind,reverse,orders.ship_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,,1
+northwind,reverse,products.product_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,,1
+northwind,reverse,products.product_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,,1
+northwind,reverse,products.quantity_per_unit,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,,1
+northwind,reverse,products.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,,1
+northwind,reverse,products.units_in_stock,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,,1
+northwind,reverse,products.units_on_order,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,,1
+northwind,reverse,products.reorder_level,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,,1
+northwind,reverse,products.discontinued,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,,1
+northwind,reverse,shippers.shipper_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,,1
+northwind,reverse,shippers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,3,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,,1
+northwind,reverse,suppliers.supplier_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,,1
+northwind,reverse,suppliers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,,1
+northwind,profiles,categories,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,highly matching,1
+northwind,profiles,customers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,highly matching,1
+northwind,profiles,employees,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,highly matching,1
+northwind,profiles,order_details,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,highly matching,1
+northwind,profiles,orders,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,highly matching,1
+northwind,profiles,products,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,highly matching,1
+northwind,profiles,shippers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,highly matching,1
+northwind,profiles,suppliers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,highly matching,1
+northwind,profiles,categories.category_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,highly matching,1
+northwind,profiles,categories.category_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,highly matching,1
+northwind,profiles,categories.description,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,highly matching,1
+northwind,profiles,customers.customer_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,highly matching,1
+northwind,profiles,customers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,profiles,employees.employee_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,highly matching,1
+northwind,profiles,employees.last_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,highly matching,1
+northwind,profiles,employees.first_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,highly matching,1
+northwind,profiles,employees.title,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,highly matching,1
+northwind,profiles,employees.title_of_courtesy,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,highly matching,1
+northwind,profiles,employees.birth_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,2,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,highly matching,1
+northwind,profiles,employees.hire_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,highly matching,1
+northwind,profiles,employees.notes,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,highly matching,1
+northwind,profiles,order_details.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,highly matching,1
+northwind,profiles,order_details.quantity,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,highly matching,1
+northwind,profiles,order_details.discount,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,highly matching,1
+northwind,profiles,orders.order_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,highly matching,1
+northwind,profiles,orders.order_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,highly matching,1
+northwind,profiles,orders.required_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,highly matching,1
+northwind,profiles,orders.shipped_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,highly matching,1
+northwind,profiles,orders.freight,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,highly matching,1
+northwind,profiles,orders.ship_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,highly matching,1
+northwind,profiles,products.product_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,highly matching,1
+northwind,profiles,products.product_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,highly matching,1
+northwind,profiles,products.quantity_per_unit,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,highly matching,1
+northwind,profiles,products.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,highly matching,1
+northwind,profiles,products.units_in_stock,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,highly matching,1
+northwind,profiles,products.units_on_order,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,highly matching,1
+northwind,profiles,products.reorder_level,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,highly matching,1
+northwind,profiles,products.discontinued,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,highly matching,1
+northwind,profiles,shippers.shipper_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,highly matching,1
+northwind,profiles,shippers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,3,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,moderately matching,1
+northwind,profiles,suppliers.supplier_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,highly matching,1
+northwind,profiles,suppliers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,annotations,categories,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Category,highly matching,1
+northwind,annotations,customers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Customer,highly matching,1
+northwind,annotations,employees,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Employee,highly matching,1
+northwind,annotations,order_details,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#OrderDetail,highly matching,1
+northwind,annotations,orders,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Order,highly matching,1
+northwind,annotations,products,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Product,highly matching,1
+northwind,annotations,shippers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Shipper,highly matching,1
+northwind,annotations,suppliers,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#Supplier,highly matching,1
+northwind,annotations,categories.category_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryID,highly matching,1
+northwind,annotations,categories.category_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryName,highly matching,1
+northwind,annotations,categories.description,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#categoryDescription,highly matching,1
+northwind,annotations,customers.customer_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#customerID,highly matching,1
+northwind,annotations,customers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,annotations,employees.employee_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeID,highly matching,1
+northwind,annotations,employees.last_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personLastName,highly matching,1
+northwind,annotations,employees.first_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personFirstName,highly matching,1
+northwind,annotations,employees.title,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personWorkTitle,highly matching,1
+northwind,annotations,employees.title_of_courtesy,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personTitleOfCourtesy,highly matching,1
+northwind,annotations,employees.birth_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,2,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#personBirthDate,highly matching,1
+northwind,annotations,employees.hire_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeHireDate,highly matching,1
+northwind,annotations,employees.notes,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#employeeNotes,highly matching,1
+northwind,annotations,order_details.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailUnitPrice,highly matching,1
+northwind,annotations,order_details.quantity,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailQuantity,highly matching,1
+northwind,annotations,order_details.discount,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderDetailDiscount,highly matching,1
+northwind,annotations,orders.order_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderID,highly matching,1
+northwind,annotations,orders.order_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderOrderDate,highly matching,1
+northwind,annotations,orders.required_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderRequiredDate,highly matching,1
+northwind,annotations,orders.shipped_date,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShippedDate,highly matching,1
+northwind,annotations,orders.freight,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderFreight,highly matching,1
+northwind,annotations,orders.ship_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#orderShipName,highly matching,1
+northwind,annotations,products.product_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productID,highly matching,1
+northwind,annotations,products.product_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productName,highly matching,1
+northwind,annotations,products.quantity_per_unit,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productQuantityPerUnit,highly matching,1
+northwind,annotations,products.unit_price,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitPrice,highly matching,1
+northwind,annotations,products.units_in_stock,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsInStock,highly matching,1
+northwind,annotations,products.units_on_order,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productUnitsOnOrder,highly matching,1
+northwind,annotations,products.reorder_level,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productReorderLevel,highly matching,1
+northwind,annotations,products.discontinued,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#productDiscontinued,highly matching,1
+northwind,annotations,shippers.shipper_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#shipperID,highly matching,1
+northwind,annotations,shippers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,3,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1
+northwind,annotations,suppliers.supplier_id,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#supplierID,highly matching,1
+northwind,annotations,suppliers.company_name,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,1,http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#companyName,highly matching,1

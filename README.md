@@ -2,9 +2,9 @@
 
 This project explores improvements to matching relational database schemas with ontology concepts using LLM4VKG.
 
-We investigate value examples and column profiles for database-to-ontology matching.
-Planned experiments include Jev vs LLMs, adapting methods from the literature, and
-starting from an empty ontology. EDA prepares the data; it does not measure model quality yet.
+## Experiment results
+
+[CodeSencor](experiments/CodeSencor/results/README.md) · [ddf172](experiments/ddf172/results/README.md) · [PiotrFoltyniewicz](experiments/PiotrFoltyniewicz/results/README.md)
 
 ## Data acquisition
 
@@ -28,11 +28,13 @@ For each RODI scenario, retain the complete folder, including:
 | `ontology.owl` | Ontology in OWL/XML, preserved as a source. |
 | `queries/*.qpair` | Reference SQL-SPARQL query pairs. |
 
-The earlier CMT-only README identified its three source files with the
-[LLM4VKG `cmt_structured` scenario at commit f107bd9](https://github.com/HomuraT/LLM4VKG/tree/f107bd9b737aa37c69ad55c4b9f3435137122b32/datasets/rodi/cmt_structured).
-For the current collection, the [SHA-256 manifest](docs/results/files.csv) identifies local file versions;
-the download commit was not recorded. Additional scenarios are available in the
-[LLM4VKG datasets](https://github.com/HomuraT/LLM4VKG/tree/main/datasets/rodi).
+The SQL and SPARQL query pairs used in the [RODI benchmark](https://github.com/chrpin/rodi) are stored in two directories, each containing 29 `.qpair` files.
+
+- [`datasets/rodi/cmt_structured/queries/`](datasets/rodi/cmt_structured/queries/)
+- [`datasets/rodi/sigkdd_renamed/queries/`](datasets/rodi/sigkdd_renamed/queries/)
+
+- [Northwind](datasets/northwind/ontology.ttl) — [Ontop](https://github.com/ontop/ontop/blob/efeac43a26e834727a23d771a77f304c5a8d08db/test/docker-tests/src/test/resources/mysql/northwind/northwind.owl), converted to Turtle. [Apache 2.0](datasets/northwind/ONTOP-LICENSE.txt).
+- [Chinook](datasets/chinook/ontology.ttl) — subset of [RIGOR](https://github.com/NadeenAhmad/RIGOR/blob/88c582081e882b206297413c921d0f886dff6cec/output/generated_ontologies/rigor_chinook_deepseek_ontology.owl). [MIT](datasets/chinook/RIGOR-LICENSE.txt).
 
 ## Exploratory data analysis (EDA)
 
@@ -55,7 +57,7 @@ EDA runs on a CPU without GPU or LLM API calls. Missing values and empty tables 
 The ontology graph statistics do not describe a materialized VKG. Reproducing the
 paper's evaluation additionally requires scenario configuration and mappings, and
 executing SPARQL through a VKG to compare its answers with the reference SQL results.
-Chinook and Northwind have no reference ontology or SQL-SPARQL pairs in this project.
+Chinook and Northwind have no reference SQL-SPARQL query pairs in this project.
 
 ### Setup (Linux / WSL)
 

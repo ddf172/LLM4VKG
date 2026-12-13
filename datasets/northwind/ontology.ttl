@@ -1,0 +1,266 @@
+@prefix : <http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/vidar/ontologies/2014/11/northwind-handmade> a owl:Ontology .
+
+:categoryDescription a owl:DatatypeProperty ;
+    rdfs:domain :Category ;
+    rdfs:range xsd:string .
+
+:categoryID a owl:DatatypeProperty ;
+    rdfs:domain :Category ;
+    rdfs:range xsd:integer .
+
+:categoryName a owl:DatatypeProperty ;
+    rdfs:domain :Category ;
+    rdfs:range xsd:string .
+
+:companyContactInfo a owl:ObjectProperty ;
+    rdfs:domain :Company ;
+    rdfs:range :ContactInfo .
+
+:companyContactPerson a owl:ObjectProperty ;
+    rdfs:domain :Company ;
+    rdfs:range :ContactPerson .
+
+:companyLocation a owl:ObjectProperty ;
+    rdfs:domain :Company ;
+    rdfs:range :Location ;
+    owl:inverseOf :locationContainsCompany .
+
+:companyName a owl:DatatypeProperty ;
+    rdfs:domain :Company ;
+    rdfs:range xsd:string .
+
+:contactInfoFax a owl:DatatypeProperty ;
+    rdfs:domain :ContactInfo ;
+    rdfs:range xsd:string .
+
+:contactInfoHomePage a owl:DatatypeProperty ;
+    rdfs:domain :ContactInfo ;
+    rdfs:range xsd:string .
+
+:contactInfoHomePhone a owl:DatatypeProperty ;
+    rdfs:domain :ContactInfo ;
+    rdfs:range xsd:string .
+
+:contactInfoPhone a owl:DatatypeProperty ;
+    rdfs:domain :ContactInfo ;
+    rdfs:range xsd:string .
+
+:customerID a owl:DatatypeProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:employeeHireDate a owl:DatatypeProperty ;
+    rdfs:domain :Person .
+
+:employeeID a owl:DatatypeProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:integer .
+
+:employeeNotes a owl:DatatypeProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:employeeReportsTo a owl:ObjectProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range :Employee .
+
+:employeeSalary a owl:DatatypeProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range rdfs:Literal .
+
+:locationAddress a owl:DatatypeProperty ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:string .
+
+:locationCity a owl:DatatypeProperty ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:string .
+
+:locationCountry a owl:DatatypeProperty ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:string .
+
+:locationPostalCode a owl:DatatypeProperty ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:string .
+
+:locationRegion a owl:DatatypeProperty ;
+    rdfs:domain :Location ;
+    rdfs:range xsd:string .
+
+:orderByEmployee a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range :Employee .
+
+:orderDetailDiscount a owl:DatatypeProperty ;
+    rdfs:domain :OrderDetail ;
+    rdfs:range rdfs:Literal .
+
+:orderDetailQuantity a owl:DatatypeProperty ;
+    rdfs:domain :OrderDetail ;
+    rdfs:range xsd:integer .
+
+:orderDetailUnitPrice a owl:DatatypeProperty ;
+    rdfs:domain :OrderDetail ;
+    rdfs:range xsd:decimal .
+
+:orderFreight a owl:DatatypeProperty ;
+    rdfs:domain :Order ;
+    rdfs:range xsd:decimal .
+
+:orderHasOrderDetail a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range :OrderDetail .
+
+:orderID a owl:DatatypeProperty ;
+    rdfs:domain :Order ;
+    rdfs:range xsd:integer .
+
+:orderOrderDate a owl:DatatypeProperty ;
+    rdfs:domain :Order .
+
+:orderRequiredDate a owl:DatatypeProperty ;
+    rdfs:domain :Order .
+
+:orderShipName a owl:DatatypeProperty ;
+    rdfs:domain :Order ;
+    rdfs:range xsd:string .
+
+:orderShipToLocation a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range :Location .
+
+:orderShippedBy a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range :Shipper .
+
+:orderShippedDate a owl:DatatypeProperty ;
+    rdfs:domain :Order .
+
+:orderToCustomer a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range :Customer .
+
+:orderedProduct a owl:ObjectProperty ;
+    rdfs:domain :OrderDetail ;
+    rdfs:range :Product .
+
+:personBirthDate a owl:DatatypeProperty ;
+    rdfs:domain :Person .
+
+:personContactInfo a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :ContactInfo .
+
+:personFirstName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:personLastName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:personLocation a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Location .
+
+:personName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:personTitleOfCourtesy a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:personWorkTitle a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:productCategory a owl:ObjectProperty ;
+    rdfs:domain :Product ;
+    rdfs:range :Category .
+
+:productDiscontinued a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:integer .
+
+:productID a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:integer .
+
+:productName a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:string .
+
+:productQuantityPerUnit a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:string .
+
+:productReorderLevel a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:integer .
+
+:productSuppliedBy a owl:ObjectProperty ;
+    rdfs:domain :Product ;
+    rdfs:range :Supplier .
+
+:productUnitPrice a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:decimal .
+
+:productUnitsInStock a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:integer .
+
+:productUnitsOnOrder a owl:DatatypeProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:integer .
+
+:shipperID a owl:DatatypeProperty ;
+    rdfs:domain :Shipper ;
+    rdfs:range xsd:integer .
+
+:supplierID a owl:DatatypeProperty ;
+    rdfs:domain :Supplier ;
+    rdfs:range xsd:integer .
+
+:ContactPerson a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:locationContainsCompany a owl:ObjectProperty ;
+    rdfs:domain :Location ;
+    rdfs:range :Company .
+
+:Customer a owl:Class ;
+    rdfs:subClassOf :Company .
+
+:Shipper a owl:Class ;
+    rdfs:subClassOf :Company .
+
+:Supplier a owl:Class ;
+    rdfs:subClassOf :Company .
+
+:Category a owl:Class .
+
+:OrderDetail a owl:Class .
+
+:ContactInfo a owl:Class .
+
+:Employee a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Company a owl:Class .
+
+:Location a owl:Class .
+
+:Order a owl:Class .
+
+:Person a owl:Class .
+
+:Product a owl:Class .
+

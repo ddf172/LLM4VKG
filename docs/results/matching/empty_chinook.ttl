@@ -1,0 +1,303 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:llm4vkg:chinook:property/album/album_id> a owl:DatatypeProperty ;
+    rdfs:label "album_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/album> .
+
+<urn:llm4vkg:chinook:property/album/artist_id> a owl:ObjectProperty ;
+    rdfs:label "artist_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/album> ;
+    rdfs:range <urn:llm4vkg:chinook:class/artist> .
+
+<urn:llm4vkg:chinook:property/album/title> a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/album> .
+
+<urn:llm4vkg:chinook:property/artist/artist_id> a owl:DatatypeProperty ;
+    rdfs:label "artist_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/artist> .
+
+<urn:llm4vkg:chinook:property/artist/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/artist> .
+
+<urn:llm4vkg:chinook:property/customer/address> a owl:DatatypeProperty ;
+    rdfs:label "address" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/city> a owl:DatatypeProperty ;
+    rdfs:label "city" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/company> a owl:DatatypeProperty ;
+    rdfs:label "company" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/country> a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/customer_id> a owl:DatatypeProperty ;
+    rdfs:label "customer_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/email> a owl:DatatypeProperty ;
+    rdfs:label "email" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/fax> a owl:DatatypeProperty ;
+    rdfs:label "fax" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/first_name> a owl:DatatypeProperty ;
+    rdfs:label "first_name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/last_name> a owl:DatatypeProperty ;
+    rdfs:label "last_name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/phone> a owl:DatatypeProperty ;
+    rdfs:label "phone" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/postal_code> a owl:DatatypeProperty ;
+    rdfs:label "postal_code" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/state> a owl:DatatypeProperty ;
+    rdfs:label "state" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/customer/support_rep_id> a owl:ObjectProperty ;
+    rdfs:label "support_rep_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/customer> ;
+    rdfs:range <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/address> a owl:DatatypeProperty ;
+    rdfs:label "address" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/birth_date> a owl:DatatypeProperty ;
+    rdfs:label "birth_date" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/city> a owl:DatatypeProperty ;
+    rdfs:label "city" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/country> a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/email> a owl:DatatypeProperty ;
+    rdfs:label "email" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/employee_id> a owl:DatatypeProperty ;
+    rdfs:label "employee_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/fax> a owl:DatatypeProperty ;
+    rdfs:label "fax" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/first_name> a owl:DatatypeProperty ;
+    rdfs:label "first_name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/hire_date> a owl:DatatypeProperty ;
+    rdfs:label "hire_date" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/last_name> a owl:DatatypeProperty ;
+    rdfs:label "last_name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/phone> a owl:DatatypeProperty ;
+    rdfs:label "phone" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/postal_code> a owl:DatatypeProperty ;
+    rdfs:label "postal_code" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/reports_to> a owl:ObjectProperty ;
+    rdfs:label "reports_to" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> ;
+    rdfs:range <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/state> a owl:DatatypeProperty ;
+    rdfs:label "state" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/employee/title> a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/employee> .
+
+<urn:llm4vkg:chinook:property/genre/genre_id> a owl:DatatypeProperty ;
+    rdfs:label "genre_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/genre> .
+
+<urn:llm4vkg:chinook:property/genre/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/genre> .
+
+<urn:llm4vkg:chinook:property/invoice/billing_address> a owl:DatatypeProperty ;
+    rdfs:label "billing_address" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice/billing_city> a owl:DatatypeProperty ;
+    rdfs:label "billing_city" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice/billing_country> a owl:DatatypeProperty ;
+    rdfs:label "billing_country" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice/billing_postal_code> a owl:DatatypeProperty ;
+    rdfs:label "billing_postal_code" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice/billing_state> a owl:DatatypeProperty ;
+    rdfs:label "billing_state" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice/customer_id> a owl:ObjectProperty ;
+    rdfs:label "customer_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> ;
+    rdfs:range <urn:llm4vkg:chinook:class/customer> .
+
+<urn:llm4vkg:chinook:property/invoice/invoice_date> a owl:DatatypeProperty ;
+    rdfs:label "invoice_date" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice/invoice_id> a owl:DatatypeProperty ;
+    rdfs:label "invoice_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice/total> a owl:DatatypeProperty ;
+    rdfs:label "total" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice_line/invoice_id> a owl:ObjectProperty ;
+    rdfs:label "invoice_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice_line> ;
+    rdfs:range <urn:llm4vkg:chinook:class/invoice> .
+
+<urn:llm4vkg:chinook:property/invoice_line/invoice_line_id> a owl:DatatypeProperty ;
+    rdfs:label "invoice_line_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice_line> .
+
+<urn:llm4vkg:chinook:property/invoice_line/quantity> a owl:DatatypeProperty ;
+    rdfs:label "quantity" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice_line> .
+
+<urn:llm4vkg:chinook:property/invoice_line/track_id> a owl:ObjectProperty ;
+    rdfs:label "track_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice_line> ;
+    rdfs:range <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:property/invoice_line/unit_price> a owl:DatatypeProperty ;
+    rdfs:label "unit_price" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/invoice_line> .
+
+<urn:llm4vkg:chinook:property/media_type/media_type_id> a owl:DatatypeProperty ;
+    rdfs:label "media_type_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/media_type> .
+
+<urn:llm4vkg:chinook:property/media_type/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/media_type> .
+
+<urn:llm4vkg:chinook:property/playlist/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/playlist> .
+
+<urn:llm4vkg:chinook:property/playlist/playlist_id> a owl:DatatypeProperty ;
+    rdfs:label "playlist_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/playlist> .
+
+<urn:llm4vkg:chinook:property/playlist_track/playlist_id> a owl:ObjectProperty ;
+    rdfs:label "playlist_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/playlist_track> ;
+    rdfs:range <urn:llm4vkg:chinook:class/playlist> .
+
+<urn:llm4vkg:chinook:property/playlist_track/track_id> a owl:ObjectProperty ;
+    rdfs:label "track_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/playlist_track> ;
+    rdfs:range <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:property/track/album_id> a owl:ObjectProperty ;
+    rdfs:label "album_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> ;
+    rdfs:range <urn:llm4vkg:chinook:class/album> .
+
+<urn:llm4vkg:chinook:property/track/bytes> a owl:DatatypeProperty ;
+    rdfs:label "bytes" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:property/track/composer> a owl:DatatypeProperty ;
+    rdfs:label "composer" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:property/track/genre_id> a owl:ObjectProperty ;
+    rdfs:label "genre_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> ;
+    rdfs:range <urn:llm4vkg:chinook:class/genre> .
+
+<urn:llm4vkg:chinook:property/track/media_type_id> a owl:ObjectProperty ;
+    rdfs:label "media_type_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> ;
+    rdfs:range <urn:llm4vkg:chinook:class/media_type> .
+
+<urn:llm4vkg:chinook:property/track/milliseconds> a owl:DatatypeProperty ;
+    rdfs:label "milliseconds" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:property/track/name> a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:property/track/track_id> a owl:DatatypeProperty ;
+    rdfs:label "track_id" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:property/track/unit_price> a owl:DatatypeProperty ;
+    rdfs:label "unit_price" ;
+    rdfs:domain <urn:llm4vkg:chinook:class/track> .
+
+<urn:llm4vkg:chinook:class/playlist_track> a owl:Class ;
+    rdfs:label "PlaylistTrack" .
+
+<urn:llm4vkg:chinook:class/artist> a owl:Class ;
+    rdfs:label "Artist" .
+
+<urn:llm4vkg:chinook:class/genre> a owl:Class ;
+    rdfs:label "Genre" .
+
+<urn:llm4vkg:chinook:class/media_type> a owl:Class ;
+    rdfs:label "MediaType" .
+
+<urn:llm4vkg:chinook:class/playlist> a owl:Class ;
+    rdfs:label "Playlist" .
+
+<urn:llm4vkg:chinook:class/album> a owl:Class ;
+    rdfs:label "Album" .
+
+<urn:llm4vkg:chinook:class/invoice_line> a owl:Class ;
+    rdfs:label "InvoiceLine" .
+
+<urn:llm4vkg:chinook:class/invoice> a owl:Class ;
+    rdfs:label "Invoice" .
+
+<urn:llm4vkg:chinook:class/track> a owl:Class ;
+    rdfs:label "Track" .
+
+<urn:llm4vkg:chinook:class/customer> a owl:Class ;
+    rdfs:label "Customer" .
+
+<urn:llm4vkg:chinook:class/employee> a owl:Class ;
+    rdfs:label "Employee" .
+

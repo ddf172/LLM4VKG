@@ -1,0 +1,5 @@
+dataset,columns,excluded_by_property_type,lost_at_top50,bge_first_correct,baseline_correct,baseline_direct_correct,baseline_missed_available,profiles_correct,profiles_direct_correct,profiles_missed_available
+cmt_structured,7,2,0,5,5,5,0,5,5,0
+sigkdd_renamed,9,1,0,6,8,8,0,8,8,0
+chinook,53,0,0,53,53,53,0,53,53,0
+northwind,34,0,0,32,34,34,0,34,33,0

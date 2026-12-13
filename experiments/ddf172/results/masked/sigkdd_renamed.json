@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "98d047e8b41852a4e97993df6db3744c31d86675e90df650ab5dd9ae6f3944d1",
+  "usage": {
+    "input_tokens": 11639,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 162,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": "hasText",
+      "label": "highly matching"
+    },
+    "q2": {
+      "target_concept": "Date",
+      "label": "highly matching"
+    },
+    "q3": {
+      "target_concept": "Name_of_conference",
+      "label": "moderately matching"
+    },
+    "q4": {
+      "target_concept": "City_of_conference",
+      "label": "moderately matching"
+    },
+    "q5": {
+      "target_concept": "E-mail",
+      "label": "highly matching"
+    },
+    "q6": {
+      "target_concept": "Name",
+      "label": "moderately matching"
+    },
+    "q7": {
+      "target_concept": "Name",
+      "label": "moderately matching"
+    },
+    "q8": {
+      "target_concept": "Name",
+      "label": "moderately matching"
+    },
+    "q9": {
+      "target_concept": "comment",
+      "label": "highly matching"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "sha256": "9d8120d7c6036b574a6c2bd12ae045c3020af66613047eb3d63700db23090e67",
+  "usage": {
+    "input_tokens": 29406,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 981,
+    "reasoning_output_tokens": 0
+  },
+  "answers": {
+    "q1": {
+      "target_concept": "Customer_Address",
+      "label": "mismatched"
+    },
+    "q2": {
+      "target_concept": "Employee_Address",
+      "label": "mismatched"
+    },
+    "q3": {
+      "target_concept": "Employee_City",
+      "label": "mismatched"
+    },
+    "q4": {
+      "target_concept": "Artist_Name",
+      "label": "mismatched"
+    },
+    "q5": {
+      "target_concept": "Employee_BirthDate",
+      "label": "mismatched"
+    },
+    "q6": {
+      "target_concept": "Invoice_BillingAddress",
+      "label": "mismatched"
+    },
+    "q7": {
+      "target_concept": "Employee_EmployeeId",
+      "label": "mismatched"
+    },
+    "q8": {
+      "target_concept": "Invoice_Total",
+      "label": "mismatched"
+    },
+    "q9": {
+      "target_concept": "Employee_LastName",
+      "label": "mismatched"
+    },
+    "q10": {
+      "target_concept": "Customer_City",
+      "label": "mismatched"
+    },
+    "q11": {
+      "target_concept": "Track_Name",
+      "label": "mismatched"
+    },
+    "q12": {
+      "target_concept": "Employee_Email",
+      "label": "mismatched"
+    },
+    "q13": {
+      "target_concept": "Invoice_InvoiceDate",
+      "label": "mismatched"
+    },
+    "q14": {
+      "target_concept": "Employee_Title",
+      "label": "mismatched"
+    },
+    "q15": {
+      "target_concept": "Genre_Name",
+      "label": "mismatched"
+    },
+    "q16": {
+      "target_concept": "MediaType_Name",
+      "label": "mismatched"
+    },
+    "q17": {
+      "target_concept": "Customer_CustomerId",
+      "label": "mismatched"
+    },
+    "q18": {
+      "target_concept": "Employee_Phone",
+      "label": "mismatched"
+    },
+    "q19": {
+      "target_concept": "Customer_Email",
+      "label": "mismatched"
+    },
+    "q20": {
+      "target_concept": "Employee_Country",
+      "label": "mismatched"
+    },
+    "q21": {
+      "target_concept": "Invoice_BillingCity",
+      "label": "mismatched"
+    },
+    "q22": {
+      "target_concept": "Album_AlbumId",
+      "label": "mismatched"
+    },
+    "q23": {
+      "target_concept": "Playlist_PlaylistId",
+      "label": "mismatched"
+    },
+    "q24": {
+      "target_concept": "Employee_State",
+      "label": "mismatched"
+    },
+    "q25": {
+      "target_concept": "InvoiceLine_InvoiceLineId",
+      "label": "mismatched"
+    },
+    "q26": {
+      "target_concept": "Track_TrackId",
+      "label": "mismatched"
+    },
+    "q27": {
+      "target_concept": "Invoice_BillingCountry",
+      "label": "mismatched"
+    },
+    "q28": {
+      "target_concept": "Track_Composer",
+      "label": "mismatched"
+    },
+    "q29": {
+      "target_concept": "Genre_GenreId",
+      "label": "mismatched"
+    },
+    "q30": {
+      "target_concept": "Employee_HireDate",
+      "label": "mismatched"
+    },
+    "q31": {
+      "target_concept": "Employee_Fax",
+      "label": "mismatched"
+    },
+    "q32": {
+      "target_concept": "Customer_Phone",
+      "label": "mismatched"
+    },
+    "q33": {
+      "target_concept": "Track_UnitPrice",
+      "label": "mismatched"
+    },
+    "q34": {
+      "target_concept": "Invoice_InvoiceId",
+      "label": "mismatched"
+    },
+    "q35": {
+      "target_concept": "Playlist_Name",
+      "label": "mismatched"
+    },
+    "q36": {
+      "target_concept": "Customer_Country",
+      "label": "mismatched"
+    },
+    "q37": {
+      "target_concept": "InvoiceLine_UnitPrice",
+      "label": "mismatched"
+    },
+    "q38": {
+      "target_concept": "Track_Bytes",
+      "label": "mismatched"
+    },
+    "q39": {
+      "target_concept": "Artist_ArtistId",
+      "label": "mismatched"
+    },
+    "q40": {
+      "target_concept": "Employee_FirstName",
+      "label": "mismatched"
+    },
+    "q41": {
+      "target_concept": "Invoice_BillingPostalCode",
+      "label": "mismatched"
+    },
+    "q42": {
+      "target_concept": "Customer_State",
+      "label": "mismatched"
+    },
+    "q43": {
+      "target_concept": "Invoice_BillingState",
+      "label": "mismatched"
+    },
+    "q44": {
+      "target_concept": "MediaType_MediaTypeId",
+      "label": "mismatched"
+    },
+    "q45": {
+      "target_concept": "Customer_Fax",
+      "label": "mismatched"
+    },
+    "q46": {
+      "target_concept": "Customer_PostalCode",
+      "label": "mismatched"
+    },
+    "q47": {
+      "target_concept": "Customer_Company",
+      "label": "mismatched"
+    },
+    "q48": {
+      "target_concept": "Customer_FirstName",
+      "label": "mismatched"
+    },
+    "q49": {
+      "target_concept": "Employee_PostalCode",
+      "label": "mismatched"
+    },
+    "q50": {
+      "target_concept": "Track_Milliseconds",
+      "label": "mismatched"
+    },
+    "q51": {
+      "target_concept": "Album_Title",
+      "label": "mismatched"
+    },
+    "q52": {
+      "target_concept": "Customer_LastName",
+      "label": "mismatched"
+    },
+    "q53": {
+      "target_concept": "InvoiceLine_Quantity",
+      "label": "mismatched"
+    }
+  }
+}
