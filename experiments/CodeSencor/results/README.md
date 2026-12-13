@@ -1,3 +1,7 @@
+- [giga/README.md — test giga: LLM vs Jev, wyniki i wnioski](../../../docs/results/giga/README.md)
+- [giga/pairs.csv — każda para z odpowiedziami obu ramion](../../../docs/results/giga/pairs.csv)
+- [giga/summary.md — podsumowanie automatyczne](../../../docs/results/giga/summary.md)
+- [giga_test.py](../../../scripts/giga_test.py)
 - [issue13-jev-report.md](../../../docs/results/issue13-jev-report.md)
 - [issue13-benchmark-report.md](../../../docs/results/issue13-benchmark-report.md)
 - [issue13-jev-comparison.csv](../../../docs/results/issue13-jev-comparison.csv)
