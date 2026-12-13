@@ -1,6 +1,12 @@
+# Sprawdzamy, czy matcher poprawnie dopasowuje tabele i kolumny bazy danych do pojęć, które już istnieją w ontologii.
+
 # Dopasowanie tabel i kolumn do ontologii
 
 Dla 40 tabel i 103 kolumn porównaliśmy wybór modelu ze [wzorcem](../reference.csv). W CMT i SIGKDD każda para zapytań RODI wskazuje tę samą informację w bazie (SQL) i w ontologii (SPARQL). [Ontologia Chinook](../../../datasets/chinook/ontology.ttl) powstała ze schematu tej samej bazy, a dopasowania dla [Northwind](../../../datasets/northwind/ontology.ttl) dobraliśmy ręcznie.
+
+Dla każdej tabeli lub kolumny skrypt [porównuje pełny identyfikator pojęcia wybranego przez model z identyfikatorem zapisanym we wzorcu](../benchmark_matcher.py#L245-L252). **Model dostaje 1 punkt za identyczne dopasowanie i 0 za inny wybór lub brak odpowiedzi.** Liczy się każdy znak, także wielkość liter.
+
+Jeśli wzorzec wskazuje `dataUrodzenia`, a na liście są obie wersje, za `dataUrodzenia` model dostaje **1 punkt**, a za `DataUrodzenia` **0 punktów**. Skrypt nie zamienia nazw na małe litery przed porównaniem.
 
 ## 1. Oryginalne nazwy tabel i kolumn
 
@@ -76,11 +82,17 @@ Użyliśmy pierwotnych list kandydatów z sekcji 1. Sprawdziliśmy, które metod
 | Wszystkie wskazania GPT, również te z umiarkowaną zgodnością | 13 | 2 | 0,839 |
 | Połączenie propozycji z obu kierunków bez duplikatów | 13 | 2 | 0,839 |
 | [Parciak](https://vldb.org/workshops/2024/proceedings/TaDA/TaDA.8.pdf#page=3) — GPT trzy razy ocenia każdą parę kolumna–właściwość. Wymagane co najmniej dwa głosy „tak” | 13 | 1 | 0,867 |
-| [KROMA](https://arxiv.org/pdf/2507.14032#page=8) — ponowna ocena 15 propozycji z uwzględnieniem powiązanych tabel i właściwości. Wymagane „tak” z pewnością co najmniej 8,5/10 | 13 | 0 | 0,897 |
+| [KROMA](https://arxiv.org/pdf/2507.14032#page=8) — po zakończeniu dopasowywania zachowujemy tylko te pary, które GPT [potwierdzi z pewnością co najmniej 8,5/10](../paper_matchers.py#L169-L171). | 13 | 0 | 0,897 |
+
+- **Baseline LLM4VKG — jedna ocena na kolumnę.** GPT oceniał dopasowanie od razu przy wyborze właściwości. Dla 13 kolumn wskazał wysoką zgodność, dla 2 umiarkowaną, a dla 1 brak dopasowania.
+- **Połączenie obu kierunków.** Najpierw GPT szukał właściwości dla każdej kolumny. Zachowaliśmy wszystkie 15 propozycji, także 2 z umiarkowaną zgodnością. Potem GPT szukał kolumn dla każdej właściwości. Powtórzył 11 wcześniejszych dopasowań. [Każde liczymy tylko raz](../paper_matchers.py#L100-L114), więc wynik pozostał taki sam. Ta metoda mogłaby dodać dopasowania, których wcześniej nie było.
+- **Nasza adaptacja KROMA — druga ocena każdego z 15 zaproponowanych dopasowań.** Po zakończeniu dopasowywania ten sam GPT dostał dodatkowo [nazwy pozostałych kolumn i powiązanych tabel oraz opis właściwości z ontologii](../paper_matchers.py#L117-L144). Sprawdził, czy kolumna i właściwość opisują to samo. Odpowiedział 13 razy „tak” i 2 razy „nie”. Przy każdej odpowiedzi podał swoją pewność w skali 0–10.
 
 ### Wnioski
 
 **W tym teście nie da się poprawić wyniku baseline’u (F1 = 0,897), ponieważ dla 3 z 16 kolumn retriever nie zwraca poprawnego dopasowania, a pozostałe 13 matcher już dopasował poprawnie.**
+
+Druga ocena GPT zachowała dokładnie te same 13 par co pierwsza. Wszystkie odpowiedzi „tak” miały pewność 9/10 lub 10/10, więc próg 8,5 nie zmienił wyniku.
 
 [Wyniki według bazy](papers/metrics.csv) · [Głosy i oceny dla każdej pary](papers/pairs.csv)
 
