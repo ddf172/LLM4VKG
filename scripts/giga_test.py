@@ -527,7 +527,11 @@ def main():
     if agree_d:
         print(f"  target agreement (llm==jev): {agree_n}/{agree_d} = {100*agree_n/agree_d:.1f}%")
     if "jev" in arms:
-        jt = sum(results[k]["jev"].get("usage", {}).get("total_tokens", 0) for k in results if "jev" in results[k])
+        # TypeSafe returns usage as input_tokens/output_tokens — there is no
+        # total_tokens field; summing it directly yielded 0 (bug, fixed 2026-12-13).
+        def _jev_tok(u):
+            return u.get("total_tokens") or u.get("input_tokens", 0) + u.get("output_tokens", 0)
+        jt = sum(_jev_tok(results[k]["jev"].get("usage", {})) for k in results if "jev" in results[k])
         print(f"  Jev total tokens: {jt}  (~${jt/1e6*JEV_COST_PER_MTOK:.4f})")
     if "llm" in arms:
         # usage captured via llm_usage list (dicts with prompt/completion tokens)
