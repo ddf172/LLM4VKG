@@ -37,11 +37,18 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_components as rc  # noqa: E402
 
-JEV_COST_PER_MTOK_IN = 0.042  # typesafe.ai/pricing; output tokens are free
+JEV_COST_PER_MTOK_IN = rc.JEV_COST_PER_MTOK  # single source: run_components
 
 # (source, candidates, expected_label, expected_target)
 GOLDEN_CASES = [
     # the authors' verbatim examples from prompt::pair_prediction:
+    # NOTE (audit finding 4): case 1 is a KNOWN PROMPT CONFLICT. LABEL_CRITERIA
+    # defines "moderately matching" as "the target may be a sub-concept of the
+    # source" - and Student IS a sub-concept of Person - yet the authors'
+    # example expects "mismatched". Jev's instructions were tuned until these
+    # cases passed (report section 2); the LLM prompt was not, so the LLM's
+    # only golden miss follows the written criteria. Both arms agree on the
+    # other six cases. See docs/results/issue13-benchmark-report.md.
     ("Person", ["Student", "Teacher"], "mismatched", None),
     ("Student", ["Person", "Teacher"], "moderately matching", "Person"),
     ("People", ["Person", "Employee"], "highly matching", "Person"),
@@ -65,9 +72,10 @@ def part0_wiring() -> int:
         seen.append(prompt)
         return {"name": "LLM_NAMER_OK"}
 
-    # exactly how main() wires --jev --llm:
-    matcher = rc.JevMatcher(retriever=rc.Retriever())
-    namer = rc.Namer(llm=fake_llm)
+    # exactly how main() wires --jev --llm, via the SAME build() main() uses
+    # (audit finding 7: the old version re-built objects by hand and so could
+    # not fail when main()'s wiring broke):
+    _, matcher, namer = rc.build(jev=True, llm=fake_llm)
 
     ok = isinstance(matcher, rc.JevMatcher) and matcher._llm is None
     failures += 0 if ok else 1
@@ -79,7 +87,7 @@ def part0_wiring() -> int:
     print(f"  {'PASS' if ok else 'FAIL'}  namer is LLM-driven (got {r['name']!r})")
 
     # and the --llm-only wiring still gives an LLM matcher:
-    m2 = rc.Matcher(retriever=rc.Retriever(), llm=fake_llm)
+    _, m2, _ = rc.build(jev=False, llm=fake_llm)
     ok = m2._llm is fake_llm
     failures += 0 if ok else 1
     print(f"  {'PASS' if ok else 'FAIL'}  --llm-only wiring keeps LLM matcher")
@@ -95,7 +103,8 @@ def part1_golden(jev: rc.JevMatcher) -> int:
         r = jev.invoke({"source_concept": source,
                         "target_concepts": list(targets)})
         ms = (time.perf_counter() - t0) * 1000
-        ok = (r["label"] == exp_label
+        ok = (r.get("backend") == "jev"          # audit finding 1: a degraded
+              and r["label"] == exp_label        # fallback must never score
               and (r["target_concept"] or None) == (exp_target or None))
         failures += 0 if ok else 1
         print(f"  {'PASS' if ok else 'FAIL'}  {source:<16} vs {targets}")
@@ -158,9 +167,8 @@ def part2_compare(retriever: rc.Retriever, jev: rc.JevMatcher,
         w.writerows(rows)
 
     n = len(rows)
-    latencies.sort()
-    p50 = latencies[n // 2]
-    p95 = latencies[min(n - 1, int(n * 0.95))]
+    p50 = rc.pct(latencies, 50)   # ONE percentile formula (run_components)
+    p95 = rc.pct(latencies, 95)
     tot_in = sum(r["jev_in_tokens"] for r in rows)
     tot_out = sum(r["jev_out_tokens"] for r in rows)
     agree = sum(r["label_agree"] for r in rows)
@@ -168,17 +176,20 @@ def part2_compare(retriever: rc.Retriever, jev: rc.JevMatcher,
     print(f"  latency         : p50 {p50:.0f} ms, p95 {p95:.0f} ms")
     print(f"  tokens          : {tot_in} in / {tot_out} out")
     print(f"  cost            : ${tot_in / 1e6 * JEV_COST_PER_MTOK_IN:.6f}"
-          f"  (${tot_out} output tokens are free)")
+          f"  ({tot_out} output tokens are free)")
     print(f"  csv             : {out_csv}")
 
 
 def main() -> int:
+    # part 0 is offline (audit finding 7): run it before the key check so a
+    # missing key never hides a wiring regression
+    failures = part0_wiring()
     if not os.environ.get("TYPESAFE_API_KEY"):
-        sys.exit("TYPESAFE_API_KEY is required")
+        sys.exit("TYPESAFE_API_KEY is required for parts 2-3")
     retriever = rc.Retriever()
     jev = rc.JevMatcher(retriever=retriever)
     det = rc.Matcher(retriever=retriever)
-    failures = part0_wiring() + part1_golden(jev)
+    failures += part1_golden(jev)
     out_csv = os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "docs", "results",
         "issue13-jev-comparison.csv")

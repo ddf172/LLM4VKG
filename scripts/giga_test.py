@@ -71,7 +71,7 @@ FROZEN_INPUTS = {
     "cmt_structured": ROOT / "experiments/ddf172/inputs/cmt_structured.json",
     "sigkdd_renamed": ROOT / "experiments/ddf172/inputs/sigkdd_renamed.json",
 }
-JEV_COST_PER_MTOK = 0.042  # $ / Mtok, from the issue #13 report
+JEV_COST_PER_MTOK = rc.JEV_COST_PER_MTOK  # single source: run_components
 
 
 # ----------------------------------------------------------------------------
@@ -274,8 +274,10 @@ def ontology_locals(dataset: str) -> set[str]:
 # ----------------------------------------------------------------------------
 class _StubRetriever:
     """No-op retriever: candidates are frozen, so the live retriever is never
-    used for retrieval. Present only so the deterministic fallback degrades to
-    'no match' instead of crashing if a matcher API call fails."""
+    used for retrieval. Present only so that a matcher API failure degrades
+    through the heuristic path (Matcher.invoke -> super().invoke, thresholds
+    on similarity) to 'no match' instead of crashing; similarity() is always
+    0.0 here, so the heuristic can never invent a hit."""
     def similarity(self, a, b):
         return 0.0
 
@@ -287,12 +289,9 @@ def build_llm(usage_out):
     return rc.make_llm(base, key, model, usage_out=usage_out), model
 
 
-def pct(vals, p):
-    if not vals:
-        return float("nan")
-    vals = sorted(vals)
-    i = min(len(vals) - 1, int(round((p / 100) * (len(vals) - 1))))
-    return vals[i]
+# percentile helper: rc.pct (single formula across all scripts, audit
+# finding 10 - jev_test.py and jev_benchmark.py had divergent copies)
+pct = rc.pct
 
 
 # ----------------------------------------------------------------------------
@@ -420,8 +419,10 @@ def main():
         return
 
     # ---- live arms ---------------------------------------------------------
+    # llm_usage initialized unconditionally: the summary block below sums it
+    # without the old `'llm_usage' in dir()` probe (audit cleanup)
+    llm_usage = []
     if "llm" in arms:
-        llm_usage = []
         llm_fn, llm_model = build_llm(llm_usage)
         llm_matcher = rc.Matcher(retriever=_StubRetriever(), llm=llm_fn)
         print(f"\n[arm A] LLM matcher: model={llm_model} base={os.environ.get('LLM4VKG_API_BASE','http://litellm:9999/v1')}")
@@ -460,6 +461,7 @@ def main():
             results[(ds, sc)]["llm"] = {
                 "target": out.get("target_concept"), "label": out.get("label"),
                 "latency": time.perf_counter() - t0, "error": out.get("error", ""),
+                "backend": out.get("backend", "llm"),
             }
         if "jev" in arms:
             t0 = time.perf_counter()
@@ -471,6 +473,9 @@ def main():
                 "target": out.get("target_concept"), "label": out.get("label"),
                 "latency": time.perf_counter() - t0, "usage": out.get("usage", {}),
                 "error": out.get("error", ""),
+                # backend recorded per row so a degraded heuristic run can
+                # never masquerade as a live Jev result (audit finding 1)
+                "backend": out.get("backend", "jev"),
             }
 
     # ---- score -------------------------------------------------------------
@@ -489,11 +494,38 @@ def main():
             "llm_target": llm.get("target", ""), "llm_label": llm.get("label", ""),
             "llm_hit": "" if llm_hit is None else int(llm_hit),
             "llm_latency": f"{llm.get('latency', 0):.3f}" if llm else "",
+            "llm_backend": llm.get("backend", "") if llm else "",
             "jev_target": jev.get("target", ""), "jev_label": jev.get("label", ""),
             "jev_hit": "" if jev_hit is None else int(jev_hit),
             "jev_latency": f"{jev.get('latency', 0):.3f}" if jev else "",
+            # per-row backend + tokens: proves liveness by construction -
+            # a fallback row carries jev-fallback and zero tokens (audit #1)
+            "jev_backend": jev.get("backend", "") if jev else "",
+            "jev_in_tokens": (jev.get("usage", {}).get("input_tokens", 0)
+                              if jev else ""),
+            "jev_out_tokens": (jev.get("usage", {}).get("output_tokens", 0)
+                               if jev else ""),
             "agree": "" if agree is None else int(bool(agree)),
         })
+
+    # ---- validity guard (audit finding 1) ----------------------------------
+    # A degraded backend (heuristic fallback) or an errored call means the
+    # run is NOT a live result: refuse to overwrite pairs.csv/summary.md.
+    problems = []
+    for (ds, sc), res in results.items():
+        for arm, r in res.items():
+            if r.get("backend") == "jev-fallback":
+                problems.append(f"{ds} {sc} [{arm}]: Jev degraded to the "
+                                f"heuristic fallback")
+            if r.get("error") or r.get("label") == "error":
+                problems.append(f"{ds} {sc} [{arm}]: "
+                                f"{r.get('error') or r.get('label')}")
+    if problems:
+        print("\n" + "=" * 70)
+        print(f"RUN INVALID - {len(problems)} problem(s); NO CSV WRITTEN:")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
 
     outdir = Path(args.out); outdir.mkdir(parents=True, exist_ok=True)
     csv_path = outdir / "pairs.csv"
@@ -535,8 +567,8 @@ def main():
         print(f"  Jev total tokens: {jt}  (~${jt/1e6*JEV_COST_PER_MTOK:.4f})")
     if "llm" in arms:
         # usage captured via llm_usage list (dicts with prompt/completion tokens)
-        pt = sum(u.get("prompt_tokens", u.get("input_tokens", 0)) for u in llm_usage) if 'llm_usage' in dir() else 0
-        ct = sum(u.get("completion_tokens", u.get("output_tokens", 0)) for u in llm_usage) if 'llm_usage' in dir() else 0
+        pt = sum(u.get("prompt_tokens", u.get("input_tokens", 0)) for u in llm_usage)
+        ct = sum(u.get("completion_tokens", u.get("output_tokens", 0)) for u in llm_usage)
         if pt or ct:
             print(f"  LLM tokens: prompt={pt} completion={ct} total={pt+ct}")
     print(f"\nwrote {csv_path}")

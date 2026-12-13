@@ -287,6 +287,22 @@ class Matcher:
 JEV_API_URL = "https://api.typesafe.ai/v1/systemone"
 JEV_MODEL = "jev-1.14.0"  # pinned on purpose: aliases (jev-latest) move
 
+# Single source of truth for helpers shared by jev_test.py, jev_benchmark.py
+# and giga_test.py (audit finding 10: the cost constant was defined three
+# times and the p95 formula twice, with two different results).
+JEV_COST_PER_MTOK = 0.042  # typesafe.ai/pricing; output tokens are free
+
+
+def pct(vals, p):
+    """Percentile of a list of numbers - ONE formula for all scripts.
+
+    Nearest-rank on the sorted list: index round(p/100 * (n-1)), clamped.
+    """
+    vals = sorted(vals)
+    if not vals:
+        return float("nan")
+    return vals[min(len(vals) - 1, max(0, int(round(p / 100 * (len(vals) - 1)))))]
+
 
 class JevMatcher(Matcher):
     """Matcher backed by the TypeSafe Jev API (issue #13).
@@ -686,6 +702,20 @@ TABLES = [
 ]
 
 
+def build(jev: bool, llm=None):
+    """The real retriever -> (matcher, namer) composition used by main().
+
+    Extracted so scripts/jev_test.py and tests/test_run_components.py test
+    the ACTUAL wiring instead of re-building objects by hand (audit finding
+    7: the old wiring test could not fail when main()'s wiring broke).
+    """
+    retriever = Retriever()
+    matcher = JevMatcher(retriever=retriever) if jev \
+        else Matcher(retriever=retriever, llm=llm)
+    namer = Namer(llm=llm)
+    return retriever, matcher, namer
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Minimal runner for the LLM4VKG components "
@@ -712,12 +742,7 @@ def main() -> None:
     if args.jev and not os.environ.get("TYPESAFE_API_KEY"):
         sys.exit("TYPESAFE_API_KEY is required in --jev mode")
 
-    retriever = Retriever()
-    if args.jev:
-        matcher = JevMatcher(retriever=retriever)
-    else:
-        matcher = Matcher(retriever=retriever, llm=llm)
-    namer = Namer(llm=llm)
+    retriever, matcher, namer = build(args.jev, llm)
     mode = ("Jev System One (issue #13)" if args.jev
             else "LLM" if llm else "deterministic (stdlib only)")
 
