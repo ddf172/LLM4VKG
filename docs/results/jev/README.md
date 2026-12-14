@@ -42,7 +42,7 @@ Gold `label` and `comment` are `rdfs:label` / `rdfs:comment` annotations that BG
 
 | Backend | Hits | All pairs | Only covered | p50 | p95 | Mean |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **LLM** (`DeepSeek-v4.1-Flash-1017-v4.1-Flash-1017`) | 42/46 | 91.3% | 42/43 (97.7%) | 0.91 s | 6.94 s | 1.75 s |
+| **LLM** (`DeepSeek-v4.1-Flash-1017`) | 42/46 | 91.3% | 42/43 (97.7%) | 0.91 s | 6.94 s | 1.75 s |
 | **Jev** (`jev-1.14.0`) | 42/46 | 91.3% | 42/43 (97.7%) | **0.30 s** | **0.35 s** | **0.30 s** |
 
 **Response agreement of both arms: 44/46 on target (95.7%), 42/46 on target and label.** The differences: the two Q28 pairs, where the LLM picked `name`/`Name` and Jev rejected — both lose either way, since the gold was not among the candidates — and CMT Q38, where both arms picked `review` but labeled the confidence differently (moderately vs highly).
