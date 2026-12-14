@@ -1,8 +1,8 @@
 # Jev total test: full matcher pipeline on qpair-derived gold
 
-Can a cheap decision model (Jev) replace the LLM in the LLM4VKG matcher? We compared two matcher backends on **46 pairs** automatically derived from [.qpair](../../../datasets/rodi/cmt_structured/queries/) (SQL + SPARQL) files in the CMT and SIGKDD datasets. The first backend is the **LLM** (`deepseek-ovh-main` via LiteLLM), the second is **[Jev](https://docs.typesafe.ai/)** (`jev-1.14.0`, TypeSafe System One typed decision model). Both arms received **the same lists of up to 50 BGE-M3 candidates**, frozen in [ddf172 experiment inputs](../../../experiments/ddf172/inputs/) — the retriever was not tested, only inherited.
+Can a cheap decision model (Jev) replace the LLM in the LLM4VKG matcher? We compared two matcher backends on **46 pairs** automatically derived from [.qpair](../../../datasets/rodi/cmt_structured/queries/) (SQL + SPARQL) files in the CMT and SIGKDD datasets. The first backend is the **LLM** (test used `DeepSeek-v4.1-Flash-1017` on OVH Cloud inference endpoint via local LiteLLM gateway), the second is **[Jev](https://docs.typesafe.ai/)** (`jev-1.14.0`, TypeSafe System One typed decision model). Both arms received **the same lists of up to 50 BGE-M3 candidates**, frozen in [ddf172 experiment inputs](../../../experiments/ddf172/inputs/) — the retriever was not tested, only inherited.
 
-Run (live calls, requires `TYPESAFE_API_KEY` and reachable LiteLLM):
+Run (live calls, requires `TYPESAFE_API_KEY` and a reachable LiteLLM gateway):
 
 ```sh
 python3 scripts/jev_test_v2.py --arms llm,jev --topk 50
@@ -42,7 +42,7 @@ Gold `label` and `comment` are `rdfs:label` / `rdfs:comment` annotations that BG
 
 | Backend | Hits | All pairs | Only covered | p50 | p95 | Mean |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **LLM** (`deepseek-ovh-main`) | 42/46 | 91.3% | 42/43 (97.7%) | 0.91 s | 6.94 s | 1.75 s |
+| **LLM** (`DeepSeek-v4.1-Flash-1017-v4.1-Flash-1017`) | 42/46 | 91.3% | 42/43 (97.7%) | 0.91 s | 6.94 s | 1.75 s |
 | **Jev** (`jev-1.14.0`) | 42/46 | 91.3% | 42/43 (97.7%) | **0.30 s** | **0.35 s** | **0.30 s** |
 
 **Response agreement of both arms: 44/46 on target (95.7%), 42/46 on target and label.** The differences: the two Q28 pairs, where the LLM picked `name`/`Name` and Jev rejected — both lose either way, since the gold was not among the candidates — and CMT Q38, where both arms picked `review` but labeled the confidence differently (moderately vs highly).
