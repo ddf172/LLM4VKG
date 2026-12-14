@@ -122,7 +122,7 @@ class TestSharedHelpers(unittest.TestCase):
         self.assertEqual(rc.pct([40, 10, 30, 20], 50), 30)
 
     def test_no_local_duplicates_in_scripts(self):
-        for name in ("jev_test.py", "jev_benchmark.py", "giga_test.py"):
+        for name in ("jev_test.py", "jev_benchmark.py", "jev_test_v2.py"):
             text = (ROOT / "scripts" / name).read_text(encoding="utf-8")
             self.assertNotIn("def pct(", text,
                              f"{name} re-defines the percentile")

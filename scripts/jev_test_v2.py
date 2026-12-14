@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-giga_test.py — Matcher A/B (LLM vs Jev) on RODI qpair-derived gold.
+jev_test_v2.py — Matcher A/B (LLM vs Jev) on RODI qpair-derived gold.
 
 WHY THIS TEST EXISTS
   The paper's benchmark is query-answer F1: run each .qpair's SQL on the
@@ -41,10 +41,10 @@ ENV (defaults mirror jev_benchmark.py)
   TYPESAFE_API_KEY   required for arm B (Jev)
 
 USAGE
-  python scripts/giga_test.py --dry            # derive + validate, no API calls
-  python scripts/giga_test.py                  # both arms, full run
-  python scripts/giga_test.py --limit 6        # smoke subset
-  python scripts/giga_test.py --arms jev       # arm B only
+  python scripts/jev_test_v2.py --dry            # derive + validate, no API calls
+  python scripts/jev_test_v2.py                  # both arms, full run
+  python scripts/jev_test_v2.py --limit 6        # smoke subset
+  python scripts/jev_test_v2.py --arms jev       # arm B only
 """
 from __future__ import annotations
 
@@ -304,7 +304,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="cap derived pairs (smoke)")
     ap.add_argument("--arms", default="llm,jev", help="comma list: llm,jev (default both)")
     ap.add_argument("--dataset", default="", help="restrict to one dataset")
-    ap.add_argument("--out", default=str(ROOT / "docs/results/giga"), help="output dir")
+    ap.add_argument("--out", default=str(ROOT / "docs/results/jev"), help="output dir")
     args = ap.parse_args()
 
     arms = [a.strip().lower() for a in args.arms.split(",") if a.strip()]
@@ -380,7 +380,7 @@ def main():
     onto_ok = sum(1 for r in derived if r["gold_in_ontology"])
     covered = sum(1 for r in derived if r.get("covered"))
     print("=" * 72)
-    print("GIGA TEST — matcher A/B on qpair-derived gold")
+    print("Jev total test — matcher A/B on qpair-derived gold")
     print("=" * 72)
     print(f"derived pairs        : {n}")
     print(f"  source mapped to a frozen key : {mapped}/{n}")
@@ -574,7 +574,7 @@ def main():
     print(f"\nwrote {csv_path}")
 
     # summary.md
-    md = ["# Giga test — matcher A/B on RODI qpair-derived gold", "",
+    md = ["# Jev total test — matcher A/B on RODI qpair-derived gold", "",
           f"- derived pairs: {n} (mapped {mapped}, gold-in-ontology {onto_ok}, covered {covered})",
           f"- excluded qpairs: {len(excluded)} (link/path — FK naming unreliable)", ""]
     for a in arms:

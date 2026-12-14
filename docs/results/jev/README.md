@@ -1,20 +1,20 @@
-# Giga test: full matcher pipeline on qpair-derived gold
+# Jev total test: full matcher pipeline on qpair-derived gold
 
 Can a cheap decision model (Jev) replace the LLM in the LLM4VKG matcher? We compared two matcher backends on **46 pairs** automatically derived from [.qpair](../../../datasets/rodi/cmt_structured/queries/) (SQL + SPARQL) files in the CMT and SIGKDD datasets. The first backend is the **LLM** (`deepseek-ovh-main` via LiteLLM), the second is **[Jev](https://docs.typesafe.ai/)** (`jev-1.14.0`, TypeSafe System One typed decision model). Both arms received **the same lists of up to 50 BGE-M3 candidates**, frozen in [ddf172 experiment inputs](../../../experiments/ddf172/inputs/) — the retriever was not tested, only inherited.
 
 Run (live calls, requires `TYPESAFE_API_KEY` and reachable LiteLLM):
 
 ```sh
-python3 scripts/giga_test.py --arms llm,jev --topk 50
+python3 scripts/jev_test_v2.py --arms llm,jev --topk 50
 ```
 
 Unlike [ddf172 experiments](../../../experiments/ddf172/results/README.md), which replayed saved GPT responses, this test calls both models live — **results are non-deterministic and each run can shift a hit by a pair** (this happened, see section 2).
 
 ## Scoring rules
 
-The gold standard for each pair comes from its SPARQL: for class queries ([`class`](../../../scripts/giga_test.py#L104)) it is the `rdf:type` object (e.g., `:Author` → `Author`), for attribute queries it is the property predicate (e.g., `:name` → `name`). The source for the matcher is the table or column from SQL, extended by the discriminator column from the WHERE clause — so `Person` with `is_Author` and `Person` with `is_Reviewer` are two separate sources ([`derive_pairs`](../../../scripts/giga_test.py#L183)).
+The gold standard for each pair comes from its SPARQL: for class queries ([`class`](../../../scripts/jev_test_v2.py#L104)) it is the `rdf:type` object (e.g., `:Author` → `Author`), for attribute queries it is the property predicate (e.g., `:name` → `name`). The source for the matcher is the table or column from SQL, extended by the discriminator column from the WHERE clause — so `Person` with `is_Author` and `Person` with `is_Reviewer` are two separate sources ([`derive_pairs`](../../../scripts/jev_test_v2.py#L183)).
 
-**The model gets 1 point when it points to exactly the gold name, and 0 points in every other case** — [case-insensitive comparison](../../../scripts/giga_test.py#L481-L482). (In [ddf172 test](../../../experiments/ddf172/results/README.md) the comparison was case-sensitive, so results of both tests are not directly comparable.)
+**The model gets 1 point when it points to exactly the gold name, and 0 points in every other case** — [case-insensitive comparison](../../../scripts/jev_test_v2.py#L481-L482). (In [ddf172 test](../../../experiments/ddf172/results/README.md) the comparison was case-sensitive, so results of both tests are not directly comparable.)
 
 If the gold answer was not among the 50 candidates, the pair is **uncovered** — the matcher had no way to pick it, and both arms lose it for the same reason.
 
@@ -68,4 +68,4 @@ Jev's cost, measured on this run: the 43 matcher calls consumed **58,099 tokens 
 
 ---
 
-[Each pair with both arms' answers](pairs.csv) · [Automatic summary](summary.md) · [Test script](../../../scripts/giga_test.py) · [ddf172 baseline experiment](../../../experiments/ddf172/results/README.md)
+[Each pair with both arms' answers](pairs.csv) · [Automatic summary](summary.md) · [Test script](../../../scripts/jev_test_v2.py) · [ddf172 baseline experiment](../../../experiments/ddf172/results/README.md)

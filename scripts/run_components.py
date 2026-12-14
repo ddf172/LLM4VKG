@@ -288,7 +288,7 @@ JEV_API_URL = "https://api.typesafe.ai/v1/systemone"
 JEV_MODEL = "jev-1.14.0"  # pinned on purpose: aliases (jev-latest) move
 
 # Single source of truth for helpers shared by jev_test.py, jev_benchmark.py
-# and giga_test.py (audit finding 10: the cost constant was defined three
+# and jev_test_v2.py (audit finding 10: the cost constant was defined three
 # times and the p95 formula twice, with two different results).
 JEV_COST_PER_MTOK = 0.042  # typesafe.ai/pricing; output tokens are free
 

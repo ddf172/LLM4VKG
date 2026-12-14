@@ -1,4 +1,4 @@
-# Giga test — matcher A/B on RODI qpair-derived gold
+# Jev total test — matcher A/B on RODI qpair-derived gold
 
 - derived pairs: 46 (mapped 46, gold-in-ontology 45, covered 43)
 - excluded qpairs: 12 (link/path — FK naming unreliable)
