@@ -4,9 +4,9 @@
 - excluded qpairs: 12 (link/path — FK naming unreliable)
 
 ## LLM
-- accuracy: 43/46 (covered 43/43)
-- latency: p50=1.05s p95=7.24s mean=2.26s
+- accuracy: 42/46 (covered 42/43)
+- latency: p50=0.91s p95=6.94s mean=1.75s
 
 ## JEV
 - accuracy: 42/46 (covered 42/43)
-- latency: p50=0.33s p95=0.39s mean=0.33s
+- latency: p50=0.30s p95=0.35s mean=0.30s
