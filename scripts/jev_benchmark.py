@@ -9,7 +9,9 @@ sigkdd_renamed tables, with the matcher backend as the ONLY variable:
 
 The namer is LLM-driven in both arms (Jev is a System One decision model
 - typed answers out, no generation - so it cannot name anything). The
-retriever is one shared instance, so both arms see identical candidates.
+candidate lists are computed ONCE before both arms and shared, so both
+arms see identical candidates and the retriever sits outside both arm
+timers. Both arms record matcher and namer tokens separately.
 
 Measured per arm:
   speed    matcher/namer per-call latency (p50/p95), end-to-end wall time
@@ -51,7 +53,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_components as rc  # noqa: E402
 from jev_test import GOLDEN_CASES  # noqa: E402
 
-JEV_COST_PER_MTOK_IN = 0.042  # typesafe.ai/pricing; output tokens are free
+JEV_COST_PER_MTOK_IN = rc.JEV_COST_PER_MTOK  # single source: run_components
 RESULTS_DIR = os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), "docs", "results")
 
@@ -148,53 +150,69 @@ def usage_delta(usage, before):
             sum(e.get("completion_tokens", 0) or 0 for e in entries))
 
 
-def pct(xs, p):
-    xs = sorted(xs)
-    if not xs:
-        return float("nan")
-    return xs[min(len(xs) - 1, max(0, int(round(p / 100 * (len(xs) - 1)))))]
-
-
 # ===========================================================================
-# one full retriever -> matcher -> namer pass
+# one full matcher -> namer pass (candidates precomputed and shared)
 # ===========================================================================
 
-def run_arm(retriever, matcher, namer, usage_sink=None, tables=None):
+def run_arm(matcher, namer, top5_map, usage_sink=None, tables=None,
+            repeats=1):
     """Returns (rows, wall_seconds). Matcher/namer errors are recorded per
-    row and never abort the run. usage_sink: the LLM arm's token sink
-    (None for the Jev arm, whose usage rides on each result)."""
+    row and never abort the run - main()'s validity guard decides whether
+    the run is publishable. usage_sink: token sink for the LLM calls of
+    THIS arm (both arms pass one now, so token totals are comparable).
+    top5_map: shared precomputed candidate lists {table: [names]} - the
+    same lists for both arms, and the retriever ran outside both timers.
+    repeats: matcher calls per table; per-table matcher_ms is the median
+    across repeats and label_dist shows the label distribution (Jev is
+    non-deterministic on ambiguous concepts). The namer runs once per
+    table, on the first representative label."""
     tables = tables or rc.TABLES
     rows = []
     t_start = time.perf_counter()
     for table in tables:
-        scored = retriever.find_top_k(table, rc.ONTOLOGY_CLASSES, k=5)
-        top5 = [name for name, _ in scored]
+        top5 = top5_map[table]
         row = {"table": table, "candidates": "|".join(top5),
                "label": "", "target": "", "name": "", "error": "",
-               "matcher_ms": "", "namer_ms": "", "in_tok": 0, "out_tok": 0}
-        before = len(usage_sink) if usage_sink is not None else 0
-        t0 = time.perf_counter()
-        m = None
-        try:
-            m = matcher.invoke({"source_concept": table,
-                                "target_concepts": top5})
-            row["label"] = m.get("label", "")
-            row["target"] = m.get("target_concept") or ""
-            u = m.get("usage")  # Jev arm: usage rides on the result
-            if isinstance(u, dict):
-                row["in_tok"] = u.get("input_tokens", 0) or 0
-                row["out_tok"] = u.get("output_tokens", 0) or 0
-        except Exception as e:
-            row["error"] = f"matcher: {type(e).__name__}: {e}"[:200]
-        row["matcher_ms"] = round((time.perf_counter() - t0) * 1000, 1)
-        if usage_sink is not None:
-            it, ot = usage_delta(usage_sink, before)
-            row["in_tok"] += it
-            row["out_tok"] += ot
+               "backend": "", "matcher_ms": "", "namer_ms": "",
+               "in_tok": 0, "out_tok": 0,
+               "namer_in_tok": 0, "namer_out_tok": 0,
+               "label_dist": "", "repeats": repeats}
+        ms_samples, labels = [], []
+        in_tok = out_tok = 0
+        for _ in range(max(1, repeats)):
+            before = len(usage_sink) if usage_sink is not None else 0
+            t0 = time.perf_counter()
+            m = None
+            try:
+                m = matcher.invoke({"source_concept": table,
+                                    "target_concepts": top5})
+                row["label"] = m.get("label", "")
+                row["target"] = m.get("target_concept") or ""
+                row["backend"] = m.get("backend") or "llm"
+                u = m.get("usage")  # Jev arm: usage rides on the result
+                if isinstance(u, dict):
+                    in_tok += u.get("input_tokens", 0) or 0
+                    out_tok += u.get("output_tokens", 0) or 0
+            except Exception as e:
+                row["error"] = f"matcher: {type(e).__name__}: {e}"[:200]
+            ms_samples.append((time.perf_counter() - t0) * 1000)
+            if usage_sink is not None:
+                it, ot = usage_delta(usage_sink, before)
+                in_tok += it
+                out_tok += ot
+            labels.append(row["label"])
+            if row["backend"] == "jev-fallback":
+                row["backend"] = "jev-fallback"  # any fallback taints the row
+        row["matcher_ms"] = round(rc.pct(ms_samples, 50), 1)
+        if repeats > 1:
+            dist = {}
+            for lb in labels:
+                dist[lb] = dist.get(lb, 0) + 1
+            row["label_dist"] = ",".join(f"{k}:{v}" for k, v in dist.items())
+        row["in_tok"], row["out_tok"] = in_tok, out_tok
         # namer: mirrors main() - moderately -> name under the parent,
         # mismatched -> new class, highly -> "-" (use the parent directly)
-        if m is not None and row["label"] in ("moderately matching",
-                                              "mismatched"):
+        if row["label"] in ("moderately matching", "mismatched"):
             payload = {"source_DB_concept": table}
             if row["label"] == "moderately matching":
                 payload["target_Ontology_concept"] = row["target"]
@@ -208,8 +226,7 @@ def run_arm(retriever, matcher, namer, usage_sink=None, tables=None):
             row["namer_ms"] = round((time.perf_counter() - t0) * 1000, 1)
             if usage_sink is not None:
                 it, ot = usage_delta(usage_sink, before_n)
-                row["in_tok"] += it
-                row["out_tok"] += ot
+                row["namer_in_tok"], row["namer_out_tok"] = it, ot
         rows.append(row)
     return rows, time.perf_counter() - t_start
 
@@ -229,11 +246,17 @@ def run_golden(matchers):
                                     "target_concepts": list(targets)})
                 lab = r.get("label", "")
                 tgt = r.get("target_concept") or ""
-                ok = lab == exp_label and tgt == (exp_target or "")
+                backend = r.get("backend") or arm
+                # audit finding 1: a degraded fallback must never count as
+                # a live result for that arm
+                ok = (lab == exp_label and tgt == (exp_target or "")
+                      and backend != "jev-fallback")
             except Exception as e:
                 lab, tgt, ok = f"ERROR: {type(e).__name__}"[:80], "", False
+                backend = "error"
             row[f"{arm}_label"] = lab
             row[f"{arm}_target"] = tgt
+            row[f"{arm}_backend"] = backend
             row[f"{arm}_ms"] = round((time.perf_counter() - t0) * 1000, 1)
             row[f"{arm}_ok"] = ok
         rows.append(row)
@@ -246,13 +269,18 @@ def merge_rows(rows_a, rows_b):
         merged.append({
             "table": a["table"], "candidates": a["candidates"],
             "llm_label": a["label"], "llm_target": a["target"],
-            "llm_name": a["name"] or "-",
+            "llm_name": a["name"] or "-", "llm_backend": a["backend"],
             "llm_matcher_ms": a["matcher_ms"], "llm_namer_ms": a["namer_ms"],
-            "llm_in_tokens": a["in_tok"], "llm_out_tokens": a["out_tok"],
+            "llm_matcher_in_tokens": a["in_tok"],
+            "llm_matcher_out_tokens": a["out_tok"],
+            "llm_namer_in_tokens": a["namer_in_tok"],
+            "llm_namer_out_tokens": a["namer_out_tok"],
             "jev_label": b["label"], "jev_target": b["target"],
-            "jev_name": b["name"] or "-",
+            "jev_name": b["name"] or "-", "jev_backend": b["backend"],
             "jev_matcher_ms": b["matcher_ms"], "jev_namer_ms": b["namer_ms"],
             "jev_in_tokens": b["in_tok"], "jev_out_tokens": b["out_tok"],
+            "jev_namer_in_tokens": b["namer_in_tok"],
+            "jev_namer_out_tokens": b["namer_out_tok"],
             "jev_cost_usd": round(b["in_tok"] / 1e6 * JEV_COST_PER_MTOK_IN, 6),
             "label_agree": a["label"] == b["label"],
             "target_agree": a["target"] == b["target"],
@@ -266,11 +294,15 @@ def arm_stats(rows, wall):
     ms = [r["matcher_ms"] for r in rows if r["matcher_ms"] != ""]
     nms = [r["namer_ms"] for r in rows if r["namer_ms"] != ""]
     return {
-        "matcher_p50": pct(ms, 50), "matcher_p95": pct(ms, 95),
-        "namer_p50": pct(nms, 50), "namer_p95": pct(nms, 95),
+        "matcher_p50": rc.pct(ms, 50), "matcher_p95": rc.pct(ms, 95),
+        # namer p95 dropped (audit finding 6): ~2 calls per arm is far too
+        # few for a tail estimate; p50 only
+        "namer_p50": rc.pct(nms, 50),
         "wall": wall,
         "in_tok": sum(r["in_tok"] for r in rows),
         "out_tok": sum(r["out_tok"] for r in rows),
+        "namer_in_tok": sum(r["namer_in_tok"] for r in rows),
+        "namer_out_tok": sum(r["namer_out_tok"] for r in rows),
         "errors": sum(1 for r in rows if r["error"]),
     }
 
@@ -291,6 +323,13 @@ def main() -> int:
                     help="bge-m3: the authors' model via TEI (auto-falls "
                          "back to the stand-in); standin: deterministic "
                          "n-gram stand-in only")
+    ap.add_argument("--repeats", type=int, default=1,
+                    help="matcher calls per table per arm (default 1). "
+                         "Per-table matcher_ms becomes the median across "
+                         "repeats and label_dist records the label "
+                         "distribution - Jev is non-deterministic on "
+                         "ambiguous concepts, so one run is not enough "
+                         "for a stable claim (audit finding 6)")
     args = ap.parse_args()
 
     if not os.environ.get("TYPESAFE_API_KEY"):
@@ -300,14 +339,24 @@ def main() -> int:
                  else rc.Retriever())
     ret_mode = "bge-m3 (TEI)" if args.retriever == "bge-m3" else "standin"
     llm_a, usage_a, model_a = build_llm()
-    llm_b, _usage_b, _ = build_llm()
+    llm_b, usage_b, _ = build_llm()   # arm B namer tokens ARE tracked
     base = os.environ.get("LLM4VKG_API_BASE", "http://litellm:9999/v1")
 
     print("benchmark: LLM pipeline vs Jev-matcher pipeline (issue #13)")
     print(f"  arm A     : LLM matcher + LLM namer  ({model_a} @ {base})")
     print(f"  arm B     : Jev matcher + LLM namer  ({model_a} @ {base})")
     print(f"  retriever : {ret_mode} (shared by both arms)")
-    print(f"  tables    : {len(rc.TABLES)}")
+    print(f"  tables    : {len(rc.TABLES)}   repeats/arm: {args.repeats}")
+
+    # --- shared candidates, computed ONCE before both arms --------------
+    # (audit finding 2: re-calling the retriever per arm let a mid-run TEI
+    # failure hand arm B a different candidate universe, and put embedding
+    # latency inside one arm's timer but not the other's)
+    print("\nprecomputing shared top-5 candidate lists (outside arm timers)")
+    top5_map = {}
+    for table in rc.TABLES:
+        scored = retriever.find_top_k(table, rc.ONTOLOGY_CLASSES, k=5)
+        top5_map[table] = [name for name, _ in scored]
 
     # --- 1/3 golden accuracy: both matchers, fixed candidate lists ------
     print("\n[1/3] GOLDEN ACCURACY (both matchers, fixed candidates)")
@@ -329,16 +378,14 @@ def main() -> int:
               f" {row['jev_ms']:.0f} ms]")
     llm_gold = sum(r["llm_ok"] for r in golden_rows)
     jev_gold = sum(r["jev_ok"] for r in golden_rows)
-    write_csv(os.path.join(RESULTS_DIR, "issue13-benchmark-golden.csv"),
-              golden_rows)
     print(f"\n  golden: llm {llm_gold}/{len(golden_rows)}"
           f"   jev {jev_gold}/{len(golden_rows)}")
 
     # --- 2/3 + 3/3 full pipeline runs ------------------------------------
     print("\n[2/3] ARM A - LLM matcher + LLM namer")
     print("-" * 70)
-    rows_a, wall_a = run_arm(retriever, llm_matcher,
-                             rc.Namer(llm=llm_a), usage_sink=usage_a)
+    rows_a, wall_a = run_arm(llm_matcher, rc.Namer(llm=llm_a), top5_map,
+                             usage_sink=usage_a, repeats=args.repeats)
     for r in rows_a:
         print(f"  {r['table']:<28} {r['label']:<20}"
               f"/{str(r['target'] or '-'):<28} -> {r['name'] or '-':<16}"
@@ -346,8 +393,8 @@ def main() -> int:
 
     print("\n[3/3] ARM B - Jev matcher + LLM namer")
     print("-" * 70)
-    rows_b, wall_b = run_arm(retriever, jev_matcher,
-                             rc.Namer(llm=llm_b), usage_sink=None)
+    rows_b, wall_b = run_arm(jev_matcher, rc.Namer(llm=llm_b), top5_map,
+                             usage_sink=usage_b, repeats=args.repeats)
     for r in rows_b:
         print(f"  {r['table']:<28} {r['label']:<20}"
               f"/{str(r['target'] or '-'):<28} -> {r['name'] or '-':<16}"
@@ -355,6 +402,36 @@ def main() -> int:
 
     if args.retriever == "bge-m3" and getattr(retriever, "_dead", False):
         ret_mode += " -> FELL BACK to stand-in (TEI unreachable)"
+
+    # --- validity guard (audit findings 1 + 12) --------------------------
+    # A degraded backend (Jev heuristic fallback) or a per-row error means
+    # the numbers are NOT live results: refuse to overwrite the committed
+    # CSVs and exit non-zero. This also covers a missing/private network -
+    # connection failures land as row errors and abort the write here.
+    problems = []
+    for row in golden_rows:
+        for arm in ("llm", "jev"):
+            if row.get(f"{arm}_backend") == "jev-fallback":
+                problems.append(f"golden {row['source']}: {arm} ran on the "
+                                f"heuristic fallback")
+            if str(row.get(f"{arm}_label", "")).startswith("ERROR"):
+                problems.append(f"golden {row['source']}: {arm} errored")
+    for tag, rows in (("arm A", rows_a), ("arm B", rows_b)):
+        for r in rows:
+            if r["error"]:
+                problems.append(f"{tag} {r['table']}: {r['error']}")
+            if r["backend"] == "jev-fallback":
+                problems.append(f"{tag} {r['table']}: Jev degraded to the "
+                                f"heuristic fallback")
+    if problems:
+        print("\n" + "=" * 70)
+        print(f"RUN INVALID - {len(problems)} problem(s); NO CSV WRITTEN:")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
+
+    write_csv(os.path.join(RESULTS_DIR, "issue13-benchmark-golden.csv"),
+              golden_rows)
 
     # --- summary ----------------------------------------------------------
     n = len(rows_a)
@@ -379,16 +456,25 @@ def main() -> int:
           f" / p95 {sa['matcher_p95']:.0f} ms"
           f"   jev p50 {sb['matcher_p50']:.0f} ms"
           f" / p95 {sb['matcher_p95']:.0f} ms")
+    # namer p95 dropped (audit finding 6): ~2 calls per arm is far too few
+    # for a tail estimate
     print(f"  namer speed     : llm p50 {sa['namer_p50']:.0f} ms"
-          f" / p95 {sa['namer_p95']:.0f} ms"
-          f"   jev p50 {sb['namer_p50']:.0f} ms"
-          f" / p95 {sb['namer_p95']:.0f} ms")
+          f"   jev p50 {sb['namer_p50']:.0f} ms")
     print(f"  end-to-end      : llm {wall_a:.1f} s   jev {wall_b:.1f} s")
-    print(f"  tokens          : llm {sa['in_tok']} in / {sa['out_tok']} out"
+    # tokens per component (audit finding 3): matcher and namer counted
+    # SEPARATELY for both arms - never compare one arm's matcher tokens
+    # against the other arm's matcher+namer total
+    print(f"  matcher tokens  : llm {sa['in_tok']} in / {sa['out_tok']} out"
           f"   jev {sb['in_tok']} in / {sb['out_tok']} out")
+    print(f"  namer tokens    : llm {sa['namer_in_tok']} in / {sa['namer_out_tok']} out"
+          f"   jev {sb['namer_in_tok']} in / {sb['namer_out_tok']} out")
     print(f"  cost            : jev ${sb['in_tok'] / 1e6 * JEV_COST_PER_MTOK_IN:.6f}"
           f" (output tokens free);"
           f" llm n/a (gateway pricing not tracked)")
+    if args.repeats > 1:
+        print(f"  repeats         : {args.repeats} matcher calls per table"
+              f" per arm; per-table matcher_ms is the median;"
+              f" label stability in the CSV's label_dist column")
     diverged = [(a, b) for a, b in zip(rows_a, rows_b)
                 if a["label"] != b["label"] or a["target"] != b["target"]]
     if diverged:

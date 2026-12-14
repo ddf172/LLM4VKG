@@ -1,3 +1,7 @@
+- [jev/README.md — Jev total test: LLM vs Jev, results and conclusions](../../../docs/results/jev/README.md)
+- [jev/pairs.csv — every pair with both arms' answers](../../../docs/results/jev/pairs.csv)
+- [jev/summary.md — automatic summary](../../../docs/results/jev/summary.md)
+- [jev_test_v2.py](../../../scripts/jev_test_v2.py)
 - [issue13-jev-report.md](../../../docs/results/issue13-jev-report.md)
 - [issue13-benchmark-report.md](../../../docs/results/issue13-benchmark-report.md)
 - [issue13-jev-comparison.csv](../../../docs/results/issue13-jev-comparison.csv)

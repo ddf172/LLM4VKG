@@ -40,7 +40,15 @@ hand-picked pairs across the repo schemas:
 - **Jev: 7/7** — exact label and target on every case.
 - **LLM: 6/7** — misses the authors' own spec example
   `Person` vs `[Student, Teacher]` (expected `mismatched`/None, LLM
-  answered `moderately matching`/`Student`).
+  answered `moderately matching`/`Student`). This case is a known
+  conflict in the authors' prompt, not a clean error: the prompt
+  carries both a worked example (`Person`/`Student` → `mismatched`)
+  and a label definition under which "moderately matching" explicitly
+  allows the target to be a sub-concept of the source (`Student` ⊂
+  `Person`). The LLM followed the written definition; Jev followed
+  the worked example, which is carried verbatim into its instructions
+  ([Jev report §1–2](issue13-jev-report.md)). Both arms agree on the
+  other six cases.
 
 ### Full pipeline (12 tables, shared bge-m3 retriever)
 
@@ -63,8 +71,13 @@ hand-picked pairs across the repo schemas:
   (deepseek-ovh-main is a reasoning model); one `e_mails` matcher call
   took 13.3 s. This is honest measurement, not a defect.
 - Jev input tokens exceed the LLM arm's (6984 vs 4650) — Jev's state
-  carries the candidate descriptions; at $0.042/Mtok input with free
-  output this is still fractions of a cent per full run.
+  carries the full label definitions and choice instructions with
+  every call (candidate descriptions are sent as `None`, see `_ask` in
+  `scripts/run_components.py`); at $0.042/Mtok input with free output
+  this is still fractions of a cent per full run. The two totals are
+  not strictly comparable: at the time of this run arm B's count
+  covered the Jev matcher only, while arm A's included the namer
+  calls — the harness now accounts tokens symmetrically.
 
 **Speed: Jev is ~7.6× faster per matcher call (p50) and the whole
 pipeline finishes 5.3× faster end-to-end.**
